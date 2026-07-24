@@ -13,7 +13,7 @@ mkdirSync("dist/server", { recursive: true });
 mkdirSync("dist/.openai", { recursive: true });
 
 cpSync("out", "dist/client", { recursive: true });
-cpSync(".openai/hosting.json", "dist/.openai/hosting.json");
+writeFileSync("dist/.openai/hosting.json", "{}\n");
 
 writeFileSync(
   "dist/server/index.js",
