@@ -178,37 +178,37 @@ const MODULES: Module[] = [
 
 export default function HabitatPage() {
   return (
-    <div className="page">
-      <PageHeader
-        eyebrow="AUREN HABITAT DIVISION / LSB-07"
-        title="Lunar Habitat System"
-        docRef="Document AU-HB-0001"
-      />
-      <p className="section-lead" data-fade>
-        A complete civil ecosystem, 384,400 km from home.
-      </p>
-      <div style={{ marginTop: 64 }}>
-        {MODULES.map((m) => (
-          <section className="screen" data-fade key={m.title} style={{ minHeight: "auto", paddingBlock: 96 }}>
-            <div className="hab-module" data-reverse={m.reverse || undefined}>
-              <div className="hab-art">{m.art}</div>
-              <div className="hab-copy">
-                <p className="eyebrow">{m.code}</p>
-                <h2>{m.title}</h2>
-                <p>{m.body}</p>
-                <div className="hab-stats">
-                  {m.stats.map((s) => (
-                    <div className="hab-stat" key={s.label}>
-                      <span className="label">{s.label}</span>
-                      <span className="value">{s.value}</span>
-                    </div>
-                  ))}
-                </div>
+    <>
+      <div className="page" style={{ paddingBottom: 0 }}>
+        <PageHeader
+          eyebrow="AUREN HABITAT DIVISION / LSB-07"
+          title="Lunar Habitat System"
+          docRef="Document AU-HB-0001"
+        />
+        <p className="section-lead" data-fade>
+          A complete civil ecosystem, 384,400 km from home.
+        </p>
+      </div>
+      {MODULES.map((m) => (
+        <section className="hab-screen" data-fade key={m.title}>
+          <div className="hab-module" data-reverse={m.reverse ? "" : undefined}>
+            <div className="hab-art">{m.art}</div>
+            <div className="hab-copy">
+              <p className="eyebrow">{m.code}</p>
+              <h2>{m.title}</h2>
+              <p>{m.body}</p>
+              <div className="hab-stats">
+                {m.stats.map((s) => (
+                  <div className="hab-stat" key={s.label}>
+                    <span className="label">{s.label}</span>
+                    <span className="value">{s.value}</span>
+                  </div>
+                ))}
               </div>
             </div>
-          </section>
-        ))}
-      </div>
-    </div>
+          </div>
+        </section>
+      ))}
+    </>
   );
 }

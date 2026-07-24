@@ -1,4 +1,5 @@
 import PageHeader from "@/components/site/page-header";
+import TypeCard from "@/components/site/type-card";
 
 const TYPES = [
   { num: "01", name: "CITIZEN", body: "Full residential rights. Access to all civil systems. Voting eligibility. Healthcare coverage. Employment priority." },
@@ -68,11 +69,7 @@ export default function IdentityPage() {
         <p className="eyebrow" style={{ margin: "0 0 32px" }}>IDENTITY CLASSIFICATION / 6 TYPES</p>
         <div className="id-types">
           {TYPES.map((t) => (
-            <article className="type-card" key={t.name}>
-              <span className="num">{t.num}</span>
-              <h3>{t.name}</h3>
-              <p>{t.body}</p>
-            </article>
+            <TypeCard key={t.name} num={t.num} name={t.name} body={t.body} />
           ))}
         </div>
       </section>

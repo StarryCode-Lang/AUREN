@@ -830,12 +830,14 @@ body::-webkit-scrollbar {
 /* Network timeline */
 .net-timeline {
   position: relative;
+  /* Fixed left rail matching the reference Network timeline */
+  margin-left: 0;
 }
 
 .net-timeline::before {
   content: "";
   position: absolute;
-  left: 6px;
+  left: 120px;
   top: 12px;
   bottom: 12px;
   width: 1px;
@@ -844,11 +846,11 @@ body::-webkit-scrollbar {
 
 .net-node {
   position: relative;
-  padding-left: 48px;
+  padding-left: 180px;
   display: grid;
-  grid-template-columns: 1fr 240px 320px;
-  gap: 40px;
-  margin-bottom: 80px;
+  grid-template-columns: 1fr 320px 340px;
+  gap: 64px;
+  margin-bottom: 128px;
 }
 
 .net-node:last-child {
@@ -857,13 +859,14 @@ body::-webkit-scrollbar {
 
 .net-dot {
   position: absolute;
-  left: 0;
-  top: 6px;
-  width: 13px;
-  height: 13px;
+  left: 114px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
   border: 1px solid var(--graphite);
   background: var(--moon);
   border-radius: 50%;
+  z-index: 1;
 }
 
 .net-node.is-future .net-dot {
@@ -872,7 +875,7 @@ body::-webkit-scrollbar {
 }
 
 .net-node.is-future .net-title,
-.net-node.is-future .net-metric {
+.net-node.is-future .net-metric-field {
   color: var(--system-gray);
 }
 
@@ -883,7 +886,7 @@ body::-webkit-scrollbar {
 .net-node .net-title {
   font-size: 28px;
   font-weight: 300;
-  margin: 8px 0;
+  margin: 8px 0 0;
 }
 
 .net-node .net-body {
@@ -1056,7 +1059,7 @@ body::-webkit-scrollbar {
 }
 
 .vehicle-card.is-open .fleet-acc {
-  max-height: 320px;
+  max-height: 360px;
 }
 
 .fleet-acc-inner {
@@ -1071,33 +1074,6 @@ body::-webkit-scrollbar {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--system-gray);
-}
-
-/* Native <details> accordions — no client JS */
-details.vehicle-card {
-  padding: 24px;
-}
-
-details.vehicle-card > summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-details.vehicle-card > summary::-webkit-details-marker {
-  display: none;
-}
-
-details.vehicle-card .fleet-acc {
-  max-height: none;
-  overflow: visible;
-}
-
-details.vehicle-card .expand-label::before {
-  content: "+ EXPAND";
-}
-
-details.vehicle-card[open] .expand-label::before {
-  content: "\2212  COLLAPSE";
 }
 
 .system-stack .system-row:first-child {
@@ -1181,9 +1157,17 @@ details.vehicle-card[open] .expand-label::before {
 }
 
 /* Habitat modules */
+.hab-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 64px 48px;
+}
+
+/* Narrow following sections to the 6xl content band from the hero down. */
 .hab-module {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1152px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -1242,6 +1226,7 @@ details.vehicle-card[open] .expand-label::before {
   display: flex;
   justify-content: center;
   margin-bottom: 96px;
+  perspective: 1000px;
 }
 
 .id-card {
@@ -1254,6 +1239,12 @@ details.vehicle-card[open] .expand-label::before {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.id-card:hover {
+  transform: rotateX(3deg) rotateY(-3deg);
 }
 
 .id-card .id-top {
@@ -1309,6 +1300,12 @@ details.vehicle-card[open] .expand-label::before {
 .type-card {
   border: 1px solid var(--hairline);
   padding: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.type-card:hover {
+  background: var(--row-hover);
 }
 
 .type-card .num {
@@ -1323,7 +1320,17 @@ details.vehicle-card[open] .expand-label::before {
   margin: 8px 0 12px;
 }
 
-.type-card p {
+.type-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.type-card.is-open .type-content {
+  max-height: 200px;
+}
+
+.type-content-inner {
   font-size: 11px;
   color: var(--system-gray);
   line-height: 1.6;

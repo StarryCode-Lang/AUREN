@@ -1,4 +1,5 @@
 import PageHeader from "@/components/site/page-header";
+import Accordion from "@/components/site/accordion";
 
 type Vehicle = {
   kind: string;
@@ -77,9 +78,26 @@ function RouteMap() {
   return (
     <figure className="route-map" aria-label="Transit routes ERT to LSB">
       <svg viewBox="0 0 900 240" role="img" aria-hidden="true">
-        <path d="M60 60 H210 L500 60 L700 60 H840" fill="none" stroke="#1C1C1E" strokeWidth="1" />
-        <path d="M60 130 H200 L400 130 L600 130 H840" fill="none" stroke="#8A8A8E" strokeWidth="1" />
-        <path d="M60 200 H300 L600 200 H840" fill="none" stroke="#C8C8C8" strokeWidth="1" />
+        {[
+          { y: 60, stroke: "#1C1C1E", segs: [[60, 210], [210, 500], [500, 700], [700, 840]] },
+          { y: 130, stroke: "#8A8A8E", segs: [[60, 200], [200, 400], [400, 600], [600, 840]] },
+          { y: 200, stroke: "#C8C8C8", segs: [[60, 300], [300, 600], [600, 840]] },
+        ].flatMap((r) =>
+          r.segs.map(([a, b], i) => (
+            <line
+              key={`${r.y}-${i}`}
+              x1={a}
+              y1={r.y}
+              x2={b}
+              y2={r.y}
+              stroke={r.stroke}
+              strokeWidth={1}
+              data-line
+              strokeDasharray={b - a}
+              strokeDashoffset={b - a}
+            />
+          )),
+        )}
 
         {[60, 210, 500, 700, 840].map((x) => (
           <circle key={`d${x}`} cx={x} cy={60} r={4} fill="none" stroke="#1C1C1E" strokeWidth="1" />
@@ -165,33 +183,13 @@ export default function TransitPage() {
         <p className="eyebrow" style={{ marginBottom: 24 }}>VEHICLE FLEET / 3 CLASSES</p>
         <div className="fleet">
           {VEHICLES.map((v) => (
-            <details className="vehicle-card" key={v.name}>
-              <summary>
-                <span className="vc-kind">{v.kind}</span>
-                <h3>{v.name}</h3>
-                <div className="spec-rows">
-                  {v.rows.map((r) => (
-                    <div className="spec-row" key={r.label}>
-                      <span className="label">{r.label}</span>
-                      <span className="value">{r.value}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="expand-label" aria-hidden="true" />
-              </summary>
-              <div className="fleet-acc">
-                <div className="fleet-acc-inner">
-                  <div className="spec-rows">
-                    {v.extended.map((r) => (
-                      <div className="spec-row" key={r.label}>
-                        <span className="label">{r.label}</span>
-                        <span className="value">{r.value}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </details>
+            <Accordion
+              key={v.name}
+              kind={v.kind}
+              name={v.name}
+              base={v.rows}
+              extended={v.extended}
+            />
           ))}
         </div>
       </section>
