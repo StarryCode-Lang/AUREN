@@ -1,6 +1,6 @@
 {
   "project_id": "appgprj_6a62eda8cccc8191888b82beac4e34cd",
-  "framework": "nextjs",
+  "framework": "static",
   "build_command": "npm run build",
-  "output_dir": ".next"
+  "output_dir": "dist"
 }
