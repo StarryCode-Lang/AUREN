@@ -2,11 +2,15 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
+import { aurenConfig } from "@/lib/auren-config";
 
 const STORAGE_KEY = "auren-lang";
 
 function getInitialLang(): Lang {
-  if (typeof window === "undefined") return "en";
+  if (typeof window === "undefined") return aurenConfig.defaultLanguage === "zh-CN" ? "zh" : "en";
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  if (requested === "zh-CN" || requested === "zh") return "zh";
+  if (requested === "en") return "en";
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === "zh" || stored === "en") return stored;
   // Detect browser language
@@ -19,10 +23,10 @@ type LangCtx = {
   toggle: () => void;
 };
 
-const LangContext = createContext<LangCtx>({ lang: "en", toggle: () => {} });
+const LangContext = createContext<LangCtx>({ lang: "zh", toggle: () => {} });
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("en"); // SSR default
+  const [lang, setLang] = useState<Lang>(aurenConfig.defaultLanguage === "zh-CN" ? "zh" : "en");
 
   useEffect(() => {
     setLang(getInitialLang());
@@ -31,6 +35,9 @@ export function LangProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     localStorage.setItem(STORAGE_KEY, lang);
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", lang === "zh" ? "zh-CN" : "en");
+    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }, [lang]);
 
   const toggle = useCallback(() => {

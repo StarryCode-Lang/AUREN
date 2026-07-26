@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import AssetImage from "@/components/ui/asset-image";
 import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
@@ -196,7 +196,7 @@ export default function NetworkPage() {
             <div style={{ position: "absolute", right: "6%", top: "calc(47% + 28px)", color: "var(--system-gray)", fontSize: 11, letterSpacing: "0.14em", textAlign: "right", textTransform: "uppercase" }}>
               {content.station}
             </div>
-            <Image
+            <AssetImage
               src="/assets/lunar-globe-v1.png"
               alt=""
               width={1024}

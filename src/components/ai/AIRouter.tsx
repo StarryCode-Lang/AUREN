@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
@@ -65,14 +65,10 @@ export default function AIRouter() {
     [],
   );
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Enter") {
-        handleSubmit(inputValue);
-      }
-    },
-    [inputValue, handleSubmit],
-  );
+  const handleFormSubmit = useCallback((event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    handleSubmit(inputValue);
+  }, [handleSubmit, inputValue]);
 
   const handleChip = useCallback(
     (chip: string) => {
@@ -119,20 +115,19 @@ export default function AIRouter() {
     <div className={styles.wrapper} role="region" aria-label={t(lang, "ai.placeholder")}>
       {phase === "idle" && (
         <>
-          <div className={styles.inputGroup}>
+          <form className={styles.inputGroup} onSubmit={handleFormSubmit}>
             <input
               ref={inputRef}
               className={styles.input}
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={handleKeyDown}
               placeholder={t(lang, "ai.placeholder")}
               aria-label={t(lang, "ai.placeholder")}
               autoComplete="off"
               spellCheck={false}
             />
-          </div>
+          </form>
           <div className={styles.chipSet}>
             {QUICK_CHIP_KEYS.map((key) => (
               <button

@@ -18,7 +18,7 @@ export interface AurenConfig {
 export const aurenConfig: AurenConfig = {
   version: "1.0.0",
   theme: "moon-white",
-  defaultLanguage: "en",
+  defaultLanguage: "zh-CN",
   enableAIRouting: true,
   enableFullMotion: true,
   enableArchive: true,

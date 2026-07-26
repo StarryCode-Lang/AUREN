@@ -16,7 +16,10 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://auren-foundation-demo.roberfan.chatgpt.site";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "AUREN — Lunar System 1.0",
   description:
     "AUREN connects exploration history, current missions, and future Earth–Moon service concepts through an immersive lunar experience.",
@@ -27,6 +30,13 @@ export const metadata: Metadata = {
     type: "website",
   },
   robots: { index: true, follow: true },
+  alternates: {
+    canonical: "./",
+    languages: {
+      "zh-CN": "./?lang=zh-CN",
+      en: "./?lang=en",
+    },
+  },
   other: { "theme-color": "#F7F5F2" },
 };
 
@@ -36,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable} data-scroll-behavior="smooth" data-motion-mode="static">
+    <html lang="zh-CN" className={inter.variable} data-scroll-behavior="smooth" data-motion-mode="static">
       <body>
         <MotionModeProvider>
           <LangProvider>

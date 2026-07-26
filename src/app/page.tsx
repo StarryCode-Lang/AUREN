@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { SITE_ROUTES } from "@/lib/site-map";
@@ -11,6 +11,7 @@ import ConceptBadge from "@/components/sections/concept-badge";
 import SafetyTrust from "@/components/sections/safety-trust";
 import FinalCTA from "@/components/sections/final-cta";
 import LunarReveal from "@/components/motion/lunar-reveal";
+import AssetImage from "@/components/ui/asset-image";
 
 const ASSETS = [
   { image: "/assets/transit-vessel.png",   labelKey: "home.artifacts.vessel.label",   titleKey: "home.artifacts.vessel.title",   bodyKey: "home.artifacts.vessel.body" },
@@ -28,10 +29,11 @@ const SERVICE_HREFS = [
 export default function Home() {
   const { lang } = useLang();
   const [moonImageFailed, setMoonImageFailed] = useState(false);
+  const lunarSequenceRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="home-page">
-      <div className="home-lunar-sequence">
+      <div className="home-lunar-sequence" ref={lunarSequenceRef}>
         <div className="lunar-sequence-viewport" aria-hidden="true">
           <div className={`lunar-sequence-moon${moonImageFailed ? " is-fallback" : ""}`}>
             {moonImageFailed ? <span className="lunar-sequence-fallback" /> : (
@@ -57,7 +59,7 @@ export default function Home() {
         </section>
 
         {/* ── 02 Reveal — the same lunar surface, widened into Earth–Moon scale ── */}
-        <LunarReveal />
+        <LunarReveal scopeRef={lunarSequenceRef} />
       </div>
 
       {/* ── 03 Definition — Past, present, future ── */}
@@ -138,7 +140,7 @@ export default function Home() {
           {ASSETS.map((asset) => (
             <article className="artifact-item" key={asset.image}>
               <div className="artifact-img">
-                <Image
+                <AssetImage
                   src={asset.image}
                   alt={t(lang, asset.titleKey)}
                   width={720}

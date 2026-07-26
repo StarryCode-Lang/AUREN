@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import AssetImage from "@/components/ui/asset-image";
 import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
@@ -47,7 +47,7 @@ export default function ExplorePage() {
           <p className="section-lead">{t(lang, "explore.lead")}</p>
         </div>
         <div className="explore-intro-media" data-media-reveal>
-          <Image src="/assets/terminal-ert.png" alt="AUREN Earth Gateway terminal concept" fill sizes="(max-width: 800px) 100vw, 48vw" priority />
+          <AssetImage src="/assets/terminal-ert.png" alt="AUREN Earth Gateway terminal concept" fill sizes="(max-width: 800px) 100vw, 48vw" priority />
         </div>
       </section>
 
@@ -63,7 +63,7 @@ export default function ExplorePage() {
                 <span className="text-link">{lang === "zh" ? "进入体验" : "Enter experience"} <span aria-hidden="true">→</span></span>
               </div>
               <div className="explore-row-media" data-media-reveal>
-                <Image src={item.image} alt={item.alt} fill sizes="(max-width: 800px) 100vw, 42vw" />
+                <AssetImage src={item.image} alt={item.alt} fill sizes="(max-width: 800px) 100vw, 42vw" />
               </div>
             </Link>
           ))}

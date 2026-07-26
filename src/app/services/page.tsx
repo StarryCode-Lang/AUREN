@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import AssetImage from "@/components/ui/asset-image";
 import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
@@ -36,7 +36,7 @@ export default function ServicesPage() {
                 <span className="text-link">{lang === "zh" ? "查看服务概念" : "View service concept"}<span aria-hidden="true">→</span></span>
               </div>
               <div className="service-entry-media" data-media-reveal>
-                <Image src={service.image} alt={service.alt} fill sizes="(max-width: 900px) 100vw, 40vw" />
+                <AssetImage src={service.image} alt={service.alt} fill sizes="(max-width: 900px) 100vw, 40vw" />
               </div>
             </Link>
           ))}

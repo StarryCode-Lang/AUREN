@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import AssetImage from "@/components/ui/asset-image";
 import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
@@ -73,7 +73,7 @@ export default function CompanyOverview() {
       <section data-fade style={{ marginTop: 96, borderTop: "1px solid var(--hairline)", paddingTop: 64 }}>
         <div style={{ display: "flex", gap: 48, alignItems: "flex-start", flexWrap: "wrap" }}>
           <div style={{ flex: "0 0 320px", maxWidth: 400 }}>
-            <Image
+            <AssetImage
               src="/assets/brand-book-cover.png"
               alt="AUREN Brand Book cover — visual identity system documentation"
               width={400}
