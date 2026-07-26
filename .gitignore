@@ -3,6 +3,10 @@ dist
 .next
 out
 output
+.agents
+.codegraph
+.omo
+archive
 .env
 .env.*
 .DS_Store

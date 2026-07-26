@@ -1,0 +1,125 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { useLang } from "@/hooks/use-lang";
+import { t } from "@/lib/i18n";
+import AIRouter from "@/components/ai/AIRouter";
+import ConceptBadge from "@/components/sections/concept-badge";
+import SafetyTrust from "@/components/sections/safety-trust";
+import FinalCTA from "@/components/sections/final-cta";
+
+const ASSETS = [
+  { image: "/assets/transit-vessel.png",   labelKey: "home.artifacts.vessel.label",   titleKey: "home.artifacts.vessel.title",   bodyKey: "home.artifacts.vessel.body" },
+  { image: "/assets/habitat-suite.png",    labelKey: "home.artifacts.habitat.label",  titleKey: "home.artifacts.habitat.title",  bodyKey: "home.artifacts.habitat.body" },
+  { image: "/assets/identity-passport.png", labelKey: "home.artifacts.identity.label", titleKey: "home.artifacts.identity.title", bodyKey: "home.artifacts.identity.body" },
+] as const;
+
+export default function Home() {
+  const { lang } = useLang();
+
+  return (
+    <div className="home-page">
+      {/* ── 01 Hero ── */}
+      <section className="screen home-hero" data-fade>
+        <p className="eyebrow-top">{t(lang, "home.hero.kicker")}</p>
+        <div className="home-hero-inner">
+          <ConceptBadge variant="concept" />
+          <h1 className="home-headline">{t(lang, "hero.headline")}</h1>
+          <p className="home-sub">{t(lang, "home.definition.body")}</p>
+          <div className="home-ai-slot">
+            <AIRouter />
+          </div>
+        </div>
+        <span className="scroll-cue" aria-hidden="true">
+          ↓ {t(lang, "hero.scroll").replace(/↓\s*/, "")}
+        </span>
+      </section>
+
+      {/* ── 02 Reveal — moon local visual with Earth as small reference ── */}
+      <section className="home-reveal" data-fade>
+        <p className="eyebrow">{t(lang, "home.reveal.eyebrow")}</p>
+        <div className="reveal-stage">
+          <div className="reveal-moon" />
+          <div className="reveal-earth" aria-hidden="true" />
+        </div>
+      </section>
+
+      {/* ── 03 Earth-Moon Path — 4 step visualization ── */}
+      <section className="home-path" data-fade>
+        <p className="eyebrow">{t(lang, "home.path.eyebrow")}</p>
+        <h2 className="section-title">{t(lang, "home.path.title")}</h2>
+        <div className="path-steps">
+          {[1, 2, 3, 4].map((i) => (
+            <article className="path-step" key={i}>
+              <span className="path-num">{`0${i}`}</span>
+              <h3>{t(lang, `home.path.step${i}.title`)}</h3>
+              <p>{t(lang, `home.path.step${i}.body`)}</p>
+            </article>
+          ))}
+          <div className="path-line" aria-hidden="true" />
+        </div>
+      </section>
+
+      {/* ── 04 Human Journey — 5 phase strip ── */}
+      <section className="home-journey" data-fade>
+        <p className="eyebrow">{t(lang, "home.journey.eyebrow")}</p>
+        <h2 className="section-title">{t(lang, "home.journey.title")}</h2>
+        <p className="section-lead">{t(lang, "home.journey.body")}</p>
+        <ol className="journey-strip">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <li className="journey-step" key={i}>
+              <span className="journey-num">{`0${i}`}</span>
+              <span className="journey-label">{t(lang, `home.journey.0${i}`)}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ── 05 Service System — 4 service cards ── */}
+      <section className="home-service" data-fade>
+        <p className="eyebrow">{t(lang, "home.service.eyebrow")}</p>
+        <h2 className="section-title">{t(lang, "home.service.title")}</h2>
+        <div className="service-grid">
+          {[1, 2, 3, 4].map((i) => (
+            <article className="service-item" key={i}>
+              <span className="service-num">{`0${i}`}</span>
+              <h3>{t(lang, `home.service.0${i}.name`)}</h3>
+              <p>{t(lang, `home.service.0${i}.body`)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 06 Network — 3 product images ── */}
+      <section className="home-network" data-fade>
+        <p className="eyebrow">{t(lang, "home.network.eyebrow")}</p>
+        <h2 className="section-title">{t(lang, "home.network.title")}</h2>
+        <p className="section-lead">{t(lang, "home.network.body")}</p>
+        <div className="artifact-grid">
+          {ASSETS.map((asset) => (
+            <article className="artifact-item" key={asset.image}>
+              <div className="artifact-img">
+                <Image
+                  src={asset.image}
+                  alt={t(lang, asset.titleKey)}
+                  width={720}
+                  height={540}
+                />
+              </div>
+              <p className="artifact-label">{t(lang, asset.labelKey)}</p>
+              <h3 className="artifact-title">{t(lang, asset.titleKey)}</h3>
+              <p className="artifact-body">{t(lang, asset.bodyKey)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 07 Safety & Trust ── */}
+      <SafetyTrust />
+
+      {/* ── 08 Final CTA ── */}
+      <FinalCTA />
+    </div>
+  );
+}
