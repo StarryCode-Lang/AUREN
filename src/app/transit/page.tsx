@@ -142,6 +142,10 @@ export default function TransitPage() {
         title={t(lang, "sub.transit.title")}
         docRef={`${t(lang, "doc.document")} AU-TR-0001`}
       />
+      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 32 }}>
+        <ConceptBadge variant="simulated" />
+        <span className="label">{t(lang, "transit.disclaimer")}</span>
+      </div>
 
       <section data-fade>
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 64 }}>
