@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { SITE_ROUTES } from "@/lib/site-map";
+import LegacyRedirect from "@/components/layout/legacy-redirect";
 import PageHeader from "@/components/sections/page-header";
 import ConceptBadge from "@/components/sections/concept-badge";
 
@@ -16,7 +19,10 @@ type Module = {
 };
 
 export default function HabitatPage() {
+  const pathname = usePathname();
   const { lang } = useLang();
+
+  if (pathname === "/habitat") return <LegacyRedirect href={SITE_ROUTES.habitat} />;
 
   const MODULES: Module[] = [
   {

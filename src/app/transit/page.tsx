@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { SITE_ROUTES } from "@/lib/site-map";
+import LegacyRedirect from "@/components/layout/legacy-redirect";
 import PageHeader from "@/components/sections/page-header";
 import Accordion from "@/components/sections/accordion";
 import ConceptBadge from "@/components/sections/concept-badge";
@@ -77,7 +80,10 @@ function RouteMap({ lang }: { lang: "en" | "zh" }) {
 }
 
 export default function TransitPage() {
+  const pathname = usePathname();
   const { lang } = useLang();
+
+  if (pathname === "/transit") return <LegacyRedirect href={SITE_ROUTES.transit} />;
 
   const VEHICLES: Vehicle[] = [
     {

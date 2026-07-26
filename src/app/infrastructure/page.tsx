@@ -3,6 +3,9 @@
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { SITE_ROUTES } from "@/lib/site-map";
+import LegacyRedirect from "@/components/layout/legacy-redirect";
 import PageHeader from "@/components/sections/page-header";
 import ConceptBadge from "@/components/sections/concept-badge";
 
@@ -15,7 +18,10 @@ type Sys = {
 };
 
 export default function InfrastructurePage() {
+  const pathname = usePathname();
   const { lang } = useLang();
+
+  if (pathname === "/infrastructure") return <LegacyRedirect href={SITE_ROUTES.networkInfrastructure} />;
 
   const SYSTEMS: Sys[] = [
   {

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { SITE_ROUTES } from "@/lib/site-map";
 import ConceptBadge from "@/components/sections/concept-badge";
 
 export default function SafetyTrust() {
@@ -34,7 +35,7 @@ export default function SafetyTrust() {
         ))}
       </div>
       <div style={{ marginTop: 48 }}>
-        <Link href="/about" className="safety-cta-link">
+        <Link href={SITE_ROUTES.company} className="safety-cta-link">
           {t(lang, "safety.cta")}
         </Link>
       </div>

@@ -1,13 +1,19 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { SITE_ROUTES } from "@/lib/site-map";
+import LegacyRedirect from "@/components/layout/legacy-redirect";
 import PageHeader from "@/components/sections/page-header";
 import ConceptBadge from "@/components/sections/concept-badge";
 
 export default function AboutPage() {
+  const pathname = usePathname();
   const { lang } = useLang();
+
+  if (pathname === "/about") return <LegacyRedirect href={SITE_ROUTES.company} />;
 
   const FACTS = [
     { label: t(lang, "about.fact1.label"), value: t(lang, "about.fact1.value") },

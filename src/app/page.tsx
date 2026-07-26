@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { SITE_ROUTES } from "@/lib/site-map";
 import AIRouter from "@/components/ai/AIRouter";
 import ConceptBadge from "@/components/sections/concept-badge";
 import SafetyTrust from "@/components/sections/safety-trust";
@@ -13,6 +14,13 @@ const ASSETS = [
   { image: "/assets/transit-vessel.png",   labelKey: "home.artifacts.vessel.label",   titleKey: "home.artifacts.vessel.title",   bodyKey: "home.artifacts.vessel.body" },
   { image: "/assets/habitat-suite.png",    labelKey: "home.artifacts.habitat.label",  titleKey: "home.artifacts.habitat.title",  bodyKey: "home.artifacts.habitat.body" },
   { image: "/assets/identity-passport.png", labelKey: "home.artifacts.identity.label", titleKey: "home.artifacts.identity.title", bodyKey: "home.artifacts.identity.body" },
+] as const;
+
+const SERVICE_HREFS = [
+  SITE_ROUTES.transit,
+  SITE_ROUTES.identity,
+  SITE_ROUTES.habitat,
+  SITE_ROUTES.logistics,
 ] as const;
 
 export default function Home() {
@@ -45,8 +53,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 03 Earth-Moon Path — 4 step visualization ── */}
-      <section className="home-path" data-fade>
+      {/* ── 03 Definition — Past, present, future ── */}
+      <section className="home-definition" id="definition" data-fade>
+        <p className="eyebrow">{t(lang, "home.definition.eyebrow")}</p>
+        <h2 className="section-title">{t(lang, "home.definition.title")}</h2>
+        <p className="section-lead">{t(lang, "home.definition.body")}</p>
+        <ol className="definition-timeline">
+          {["past", "present", "future"].map((time, index) => (
+            <li key={time}>
+              <span>{`0${index + 1}`}</span>
+              <h3>{t(lang, `home.definition.${time}.title`)}</h3>
+              <p>{t(lang, `home.definition.${time}.body`)}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="definition-actions">
+          <Link href={SITE_ROUTES.archive} className="text-link">{t(lang, "home.definition.archive")} →</Link>
+          <Link href={SITE_ROUTES.missions} className="text-link">{t(lang, "home.definition.missions")} →</Link>
+        </div>
+      </section>
+
+      {/* ── 04 Earth-Moon Path — 4 step visualization ── */}
+      <section className="home-path" id="path" data-fade>
         <p className="eyebrow">{t(lang, "home.path.eyebrow")}</p>
         <h2 className="section-title">{t(lang, "home.path.title")}</h2>
         <div className="path-steps">
@@ -61,7 +89,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 04 Human Journey — 5 phase strip ── */}
+      {/* ── 05 Human Journey — 5 phase strip ── */}
       <section className="home-journey" data-fade>
         <p className="eyebrow">{t(lang, "home.journey.eyebrow")}</p>
         <h2 className="section-title">{t(lang, "home.journey.title")}</h2>
@@ -76,7 +104,7 @@ export default function Home() {
         </ol>
       </section>
 
-      {/* ── 05 Service System — 4 service cards ── */}
+      {/* ── 06 Service System — 4 service cards ── */}
       <section className="home-service" data-fade>
         <p className="eyebrow">{t(lang, "home.service.eyebrow")}</p>
         <h2 className="section-title">{t(lang, "home.service.title")}</h2>
@@ -86,12 +114,15 @@ export default function Home() {
               <span className="service-num">{`0${i}`}</span>
               <h3>{t(lang, `home.service.0${i}.name`)}</h3>
               <p>{t(lang, `home.service.0${i}.body`)}</p>
+              <Link href={SERVICE_HREFS[i - 1]} className="text-link">
+                {t(lang, "home.service.open")} →
+              </Link>
             </article>
           ))}
         </div>
       </section>
 
-      {/* ── 06 Network — 3 product images ── */}
+      {/* ── 07 Network — 3 product images ── */}
       <section className="home-network" data-fade>
         <p className="eyebrow">{t(lang, "home.network.eyebrow")}</p>
         <h2 className="section-title">{t(lang, "home.network.title")}</h2>
@@ -113,12 +144,15 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <Link href={SITE_ROUTES.network} className="text-link">
+          {t(lang, "home.network.cta")} →
+        </Link>
       </section>
 
-      {/* ── 07 Safety & Trust ── */}
+      {/* ── 08 Safety & Trust ── */}
       <SafetyTrust />
 
-      {/* ── 08 Final CTA ── */}
+      {/* ── 09 Final CTA ── */}
       <FinalCTA />
     </div>
   );

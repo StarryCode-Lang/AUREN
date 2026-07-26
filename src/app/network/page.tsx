@@ -4,6 +4,8 @@ import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import PageHeader from "@/components/sections/page-header";
 import ConceptBadge from "@/components/sections/concept-badge";
+import Link from "next/link";
+import { SITE_ROUTES } from "@/lib/site-map";
 
 type SpecRow = { label: string; value: string; ok?: boolean };
 
@@ -123,6 +125,9 @@ export default function NetworkPage() {
       <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: 32 }}>
         <ConceptBadge variant="simulated" />
       </div>
+      <Link href={SITE_ROUTES.networkInfrastructure} className="text-link">
+        {t(lang, "net.infrastructureCta")}
+      </Link>
       <div className="net-timeline">
         {NODES.map((node) => (
           <article

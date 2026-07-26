@@ -1,14 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { SITE_ROUTES } from "@/lib/site-map";
+import LegacyRedirect from "@/components/layout/legacy-redirect";
 import PageHeader from "@/components/sections/page-header";
 import TypeCard from "@/components/sections/type-card";
 import ConceptBadge from "@/components/sections/concept-badge";
 
 export default function IdentityPage() {
+  const pathname = usePathname();
   const { lang } = useLang();
+
+  if (pathname === "/identity") return <LegacyRedirect href={SITE_ROUTES.identity} />;
 
   const TYPES = [
     { num: "01", name: t(lang, "id.type.citizen"), body: t(lang, "id.type.citizen.body") },

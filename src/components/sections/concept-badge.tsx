@@ -2,21 +2,21 @@
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 
-type Variant = "concept" | "simulated" | "conceptual";
+export type ConceptVariant = "concept" | "simulated" | "conceptual";
 
-const KEY_MAP: Record<Variant, string> = {
+const KEY_MAP: Record<ConceptVariant, string> = {
   concept: "sim.concept",
   simulated: "sim.simulated",
   conceptual: "sim.conceptual",
 };
 
-const STYLE: Record<Variant, React.CSSProperties> = {
+const STYLE: Record<ConceptVariant, React.CSSProperties> = {
   concept: { color: "var(--orbit-blue)", borderColor: "var(--orbit-blue)" },
   simulated: { color: "var(--system-gray)", borderColor: "var(--hairline)" },
   conceptual: { color: "var(--graphite)", borderColor: "var(--graphite)" },
 };
 
-export default function ConceptBadge({ variant, inline }: { variant: Variant; inline?: boolean }) {
+export default function ConceptBadge({ variant, inline }: { variant: ConceptVariant; inline?: boolean }) {
   const { lang } = useLang();
   return (
     <span

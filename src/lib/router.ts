@@ -1,4 +1,5 @@
 import { t, type Lang } from "@/lib/i18n";
+import { SITE_ROUTES } from "@/lib/site-map";
 
 export type Intent =
   | "travel"
@@ -34,65 +35,65 @@ const ROUTE_MAP: Record<
 > = {
   travel: {
     steps: [
-      { labelKey: "route.travel.1", href: "/transit" },
-      { labelKey: "route.travel.2", href: "/about" },
+      { labelKey: "route.travel.1", href: SITE_ROUTES.journey },
+      { labelKey: "route.travel.2", href: SITE_ROUTES.transit },
     ],
     timeKey: "route.travel.time",
   },
   explore: {
     steps: [
-      { labelKey: "route.explore.1", href: "/" },
-      { labelKey: "route.explore.2", href: "/network" },
+      { labelKey: "route.explore.1", href: SITE_ROUTES.explore },
+      { labelKey: "route.explore.2", href: SITE_ROUTES.network },
     ],
     timeKey: "route.explore.time",
   },
   research: {
     steps: [
-      { labelKey: "route.research.1", href: "/infrastructure" },
-      { labelKey: "route.research.2", href: "/journal" },
+      { labelKey: "route.research.1", href: SITE_ROUTES.networkInfrastructure },
+      { labelKey: "route.research.2", href: SITE_ROUTES.journal },
     ],
     timeKey: "route.research.time",
   },
   cargo: {
     steps: [
-      { labelKey: "route.cargo.1", href: "/transit" },
-      { labelKey: "route.cargo.2", href: "/network" },
+      { labelKey: "route.cargo.1", href: SITE_ROUTES.logistics },
+      { labelKey: "route.cargo.2", href: SITE_ROUTES.network },
     ],
     timeKey: "route.cargo.time",
   },
   habitat: {
     steps: [
-      { labelKey: "route.habitat.1", href: "/habitat" },
-      { labelKey: "route.habitat.2", href: "/about" },
+      { labelKey: "route.habitat.1", href: SITE_ROUTES.habitat },
+      { labelKey: "route.habitat.2", href: SITE_ROUTES.company },
     ],
     timeKey: "route.habitat.time",
   },
   professional: {
     steps: [
-      { labelKey: "route.professional.1", href: "/infrastructure" },
-      { labelKey: "route.professional.2", href: "/network" },
+      { labelKey: "route.professional.1", href: SITE_ROUTES.networkInfrastructure },
+      { labelKey: "route.professional.2", href: SITE_ROUTES.company },
     ],
     timeKey: "route.professional.time",
   },
   archive: {
     steps: [
-      { labelKey: "route.archive.1", href: "/journal" },
-      { labelKey: "route.archive.2", href: "/about" },
+      { labelKey: "route.archive.1", href: SITE_ROUTES.archive },
+      { labelKey: "route.archive.2", href: SITE_ROUTES.company },
     ],
     timeKey: "route.archive.time",
   },
   missions: {
     steps: [
-      { labelKey: "route.missions.1", href: "/journal" },
-      { labelKey: "route.missions.2", href: "/network" },
+      { labelKey: "route.missions.1", href: SITE_ROUTES.missions },
+      { labelKey: "route.missions.2", href: SITE_ROUTES.network },
     ],
     timeKey: "route.missions.time",
   },
   unknown: {
     steps: [
-      { labelKey: "route.unknown.1", href: "/" },
-      { labelKey: "route.unknown.2", href: "/network" },
-      { labelKey: "route.unknown.3", href: "/journal" },
+      { labelKey: "route.unknown.1", href: SITE_ROUTES.explore },
+      { labelKey: "route.unknown.2", href: SITE_ROUTES.services },
+      { labelKey: "route.unknown.3", href: SITE_ROUTES.journal },
     ],
     timeKey: "route.unknown.time",
   },

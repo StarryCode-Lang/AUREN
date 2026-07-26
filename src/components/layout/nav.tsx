@@ -1,41 +1,63 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { PRIMARY_NAV, SITE_ROUTES } from "@/lib/site-map";
 import LangSwitch from "@/components/layout/lang-switch";
-
-const ROUTE_KEYS: { href: string; key: string }[] = [
-  { href: "/network", key: "nav.network" },
-  { href: "/transit", key: "nav.transit" },
-  { href: "/habitat", key: "nav.habitat" },
-  { href: "/identity", key: "nav.identity" },
-  { href: "/infrastructure", key: "nav.infrastructure" },
-  { href: "/journal", key: "nav.journal" },
-  { href: "/about", key: "nav.about" },
-];
 
 export default function Nav() {
   const pathname = usePathname();
   const { lang } = useLang();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   return (
     <nav className="site-nav" aria-label={t(lang, "nav.primary")}>
-      <Link href="/" className="brand" aria-label={t(lang, "nav.homeAria")}>
+      <Link href={SITE_ROUTES.home} className="brand" aria-label={t(lang, "nav.homeAria")}>
         AUREN
       </Link>
-      <div className="nav-links">
-        {ROUTE_KEYS.map((r) => (
+      <div className="nav-links nav-desktop-links">
+        {PRIMARY_NAV.map((r) => (
           <Link
             key={r.href}
             href={r.href}
-            className={`nav-link${pathname === r.href ? " is-active" : ""}`}
+            className={`nav-link${isActive(r.href) ? " is-active" : ""}`}
           >
             {t(lang, r.key)}
           </Link>
         ))}
+        <span className="nav-divider" aria-hidden="true" />
+        <Link href={SITE_ROUTES.journey} className={`nav-utility${isActive(SITE_ROUTES.journey) ? " is-active" : ""}`}>
+          {t(lang, "nav.bookTransit")}
+        </Link>
+        <Link href={SITE_ROUTES.myAuren} className={`nav-utility${isActive(SITE_ROUTES.myAuren) ? " is-active" : ""}`}>
+          {t(lang, "nav.myAuren")}
+        </Link>
         <LangSwitch />
       </div>
+      <button className="nav-menu-button" type="button" aria-expanded={menuOpen} aria-controls="auren-mobile-nav" aria-label={t(lang, menuOpen ? "nav.closeMenu" : "nav.openMenu")} onClick={() => setMenuOpen((open) => !open)}>
+        <span />
+        <span />
+      </button>
+      {menuOpen ? (
+        <div className="nav-mobile-panel" id="auren-mobile-nav">
+          {PRIMARY_NAV.map((r) => (
+            <Link key={r.href} href={r.href} className={`nav-mobile-link${isActive(r.href) ? " is-active" : ""}`}>{t(lang, r.key)}</Link>
+          ))}
+          <div className="nav-mobile-utility">
+            <Link href={SITE_ROUTES.journey}>{t(lang, "nav.bookTransit")}</Link>
+            <Link href={SITE_ROUTES.myAuren}>{t(lang, "nav.myAuren")}</Link>
+            <LangSwitch />
+          </div>
+        </div>
+      ) : null}
     </nav>
   );
 }
