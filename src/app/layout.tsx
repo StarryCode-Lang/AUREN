@@ -3,8 +3,10 @@ import { Inter } from "next/font/google";
 import { LangProvider } from "@/hooks/use-lang";
 import Nav from "@/components/layout/nav";
 import Footer from "@/components/layout/footer";
+import SkipLink from "@/components/layout/skip-link";
 import FadeReveal from "@/components/motion/fade-reveal";
 import PageTransition from "@/components/motion/page-transition";
+import { MotionModeProvider } from "@/components/motion/motion-mode";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,9 +17,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AUREN | Movement Without Boundaries",
+  title: "AUREN — Lunar System 1.0",
   description:
-    "AUREN is civil infrastructure for human interworld mobility: scheduled transit, long-duration habitat, and a neutral identity layer across Earth and lunar space.",
+    "AUREN connects exploration history, current missions, and future Earth–Moon service concepts through an immersive lunar experience.",
+  openGraph: {
+    title: "AUREN — Lunar System 1.0",
+    description:
+      "An immersive, clearly labeled concept for future Earth–Moon movement, services, and shared infrastructure.",
+    type: "website",
+  },
+  robots: { index: true, follow: true },
   other: { "theme-color": "#F7F5F2" },
 };
 
@@ -27,14 +36,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={inter.variable} data-scroll-behavior="smooth" data-motion-mode="static">
       <body>
-        <LangProvider>
-          <Nav />
-          <main className="site-main"><PageTransition>{children}</PageTransition></main>
-          <Footer />
-          <FadeReveal />
-        </LangProvider>
+        <MotionModeProvider>
+          <LangProvider>
+            <SkipLink />
+            <Nav />
+            <main id="main-content" className="site-main" tabIndex={-1}><PageTransition>{children}</PageTransition></main>
+            <Footer />
+            <FadeReveal />
+          </LangProvider>
+        </MotionModeProvider>
       </body>
     </html>
   );

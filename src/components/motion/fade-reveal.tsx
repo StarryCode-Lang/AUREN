@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useMotionMode } from "@/components/motion/motion-mode";
 
 // [data-fade] elements rise in once when they scroll into view.
 // Uses IntersectionObserver + MutationObserver so new elements
 // injected by client-side navigation are also picked up.
 export default function FadeReveal() {
   const observerRef = useRef<IntersectionObserver | null>(null);
+  const motionMode = useMotionMode();
 
   useEffect(() => {
-    document.documentElement.classList.add("motion-ready");
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const shouldReveal = motionMode !== "static";
+    document.documentElement.classList.toggle("motion-ready", shouldReveal);
 
     const drawLines = (root: ParentNode) => {
       root
@@ -25,7 +26,7 @@ export default function FadeReveal() {
     };
 
     const observeElement = (el: HTMLElement) => {
-      if (reduce) {
+      if (!shouldReveal) {
         el.classList.add("is-visible");
         drawLines(el);
         return;
@@ -33,7 +34,7 @@ export default function FadeReveal() {
       observerRef.current?.observe(el);
     };
 
-    if (!reduce) {
+    if (shouldReveal) {
       observerRef.current = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -77,7 +78,7 @@ export default function FadeReveal() {
       observerRef.current?.disconnect();
       mutationObserver.disconnect();
     };
-  }, []);
+  }, [motionMode]);
 
   return null;
 }

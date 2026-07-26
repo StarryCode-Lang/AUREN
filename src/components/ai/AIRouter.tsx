@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { matchIntent, buildRoute, type Intent } from "@/lib/router";
+import { useMotionMode } from "@/components/motion/motion-mode";
 import styles from "./AIRouter.module.css";
 
 type Phase = "idle" | "processing" | "confirm";
@@ -13,6 +14,7 @@ const QUICK_CHIP_KEYS = ["ai.quick1", "ai.quick2", "ai.quick3"] as const;
 
 export default function AIRouter() {
   const { lang } = useLang();
+  const motionMode = useMotionMode();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -148,7 +150,7 @@ export default function AIRouter() {
 
       {phase === "processing" && (
         <div className={styles.processing} aria-live="polite">
-          <span className={styles.pulse} aria-hidden="true" />
+          <span className={styles.pulse} data-motion-loop={motionMode !== "full" ? "" : undefined} aria-hidden="true" />
           <span>{t(lang, "ai.processing")}</span>
         </div>
       )}

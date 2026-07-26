@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { PRIMARY_NAV, SITE_ROUTES } from "@/lib/site-map";
 import LangSwitch from "@/components/layout/lang-switch";
+import { useMotionMode } from "@/components/motion/motion-mode";
 
 export default function Nav() {
   const pathname = usePathname();
   const { lang } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isHomeScrolled, setIsHomeScrolled] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const motionMode = useMotionMode();
+  const animateMenu = motionMode === "full";
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
@@ -61,10 +63,10 @@ export default function Nav() {
         <motion.div
           className="nav-mobile-panel"
           id="auren-mobile-nav"
-          initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+          initial={animateMenu ? { opacity: 0, y: -8 } : false}
           animate={{ opacity: 1, y: 0 }}
-          exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          exit={animateMenu ? { opacity: 0, y: -8 } : undefined}
+          transition={{ duration: animateMenu ? 0.24 : 0, ease: [0.22, 1, 0.36, 1] }}
         >
           {PRIMARY_NAV.map((r) => (
             <Link key={r.href} href={r.href} className={`nav-mobile-link${isActive(r.href) ? " is-active" : ""}`}>{t(lang, r.key)}</Link>

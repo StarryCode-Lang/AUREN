@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from "react";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { SITE_ROUTES } from "@/lib/site-map";
@@ -26,13 +27,16 @@ const SERVICE_HREFS = [
 
 export default function Home() {
   const { lang } = useLang();
+  const [moonImageFailed, setMoonImageFailed] = useState(false);
 
   return (
     <div className="home-page">
       <div className="home-lunar-sequence">
         <div className="lunar-sequence-viewport" aria-hidden="true">
-          <div className="lunar-sequence-moon">
-            <Image src="/assets/lunar-globe-v1.png" alt="" fill sizes="(max-width: 768px) 150vw, 140vw" priority />
+          <div className={`lunar-sequence-moon${moonImageFailed ? " is-fallback" : ""}`}>
+            {moonImageFailed ? <span className="lunar-sequence-fallback" /> : (
+              <Image src="/assets/lunar-globe-v1.png" alt="" fill sizes="(max-width: 768px) 150vw, 140vw" priority onError={() => setMoonImageFailed(true)} />
+            )}
           </div>
         </div>
 
@@ -47,7 +51,7 @@ export default function Home() {
               <AIRouter />
             </div>
           </div>
-          <span className="scroll-cue" aria-hidden="true">
+          <span className="scroll-cue" data-motion-loop aria-hidden="true">
             ↓ {t(lang, "hero.scroll").replace(/↓\s*/, "")}
           </span>
         </section>

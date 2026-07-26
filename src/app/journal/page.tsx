@@ -4,40 +4,48 @@ import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import PageHeader from "@/components/sections/page-header";
 import ConceptBadge from "@/components/sections/concept-badge";
+import Link from "next/link";
+import { SITE_ROUTES } from "@/lib/site-map";
 
 export default function JournalPage() {
   const { lang } = useLang();
 
-  const ENTRIES = [
+  const LANES = [
     {
-      date: "2034.03.18",
-      tag: t(lang, "jour.tags.transit"),
-      title: t(lang, "jour.entry1.title"),
-      body: t(lang, "jour.entry1.body"),
+      index: "01",
+      tag: t(lang, "journal.lane.missions.tag"),
+      title: t(lang, "journal.lane.missions.title"),
+      body: t(lang, "journal.lane.missions.body"),
     },
     {
-      date: "2034.02.27",
-      tag: t(lang, "jour.tags.network"),
-      title: t(lang, "jour.entry2.title"),
-      body: t(lang, "jour.entry2.body"),
+      index: "02",
+      tag: t(lang, "journal.lane.engineering.tag"),
+      title: t(lang, "journal.lane.engineering.title"),
+      body: t(lang, "journal.lane.engineering.body"),
     },
     {
-      date: "2034.01.12",
-      tag: t(lang, "jour.tags.habitat"),
-      title: t(lang, "jour.entry3.title"),
-      body: t(lang, "jour.entry3.body"),
+      index: "03",
+      tag: t(lang, "journal.lane.habitat.tag"),
+      title: t(lang, "journal.lane.habitat.title"),
+      body: t(lang, "journal.lane.habitat.body"),
     },
     {
-      date: "2033.11.03",
-      tag: t(lang, "jour.tags.infra"),
-      title: t(lang, "jour.entry4.title"),
-      body: t(lang, "jour.entry4.body"),
+      index: "04",
+      tag: t(lang, "journal.lane.research.tag"),
+      title: t(lang, "journal.lane.research.title"),
+      body: t(lang, "journal.lane.research.body"),
     },
     {
-      date: "2033.08.21",
-      tag: t(lang, "jour.tags.identity"),
-      title: t(lang, "jour.entry5.title"),
-      body: t(lang, "jour.entry5.body"),
+      index: "05",
+      tag: t(lang, "journal.lane.updates.tag"),
+      title: t(lang, "journal.lane.updates.title"),
+      body: t(lang, "journal.lane.updates.body"),
+    },
+    {
+      index: "06",
+      tag: t(lang, "journal.lane.stories.tag"),
+      title: t(lang, "journal.lane.stories.title"),
+      body: t(lang, "journal.lane.stories.body"),
     },
   ];
 
@@ -54,18 +62,40 @@ export default function JournalPage() {
       <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: 32 }}>
         <ConceptBadge variant="conceptual" />
       </div>
+      <p className="section-lead" data-fade style={{ marginTop: 0 }}>
+        {t(lang, "journal.boundary")}
+      </p>
       <div className="journal-list" style={{ marginTop: 64 }}>
-        {ENTRIES.map((e) => (
-          <article className="journal-item" data-fade key={`${e.date}-${e.tag}`}>
-            <span className="date">{e.date}</span>
+        {LANES.map((lane) => (
+          <article className="journal-item" data-fade key={lane.index}>
+            <span className="date">{lane.index}</span>
             <div>
-              <h3>{e.title}</h3>
-              <p>{e.body}</p>
+              <h3>{lane.title}</h3>
+              <p>{lane.body}</p>
             </div>
-            <span className="tag">{e.tag}</span>
+            <span className="tag">{lane.tag}</span>
           </article>
         ))}
       </div>
+      <section className="route-index-group" data-fade aria-labelledby="journal-related-title">
+        <p className="eyebrow" id="journal-related-title">{t(lang, "journal.related")}</p>
+        <div className="route-index-list">
+          <Link className="route-index-item" href={SITE_ROUTES.archive}>
+            <span>
+              <strong>{t(lang, "journal.related.archive.title")}</strong>
+              <span>{t(lang, "journal.related.archive.body")}</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link className="route-index-item" href={SITE_ROUTES.missions}>
+            <span>
+              <strong>{t(lang, "journal.related.missions.title")}</strong>
+              <span>{t(lang, "journal.related.missions.body")}</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

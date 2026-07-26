@@ -23,6 +23,10 @@
   --ring: var(--orbit-blue);
   --radius: 0;
   --font: var(--font-inter), "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --motion-fast: 180ms;
+  --motion-standard: 360ms;
+  --motion-section: 720ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -66,6 +70,22 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 14px;
+  background: var(--graphite);
+  color: var(--moon);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transform: translateY(-160%);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+
+.skip-link:focus-visible { transform: translateY(0); }
 
 ::selection {
   background: var(--orbit-blue);
@@ -556,6 +576,18 @@ html:not(.motion-ready) [data-fade] {
 }
 
 .lunar-sequence-moon img { object-fit: contain; }
+
+.lunar-sequence-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 31%, rgba(255, 255, 255, 0.92) 0 1%, transparent 1.4%),
+    radial-gradient(circle at 58% 46%, rgba(67, 67, 67, 0.11) 0 3%, transparent 3.4%),
+    radial-gradient(circle at 45% 62%, rgba(96, 96, 96, 0.09) 0 5%, transparent 5.8%),
+    radial-gradient(circle at 37% 33%, #fbfaf6 0%, #e5e3de 58%, #c9c7c1 100%);
+}
 
 .home-page {
   min-height: 100vh;
@@ -2350,6 +2382,39 @@ html:not(.motion-ready) [data-fade] {
     opacity: 1;
     transform: none;
   }
+}
+
+html[data-motion-mode="reduced"] [data-motion-loop],
+html[data-motion-mode="static"] [data-motion-loop] {
+  animation: none !important;
+}
+
+html[data-motion-mode="reduced"] [data-fade] {
+  transform: none;
+  transition: opacity 220ms var(--ease-standard);
+}
+
+html[data-motion-mode="reduced"] [data-media-reveal] {
+  transition-duration: 220ms;
+}
+
+html[data-motion-mode="static"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion-mode="static"] [data-fade] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html[data-motion-mode="static"] [data-media-reveal] {
+  clip-path: inset(0);
+  transition: none;
+}
+
+html[data-motion-mode="static"] .skip-link {
+  transition: none;
 }
 
 /* ---------- Responsive ---------- */
