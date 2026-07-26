@@ -9,6 +9,7 @@ import AIRouter from "@/components/ai/AIRouter";
 import ConceptBadge from "@/components/sections/concept-badge";
 import SafetyTrust from "@/components/sections/safety-trust";
 import FinalCTA from "@/components/sections/final-cta";
+import LunarReveal from "@/components/motion/lunar-reveal";
 
 const ASSETS = [
   { image: "/assets/transit-vessel.png",   labelKey: "home.artifacts.vessel.label",   titleKey: "home.artifacts.vessel.title",   bodyKey: "home.artifacts.vessel.body" },
@@ -29,7 +30,7 @@ export default function Home() {
   return (
     <div className="home-page">
       {/* ── 01 Hero ── */}
-      <section className="screen home-hero" data-fade>
+      <section className="screen home-hero">
         <p className="eyebrow-top">{t(lang, "home.hero.kicker")}</p>
         <div className="home-hero-inner">
           <ConceptBadge variant="concept" />
@@ -44,14 +45,8 @@ export default function Home() {
         </span>
       </section>
 
-      {/* ── 02 Reveal — moon local visual with Earth as small reference ── */}
-      <section className="home-reveal" data-fade>
-        <p className="eyebrow">{t(lang, "home.reveal.eyebrow")}</p>
-        <div className="reveal-stage">
-          <div className="reveal-moon" />
-          <div className="reveal-earth" aria-hidden="true" />
-        </div>
-      </section>
+      {/* ── 02 Reveal — a scrubbed lunar scale reveal, with Earth as reference ── */}
+      <LunarReveal />
 
       {/* ── 03 Definition — Past, present, future ── */}
       <section className="home-definition" id="definition" data-fade>

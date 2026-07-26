@@ -4,6 +4,14 @@
   margin: 0 auto;
 }
 
+:global(.home-hero) .wrapper {
+  max-width: 520px;
+  padding: 12px 18px 14px;
+  background: linear-gradient(90deg, rgba(247, 245, 242, 0.72), rgba(247, 245, 242, 0.46));
+  border: 1px solid rgba(28, 28, 30, 0.2);
+  backdrop-filter: blur(8px);
+}
+
 /* ── Input ── */
 .inputGroup {
   position: relative;
@@ -27,7 +35,7 @@
 .input::placeholder {
   color: var(--system-gray, #8a8a8e);
   font-weight: 300;
-  opacity: 0.7;
+  opacity: 0.92;
 }
 
 .input:focus {
@@ -46,13 +54,13 @@
   display: inline-block;
   padding: 6px 14px;
   border: 1px solid var(--hairline, #c8c8c8);
-  border-radius: 20px;
+  border-radius: 4px;
   background: transparent;
   font-family: var(--font, inherit);
   font-size: 13px;
   font-weight: 300;
   letter-spacing: 0.02em;
-  color: var(--system-gray, #8a8a8e);
+  color: var(--graphite, #1c1c1e);
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
   white-space: nowrap;
