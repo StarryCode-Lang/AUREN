@@ -524,26 +524,40 @@ html:not(.motion-ready) [data-fade] {
   max-width: 480px;
 }
 
-/* Moon surface as atmospheric background — subtle, slow */
+/* Moon White hero: the lunar surface remains the visual subject. */
 .home-hero::before {
   content: "";
   position: absolute;
-  inset: -10%;
-  background: url("/assets/moon-surface.png") center/cover no-repeat;
-  opacity: 0.14;
-  filter: grayscale(0.5) brightness(1.05);
+  inset: 0;
+  background: url("/assets/hero-moon-v1.png") center / cover no-repeat;
+  opacity: 1;
   z-index: 0;
-  animation: moon-drift 180s linear infinite alternate;
+  animation: moon-drift 160s ease-in-out infinite alternate;
 }
 
 @keyframes moon-drift {
-  0%   { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.04) translate(1%, 0.5%); }
+  0%   { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.04) translate3d(-0.8%, 0.4%, 0); }
 }
 
 .home-hero > * {
   position: relative;
   z-index: 1;
+}
+
+.home-hero .home-ai-slot .input {
+  border-bottom-color: rgba(28, 28, 30, 0.48);
+  color: var(--graphite);
+}
+
+.home-hero .home-ai-slot .input::placeholder {
+  color: var(--graphite);
+  opacity: 0.72;
+}
+
+.home-hero .home-ai-slot .chip {
+  border-color: rgba(28, 28, 30, 0.34);
+  color: var(--graphite);
 }
 
 .home-orbit {
@@ -1845,8 +1859,8 @@ html:not(.motion-ready) [data-fade] {
   transform: translateX(-50%);
   width: 120%;
   height: 80%;
-  background: url("/assets/moon-surface.png") center/cover no-repeat;
-  filter: grayscale(0.3) brightness(0.95);
+  background: url("/assets/hero-moon-v1.png") center / cover no-repeat;
+  filter: grayscale(0.15) brightness(0.92);
   border-radius: 50% 50% 0 0;
 }
 .reveal-earth {

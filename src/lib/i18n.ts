@@ -545,7 +545,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "ai.understood":   { en: "I understand you want",                 zh: "我理解你想" },
   "ai.route":        { en: "Suggested route",                       zh: "建议路线" },
   "ai.estimated":    { en: "Estimated time",                        zh: "预计用时" },
-  "ai.start":        { en: "Start journey →",                       zh: "开始旅程 →" },
+  "ai.start":        { en: "Start journey",                         zh: "开始旅程" },
   "ai.adjust":       { en: "Adjust route",                          zh: "调整路线" },
   "ai.skipTo":       { en: "View result directly",                  zh: "直接查看结果" },
   "ai.unknown":      { en: "I couldn't classify your request. Choose a direction:",
