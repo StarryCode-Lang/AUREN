@@ -524,6 +524,35 @@ html:not(.motion-ready) [data-fade] {
   background: linear-gradient(90deg, rgba(247, 245, 242, 0.2) 0%, rgba(247, 245, 242, 0) 52%);
 }
 
+.home-lunar-sequence {
+  position: relative;
+}
+
+.lunar-sequence-viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--moon);
+  pointer-events: none;
+}
+
+.lunar-sequence-moon {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: min(150vw, 1900px);
+  height: min(150vw, 1900px);
+  inset: auto -16vw auto auto;
+  top: -34vh;
+  aspect-ratio: 1;
+  transform-origin: 68% 56%;
+  will-change: transform;
+}
+
+.lunar-sequence-moon img { object-fit: contain; }
+
 .home-page {
   min-height: 100vh;
 }
@@ -544,15 +573,14 @@ html:not(.motion-ready) [data-fade] {
   max-width: 480px;
 }
 
-/* Moon White hero: the lunar surface remains the visual subject. */
+/* Moon White hero: the same lunar surface continues into the reveal scene. */
 .home-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/assets/hero-moon-v1.png") center / cover no-repeat;
-  opacity: 1;
   z-index: 0;
-  animation: moon-drift 160s ease-in-out infinite alternate;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(247, 245, 242, 0.86) 0%, rgba(247, 245, 242, 0.24) 50%, rgba(247, 245, 242, 0.02) 100%);
 }
 
 @keyframes moon-drift {
@@ -563,6 +591,12 @@ html:not(.motion-ready) [data-fade] {
 .home-hero > * {
   position: relative;
   z-index: 1;
+}
+
+.home-lunar-sequence .home-hero {
+  z-index: 1;
+  margin-top: -100svh;
+  background: transparent;
 }
 
 .home-orbit {
@@ -1846,7 +1880,9 @@ html:not(.motion-ready) [data-fade] {
   height: 100vh;
   min-height: 720px;
   overflow: clip;
-  background: var(--moon);
+  background: transparent;
+  margin-top: 0;
+  z-index: 1;
 }
 
 .lunar-reveal-frame {
@@ -1865,19 +1901,6 @@ html:not(.motion-ready) [data-fade] {
   background-size: calc(100% / 12) 100%;
   mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
 }
-
-.lunar-reveal-moon {
-  position: absolute;
-  z-index: 1;
-  width: min(72vw, 980px);
-  aspect-ratio: 1;
-  top: 10vh;
-  right: 4vw;
-  transform-origin: 64% 56%;
-  will-change: transform;
-}
-
-.lunar-reveal-moon img { object-fit: contain; }
 
 .lunar-reveal-copy {
   position: absolute;
@@ -1933,6 +1956,33 @@ html:not(.motion-ready) [data-fade] {
 .lunar-reveal-orbit path { fill: none; stroke: var(--orbit-blue); stroke-width: 1; opacity: 0.55; }
 .lunar-reveal-orbit circle { fill: var(--orbit-blue); }
 .lunar-reveal-index { position: absolute; z-index: 3; right: 48px; bottom: 44px; margin: 0; color: var(--system-gray); font-size: 10px; letter-spacing: 0.18em; }
+
+/* ---------- Explore ---------- */
+.explore-page { padding-bottom: 120px; }
+.explore-intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr); gap: clamp(40px, 7vw, 120px); align-items: center; padding: 0 48px 128px; }
+.explore-intro .section-lead { max-width: 34ch; margin: 24px 0 0; }
+.explore-intro-media { position: relative; min-height: min(42vw, 540px); overflow: hidden; background: var(--outer); }
+.explore-intro-media img { object-fit: cover; transition: transform 700ms var(--ease-standard); }
+.explore-intro-media:hover img { transform: scale(1.025); }
+.explore-sequence { padding: 0 48px; }
+.explore-sequence > .eyebrow { margin: 0 0 24px; }
+.explore-rows { border-top: 1px solid var(--hairline); }
+.explore-row { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr); min-height: 430px; color: inherit; text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.explore-row-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 5vw, 76px) clamp(32px, 6vw, 112px) clamp(32px, 5vw, 76px) 0; }
+.explore-index { color: var(--system-gray); font-size: 11px; letter-spacing: 0.16em; }
+.explore-row h2 { max-width: 10ch; margin: 32px 0 0; font-size: clamp(40px, 4.4vw, 72px); font-weight: 250; line-height: 1.03; letter-spacing: -0.045em; }
+.explore-row p { max-width: 33ch; margin: 24px 0 0; color: var(--system-gray); line-height: 1.7; }
+.text-link { margin-top: 34px; color: var(--orbit-blue); font-size: 13px; letter-spacing: 0.04em; }
+.explore-row-media { position: relative; min-height: 100%; overflow: hidden; background: var(--outer); }
+.explore-row-media img { object-fit: cover; transition: transform 700ms var(--ease-standard); }
+.explore-row:hover .explore-row-media img { transform: scale(1.035); }
+.explore-records { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr); gap: clamp(48px, 8vw, 144px); margin: 128px 48px 0; padding: 64px 0 0; border-top: 1px solid var(--hairline); }
+.explore-records h2 { max-width: 12ch; margin: 22px 0 0; font-size: clamp(36px, 3.7vw, 58px); font-weight: 250; line-height: 1.08; letter-spacing: -0.04em; }
+.explore-record-links { border-top: 1px solid var(--hairline); }
+.explore-record-links a { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; padding: 26px 0; color: inherit; text-decoration: none; border-bottom: 1px solid var(--hairline); }
+.explore-record-links strong { font-size: 18px; font-weight: 500; }
+.explore-record-links span { max-width: 44ch; color: var(--system-gray); line-height: 1.55; }
+.explore-record-links b { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--orbit-blue); font-weight: 400; }
 
 .home-definition {
   max-width: 1280px;
@@ -2414,10 +2464,11 @@ html:not(.motion-ready) [data-fade] {
   .artifact-grid { grid-template-columns: 1fr; }
   .journey-strip { grid-template-columns: repeat(5, auto); overflow-x: auto; }
   .journey-step { min-width: 100px; }
+  .lunar-sequence-viewport { height: min(740px, 105svh); }
+  .lunar-sequence-moon { width: 150vw; height: 150vw; top: 12%; right: -46vw; transform: none !important; }
   .lunar-reveal { height: auto; min-height: 0; overflow: visible; }
   .lunar-reveal-frame { height: min(740px, 105svh); min-height: 600px; }
   .lunar-reveal-grid { inset: 56px 20px 28px; background-size: calc(100% / 4) 100%; }
-  .lunar-reveal-moon { width: min(112vw, 720px); top: 24%; right: -18vw; transform: none !important; }
   .lunar-reveal-copy { top: 14%; left: 24px; right: 24px; width: auto; transform: none !important; opacity: 1 !important; }
   .lunar-reveal-copy h2 { max-width: 12ch; font-size: clamp(40px, 12vw, 58px); }
   .lunar-reveal-copy > p:last-child { max-width: 32ch; font-size: 14px; }
@@ -2429,6 +2480,16 @@ html:not(.motion-ready) [data-fade] {
   .home-service,
   .home-network { padding-left: 24px; padding-right: 24px; }
   .path-line { display: none; }
+  .explore-intro,
+  .explore-records { grid-template-columns: 1fr; gap: 36px; }
+  .explore-intro { padding: 0 24px 80px; }
+  .explore-intro-media { min-height: 62vw; }
+  .explore-sequence { padding: 0 24px; }
+  .explore-row { grid-template-columns: 1fr; min-height: 0; }
+  .explore-row-copy { padding: 40px 0 36px; }
+  .explore-row h2 { max-width: 14ch; }
+  .explore-row-media { min-height: 62vw; }
+  .explore-records { margin: 80px 24px 0; padding-top: 48px; }
 }
 
 @media (max-width: 560px) {

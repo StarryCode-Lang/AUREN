@@ -29,24 +29,32 @@ export default function Home() {
 
   return (
     <div className="home-page">
-      {/* ── 01 Hero ── */}
-      <section className="screen home-hero">
-        <p className="eyebrow-top">{t(lang, "home.hero.kicker")}</p>
-        <div className="home-hero-inner">
-          <ConceptBadge variant="concept" />
-          <h1 className="home-headline">{t(lang, "hero.headline")}</h1>
-          <p className="home-sub">{t(lang, "home.definition.body")}</p>
-          <div className="home-ai-slot">
-            <AIRouter />
+      <div className="home-lunar-sequence">
+        <div className="lunar-sequence-viewport" aria-hidden="true">
+          <div className="lunar-sequence-moon">
+            <Image src="/assets/lunar-globe-v1.png" alt="" fill sizes="(max-width: 768px) 150vw, 140vw" priority />
           </div>
         </div>
-        <span className="scroll-cue" aria-hidden="true">
-          ↓ {t(lang, "hero.scroll").replace(/↓\s*/, "")}
-        </span>
-      </section>
 
-      {/* ── 02 Reveal — a scrubbed lunar scale reveal, with Earth as reference ── */}
-      <LunarReveal />
+        {/* ── 01 Hero ── */}
+        <section className="screen home-hero">
+          <p className="eyebrow-top">{t(lang, "home.hero.kicker")}</p>
+          <div className="home-hero-inner">
+            <ConceptBadge variant="concept" />
+            <h1 className="home-headline">{t(lang, "hero.headline")}</h1>
+            <p className="home-sub">{t(lang, "home.definition.body")}</p>
+            <div className="home-ai-slot">
+              <AIRouter />
+            </div>
+          </div>
+          <span className="scroll-cue" aria-hidden="true">
+            ↓ {t(lang, "hero.scroll").replace(/↓\s*/, "")}
+          </span>
+        </section>
+
+        {/* ── 02 Reveal — the same lunar surface, widened into Earth–Moon scale ── */}
+        <LunarReveal />
+      </div>
 
       {/* ── 03 Definition — Past, present, future ── */}
       <section className="home-definition" id="definition" data-fade>
