@@ -12,9 +12,9 @@ export default function ServicesPage() {
   const { lang } = useLang();
   const services = [
     { href: SITE_ROUTES.transit, titleKey: "services.transit.title", bodyKey: "services.transit.body", image: "/assets/transit-spacecraft.png", alt: "AUREN transit spacecraft concept", code: "01" },
-    { href: SITE_ROUTES.habitat, titleKey: "services.habitat.title", bodyKey: "services.habitat.body", image: "/assets/habitat-interior.png", alt: "AUREN habitat interior concept", code: "02" },
+    { href: SITE_ROUTES.habitat, titleKey: "services.habitat.title", bodyKey: "services.habitat.body", image: "/assets/lunar-habitat-residential-module-v2.png", alt: "AUREN lunar residential habitat module concept", code: "02" },
     { href: SITE_ROUTES.identity, titleKey: "services.identity.title", bodyKey: "services.identity.body", image: "/assets/identity-passport.png", alt: "AUREN identity document concept", code: "03" },
-    { href: SITE_ROUTES.logistics, titleKey: "services.logistics.title", bodyKey: "services.logistics.body", image: "/assets/lunar-station.png", alt: "AUREN lunar station logistics concept", code: "04" },
+    { href: SITE_ROUTES.logistics, titleKey: "services.logistics.title", bodyKey: "services.logistics.body", image: "/assets/lunar-logistics-transfer-bay-v2.png", alt: "AUREN lunar logistics transfer bay concept", code: "04" },
   ];
 
   return (
