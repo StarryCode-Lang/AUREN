@@ -19,6 +19,7 @@ export default function ArchivePage() {
         { href: SITE_ROUTES.missions, titleKey: "archive.related.missions.title", bodyKey: "archive.related.missions.body" },
         { href: SITE_ROUTES.journal, titleKey: "archive.related.journal.title", bodyKey: "archive.related.journal.body" },
       ]}
+      media={{ src: "/assets/mission-archive-editorial-cover.png", alt: "Conceptual exploration archive materials" }}
     />
   );
 }

@@ -3,6 +3,8 @@
 :root {
   color-scheme: light;
   --moon: #f7f5f2;
+  --outer-white: #edebe7;
+  --outer: rgba(237, 235, 231, 0.72);
   --graphite: #1c1c1e;
   --system-gray: #8a8a8e;
   --orbit-blue: #1a3a5c;
@@ -52,7 +54,14 @@ html {
 
 body {
   margin: 0;
-  background: var(--moon);
+  /* Shared Moon White material: a fixed, low-contrast lunar overhead pass
+     keeps all public surfaces in one spatial environment without competing
+     with section content or the hero's lunar scale reveal. */
+  background-color: var(--moon);
+  background-image: linear-gradient(rgba(247, 245, 242, 0.72), rgba(247, 245, 242, 0.72)), url("/assets/moon-surface-foundation.png");
+  background-position: center, center;
+  background-size: cover, cover;
+  background-attachment: fixed, fixed;
   color: var(--graphite);
   font-family: var(--font);
   font-weight: 300;
@@ -581,7 +590,7 @@ html:not(.motion-ready) [data-fade] {
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
-  background: var(--moon);
+  background: transparent;
   pointer-events: none;
 }
 
@@ -639,7 +648,7 @@ html:not(.motion-ready) [data-fade] {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(247, 245, 242, 0.86) 0%, rgba(247, 245, 242, 0.24) 50%, rgba(247, 245, 242, 0.02) 100%);
+  background: linear-gradient(90deg, rgba(247, 245, 242, 0.76) 0%, rgba(247, 245, 242, 0.2) 50%, rgba(247, 245, 242, 0.02) 100%);
 }
 
 @keyframes moon-drift {
@@ -2178,6 +2187,42 @@ html:not(.motion-ready) [data-fade] {
   margin-bottom: 40px;
 }
 
+.concept-landing-media,
+.record-skeleton-media {
+  position: relative;
+  width: min(100%, 960px);
+  aspect-ratio: 16 / 9;
+  margin: 48px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--outer-white);
+}
+
+.concept-landing-media img,
+.record-skeleton-media img {
+  object-fit: cover;
+  filter: saturate(0.72) contrast(0.94) brightness(1.02);
+}
+
+.record-skeleton-media {
+  aspect-ratio: 16 / 10;
+}
+
+.home-network-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  margin: 48px 0;
+  overflow: hidden;
+  border: 1px solid rgba(28, 28, 30, 0.18);
+  background: var(--graphite);
+}
+
+.home-network-visual img {
+  object-fit: cover;
+  filter: saturate(0.72) contrast(0.94) brightness(0.88);
+}
+
 .legacy-redirect {
   min-height: calc(100vh - 112px);
 }
@@ -2443,6 +2488,10 @@ html[data-motion-mode="static"] .skip-link {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
+  body {
+    background-attachment: scroll, scroll;
+  }
+
   .site-nav {
     padding: 0 20px;
     height: 56px;

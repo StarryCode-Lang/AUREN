@@ -101,8 +101,24 @@ const ROUTE_MAP: Record<
 
 export function matchIntent(input: string): Intent {
   const lower = input.toLowerCase();
-  for (const [intent, words] of Object.entries(KEYWORDS)) {
-    if (words.some((w) => lower.includes(w.toLowerCase()))) return intent as Intent;
+  const rankedIntents = Object.keys(KEYWORDS) as Exclude<Intent, "unknown">[];
+  const scores = rankedIntents.map((intent) => ({
+    intent,
+    score: KEYWORDS[intent].reduce(
+      (total, keyword) => total + (lower.includes(keyword.toLowerCase()) ? 1 : 0),
+      0,
+    ),
+  }));
+  const highestScore = Math.max(...scores.map(({ score }) => score));
+  if (highestScore === 0) return "unknown";
+
+  // A single shared noun such as “月球” cannot outweigh an explicit user goal
+  // such as “探索”. The order only resolves genuine scoring ties.
+  const tieBreakOrder: Intent[] = ["explore", "travel", "research", "cargo", "habitat", "professional", "archive", "missions"];
+  for (const intent of tieBreakOrder) {
+    if (scores.some((entry) => entry.intent === intent && entry.score === highestScore)) {
+      return intent;
+    }
   }
   return "unknown";
 }

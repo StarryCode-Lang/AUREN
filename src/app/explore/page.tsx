@@ -47,7 +47,7 @@ export default function ExplorePage() {
           <p className="section-lead">{t(lang, "explore.lead")}</p>
         </div>
         <div className="explore-intro-media" data-media-reveal>
-          <AssetImage src="/assets/terminal-ert.png" alt="AUREN Earth Gateway terminal concept" fill sizes="(max-width: 800px) 100vw, 48vw" priority />
+          <AssetImage src="/assets/terminal-ert.png" alt="AUREN Earth Gateway terminal concept" fill sizes="(max-width: 800px) 100vw, 48vw" loading="eager" />
         </div>
       </section>
 

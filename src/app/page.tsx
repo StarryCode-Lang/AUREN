@@ -13,12 +13,6 @@ import FinalCTA from "@/components/sections/final-cta";
 import LunarReveal from "@/components/motion/lunar-reveal";
 import AssetImage from "@/components/ui/asset-image";
 
-const ASSETS = [
-  { image: "/assets/transit-vessel.png",   labelKey: "home.artifacts.vessel.label",   titleKey: "home.artifacts.vessel.title",   bodyKey: "home.artifacts.vessel.body" },
-  { image: "/assets/habitat-suite.png",    labelKey: "home.artifacts.habitat.label",  titleKey: "home.artifacts.habitat.title",  bodyKey: "home.artifacts.habitat.body" },
-  { image: "/assets/identity-passport.png", labelKey: "home.artifacts.identity.label", titleKey: "home.artifacts.identity.title", bodyKey: "home.artifacts.identity.body" },
-] as const;
-
 const SERVICE_HREFS = [
   SITE_ROUTES.transit,
   SITE_ROUTES.identity,
@@ -131,28 +125,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 07 Network — 3 product images ── */}
+      {/* ── 07 Network — one Earth–Moon relationship visual ── */}
       <section className="home-network" data-fade>
         <p className="eyebrow">{t(lang, "home.network.eyebrow")}</p>
         <h2 className="section-title">{t(lang, "home.network.title")}</h2>
         <p className="section-lead">{t(lang, "home.network.body")}</p>
-        <div className="artifact-grid">
-          {ASSETS.map((asset) => (
-            <article className="artifact-item" key={asset.image}>
-              <div className="artifact-img">
-                <AssetImage
-                  src={asset.image}
-                  alt={t(lang, asset.titleKey)}
-                  width={720}
-                  height={540}
-                />
-              </div>
-              <p className="artifact-label">{t(lang, asset.labelKey)}</p>
-              <h3 className="artifact-title">{t(lang, asset.titleKey)}</h3>
-              <p className="artifact-body">{t(lang, asset.bodyKey)}</p>
-            </article>
-          ))}
-        </div>
+        <figure className="home-network-visual" data-media-reveal>
+          <AssetImage src="/assets/earth-moon-network-concept.png" alt="Conceptual Earth–Moon network relationship" fill sizes="(max-width: 900px) 100vw, 1200px" />
+        </figure>
         <Link href={SITE_ROUTES.network} className="text-link">
           {t(lang, "home.network.cta")} →
         </Link>

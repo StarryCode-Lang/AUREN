@@ -5,6 +5,7 @@ import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import AssetImage from "@/components/ui/asset-image";
 
 type StaticItem = {
   titleKey: string;
@@ -23,6 +24,7 @@ type Props = {
   standardItems: StaticItem[];
   relatedTitleKey: string;
   relatedItems: LinkItem[];
+  media?: { src: string; alt: string };
 };
 
 export default function RecordSkeleton({
@@ -33,6 +35,7 @@ export default function RecordSkeleton({
   standardItems,
   relatedTitleKey,
   relatedItems,
+  media,
 }: Props) {
   const { lang } = useLang();
 
@@ -41,6 +44,7 @@ export default function RecordSkeleton({
       <PageHeader eyebrow={t(lang, eyebrowKey)} title={t(lang, titleKey)} />
       <ConceptBadge variant="conceptual" />
       <p className="section-lead" data-fade>{t(lang, leadKey)}</p>
+      {media ? <figure className="record-skeleton-media" data-fade><AssetImage src={media.src} alt={media.alt} fill sizes="(max-width: 900px) 100vw, 960px" loading="eager" /></figure> : null}
 
       <section className="route-index-group" data-fade aria-labelledby="record-standard-title">
         <p className="eyebrow" id="record-standard-title">{t(lang, standardTitleKey)}</p>

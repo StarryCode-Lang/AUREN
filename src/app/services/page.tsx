@@ -36,7 +36,7 @@ export default function ServicesPage() {
                 <span className="text-link">{lang === "zh" ? "查看服务概念" : "View service concept"}<span aria-hidden="true">→</span></span>
               </div>
               <div className="service-entry-media" data-media-reveal>
-                <AssetImage src={service.image} alt={service.alt} fill sizes="(max-width: 900px) 100vw, 40vw" />
+                <AssetImage src={service.image} alt={service.alt} fill sizes="(max-width: 900px) 100vw, 40vw" loading={service.code === "01" ? "eager" : "lazy"} />
               </div>
             </Link>
           ))}
