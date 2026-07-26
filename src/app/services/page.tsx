@@ -1,25 +1,47 @@
 "use client";
 
-import RouteIndex from "@/components/sections/route-index";
+import Image from "next/image";
+import Link from "next/link";
+import ConceptBadge from "@/components/sections/concept-badge";
+import PageHeader from "@/components/sections/page-header";
+import { useLang } from "@/hooks/use-lang";
+import { t } from "@/lib/i18n";
 import { SITE_ROUTES } from "@/lib/site-map";
 
 export default function ServicesPage() {
+  const { lang } = useLang();
+  const services = [
+    { href: SITE_ROUTES.transit, titleKey: "services.transit.title", bodyKey: "services.transit.body", image: "/assets/transit-spacecraft.png", alt: "AUREN transit spacecraft concept", code: "01" },
+    { href: SITE_ROUTES.habitat, titleKey: "services.habitat.title", bodyKey: "services.habitat.body", image: "/assets/habitat-interior.png", alt: "AUREN habitat interior concept", code: "02" },
+    { href: SITE_ROUTES.identity, titleKey: "services.identity.title", bodyKey: "services.identity.body", image: "/assets/identity-passport.png", alt: "AUREN identity document concept", code: "03" },
+    { href: SITE_ROUTES.logistics, titleKey: "services.logistics.title", bodyKey: "services.logistics.body", image: "/assets/lunar-station.png", alt: "AUREN lunar station logistics concept", code: "04" },
+  ];
+
   return (
-    <RouteIndex
-      eyebrowKey="services.eyebrow"
-      titleKey="services.title"
-      leadKey="services.lead"
-      groups={[
-        {
-          titleKey: "services.systems",
-          items: [
-            { href: SITE_ROUTES.transit, titleKey: "services.transit.title", bodyKey: "services.transit.body" },
-            { href: SITE_ROUTES.habitat, titleKey: "services.habitat.title", bodyKey: "services.habitat.body" },
-            { href: SITE_ROUTES.identity, titleKey: "services.identity.title", bodyKey: "services.identity.body" },
-            { href: SITE_ROUTES.logistics, titleKey: "services.logistics.title", bodyKey: "services.logistics.body" },
-          ],
-        },
-      ]}
-    />
+    <main className="page services-page">
+      <PageHeader eyebrow={t(lang, "services.eyebrow")} title={t(lang, "services.title")} />
+      <section className="services-intro" data-fade>
+        <ConceptBadge variant="simulated" />
+        <p className="section-lead">{t(lang, "services.lead")}</p>
+      </section>
+      <section className="services-rail" aria-labelledby="services-rail-title">
+        <p className="eyebrow" id="services-rail-title">{t(lang, "services.systems")}</p>
+        <div className="services-list">
+          {services.map((service) => (
+            <Link className="service-entry" href={service.href} key={service.href} data-fade>
+              <div className="service-entry-copy">
+                <span className="service-code">{service.code}</span>
+                <h2>{t(lang, service.titleKey)}</h2>
+                <p>{t(lang, service.bodyKey)}</p>
+                <span className="text-link">{lang === "zh" ? "查看服务概念" : "View service concept"}<span aria-hidden="true">→</span></span>
+              </div>
+              <div className="service-entry-media" data-media-reveal>
+                <Image src={service.image} alt={service.alt} fill sizes="(max-width: 900px) 100vw, 40vw" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }

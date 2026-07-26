@@ -46,7 +46,7 @@ export default function ExplorePage() {
           <ConceptBadge variant="conceptual" />
           <p className="section-lead">{t(lang, "explore.lead")}</p>
         </div>
-        <div className="explore-intro-media">
+        <div className="explore-intro-media" data-media-reveal>
           <Image src="/assets/terminal-ert.png" alt="AUREN Earth Gateway terminal concept" fill sizes="(max-width: 800px) 100vw, 48vw" priority />
         </div>
       </section>
@@ -62,7 +62,7 @@ export default function ExplorePage() {
                 <p>{t(lang, item.bodyKey)}</p>
                 <span className="text-link">{lang === "zh" ? "进入体验" : "Enter experience"} <span aria-hidden="true">→</span></span>
               </div>
-              <div className="explore-row-media">
+              <div className="explore-row-media" data-media-reveal>
                 <Image src={item.image} alt={item.alt} fill sizes="(max-width: 800px) 100vw, 42vw" />
               </div>
             </Link>

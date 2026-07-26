@@ -4,6 +4,7 @@ import { LangProvider } from "@/hooks/use-lang";
 import Nav from "@/components/layout/nav";
 import Footer from "@/components/layout/footer";
 import FadeReveal from "@/components/motion/fade-reveal";
+import PageTransition from "@/components/motion/page-transition";
 import "./globals.css";
 
 const inter = Inter({
@@ -30,7 +31,7 @@ export default function RootLayout({
       <body>
         <LangProvider>
           <Nav />
-          <main className="site-main">{children}</main>
+          <main className="site-main"><PageTransition>{children}</PageTransition></main>
           <Footer />
           <FadeReveal />
         </LangProvider>
