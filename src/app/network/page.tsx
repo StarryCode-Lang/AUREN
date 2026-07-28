@@ -198,12 +198,12 @@ export default function NetworkPage() {
               {content.station}
             </div>
             <AssetImage
-              src="/assets/lunar-globe-v1.png"
+              src="/assets/lunar-globe-transparent.png"
               alt=""
-              width={1024}
-              height={1024}
+              width={1254}
+              height={1254}
               aria-hidden="true"
-              style={{ position: "absolute", right: -64, top: -126, width: 440, height: 440, objectFit: "cover", mixBlendMode: "multiply", opacity: 0.9 }}
+              style={{ position: "absolute", right: -64, top: -126, width: 440, height: 440, objectFit: "contain", opacity: 0.9 }}
             />
             <figcaption id="network-map-caption" className="label" style={{ position: "absolute", left: 24, bottom: 22, maxWidth: 430 }}>
               {content.mapCaption}

@@ -14,7 +14,6 @@ export default function Nav() {
   const pathname = usePathname();
   const { lang } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isHomeScrolled, setIsHomeScrolled] = useState(false);
   const motionMode = useMotionMode();
   const animateMenu = motionMode === "full";
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -23,15 +22,8 @@ export default function Nav() {
     setMenuOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    const update = () => setIsHomeScrolled(pathname === "/" && window.scrollY > 32);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, [pathname]);
-
   return (
-    <nav className={`site-nav${pathname === "/" ? " is-home" : ""}${isHomeScrolled ? " is-elevated" : ""}`} aria-label={t(lang, "nav.primary")}>
+    <nav className="site-nav" aria-label={t(lang, "nav.primary")}>
       <Link href={SITE_ROUTES.home} className="brand" aria-label={t(lang, "nav.homeAria")}>
         AUREN
       </Link>
