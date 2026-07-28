@@ -14,8 +14,8 @@ export default function LunarBackdrop() {
     if (!layer || motionMode === "static") return;
 
     const { gsap, ScrollTrigger } = ensureGsap();
-    const pointerRange = motionMode === "full" ? 8 : 0;
-    const scrollRange = motionMode === "full" ? 28 : 12;
+    const pointerRange = motionMode === "full" ? 24 : 0;
+    const scrollRange = motionMode === "full" ? 84 : 18;
     let pointerX = 0;
     let pointerY = 0;
     let scrollY = 0;
