@@ -58,10 +58,10 @@ body {
      keeps all public surfaces in one spatial environment without competing
      with section content or the hero's lunar scale reveal. */
   background-color: var(--moon);
-  background-image: linear-gradient(rgba(247, 245, 242, 0.38), rgba(247, 245, 242, 0.38)), url("/assets/moon-surface-foundation.png");
-  background-position: center, center;
-  background-size: cover, cover;
-  background-attachment: fixed, fixed;
+  background-image: url("/assets/moon-surface-foundation.png");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
   color: var(--graphite);
   font-family: var(--font);
   font-weight: 300;
@@ -568,16 +568,7 @@ html:not(.motion-ready) [data-fade] {
 }
 
 .home-hero .home-hero-inner {
-  width: min(100% - 96px, 960px);
-}
-
-.home-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(247, 245, 242, 0.2) 0%, rgba(247, 245, 242, 0) 52%);
+  width: min(100% - 96px, 1180px);
 }
 
 .home-lunar-sequence {
@@ -602,21 +593,6 @@ html:not(.motion-ready) [data-fade] {
   margin-top: 40px;
   width: 100%;
   max-width: 480px;
-}
-
-/* Moon White hero: the same lunar surface continues into the reveal scene. */
-.home-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(247, 245, 242, 0.76) 0%, rgba(247, 245, 242, 0.2) 50%, rgba(247, 245, 242, 0.02) 100%);
-}
-
-@keyframes moon-drift {
-  0%   { transform: scale(1.01) translate3d(0, 0, 0); }
-  100% { transform: scale(1.04) translate3d(-0.8%, 0.4%, 0); }
 }
 
 .home-hero > * {
@@ -671,7 +647,7 @@ html:not(.motion-ready) [data-fade] {
   line-height: 0.98;
   letter-spacing: -0.02em;
   margin: 0;
-  max-width: 1120px;
+  max-width: 1180px;
 }
 
 .home-hero .eyebrow-top {
