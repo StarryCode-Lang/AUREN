@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import type { Lang } from "@/lib/i18n";
 import { aurenConfig } from "@/lib/auren-config";
 
@@ -27,6 +28,7 @@ const LangContext = createContext<LangCtx>({ lang: "zh", toggle: () => {} });
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>(aurenConfig.defaultLanguage === "zh-CN" ? "zh" : "en");
+  const pathname = usePathname();
 
   useEffect(() => {
     setLang(getInitialLang());
@@ -38,7 +40,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     const url = new URL(window.location.href);
     url.searchParams.set("lang", lang === "zh" ? "zh-CN" : "en");
     history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-  }, [lang]);
+  }, [lang, pathname]);
 
   const toggle = useCallback(() => {
     setLang((prev) => (prev === "en" ? "zh" : "en"));

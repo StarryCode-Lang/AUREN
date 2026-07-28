@@ -50,7 +50,7 @@ export default function ExplorePage() {
       <section className="explore-records" data-fade aria-labelledby="explore-records-title">
         <div>
           <p className="eyebrow" id="explore-records-title">{t(lang, "explore.records")}</p>
-          <h2>{lang === "zh" ? "将过去与进行中的探索，放在清楚的时间层中。" : "Keep past and ongoing exploration in clear time layers."}</h2>
+          <h2>{lang === "zh" ? "将过去与进行中的探索，放在清楚的时间层中" : "Keep past and ongoing exploration in clear time layers"}</h2>
         </div>
         <div className="explore-record-links">
           <Link href={SITE_ROUTES.archive}><strong>{t(lang, "explore.archive.title")}</strong><span>{t(lang, "explore.archive.body")}</span><b aria-hidden="true">→</b></Link>

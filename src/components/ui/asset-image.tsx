@@ -25,7 +25,7 @@ export default function AssetImage({ alt, className, fill, height, onError, styl
     <Image
       {...props}
       alt={alt}
-      className={className}
+      className={`asset-image${className ? ` ${className}` : ""}`}
       fill={fill}
       height={height}
       width={width}

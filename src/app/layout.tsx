@@ -7,6 +7,7 @@ import SkipLink from "@/components/layout/skip-link";
 import FadeReveal from "@/components/motion/fade-reveal";
 import PageTransition from "@/components/motion/page-transition";
 import { MotionModeProvider } from "@/components/motion/motion-mode";
+import LunarBackdrop from "@/components/motion/lunar-backdrop";
 import "./globals.css";
 
 const inter = Inter({
@@ -49,6 +50,7 @@ export default function RootLayout({
     <html lang="zh-CN" className={inter.variable} data-scroll-behavior="smooth" data-motion-mode="static">
       <body>
         <MotionModeProvider>
+          <LunarBackdrop />
           <LangProvider>
             <SkipLink />
             <Nav />

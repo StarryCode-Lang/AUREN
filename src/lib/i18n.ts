@@ -36,7 +36,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
 
   // ── Route indexes and conceptual placeholders ──
   "explore.eyebrow":    { en: "EXPLORE",        zh: "探索" },
-  "explore.title":      { en: "Follow the path to the Moon.", zh: "沿着通往月球的路径探索。" },
+  "explore.title":      { en: "Follow the path to the Moon", zh: "沿着通往月球的路径探索" },
   "explore.lead":       { en: "Start with the Earth–Moon experience, then enter clearly labeled exploration records.", zh: "先从地月体验开始，再进入清晰标记的探索记录。" },
   "explore.experience": { en: "EXPERIENCE",     zh: "体验" },
   "explore.records":    { en: "RECORDS",        zh: "记录" },
@@ -51,7 +51,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "explore.missions.title": { en: "Mission Tracking", zh: "任务跟进" },
   "explore.missions.body": { en: "A future entry for officially confirmed exploration progress.", zh: "未来用于呈现官方确认探索进程的入口。" },
   "services.eyebrow":   { en: "SERVICES",       zh: "服务" },
-  "services.title":     { en: "One journey, connected systems.", zh: "一段旅程，连接多套系统。" },
+  "services.title":     { en: "One journey, connected systems", zh: "一段旅程，连接多套系统" },
   "services.lead":      { en: "AUREN models the services around future Earth–Moon movement as clearly labeled concepts.", zh: "AUREN 将未来地月移动周边的服务建模为清晰标记的概念。" },
   "services.systems":   { en: "SERVICE CONCEPTS", zh: "服务概念" },
   "services.transit.title": { en: "Transit", zh: "运输" },
@@ -120,12 +120,12 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "identityConcept.back": { en: "Back to Services", zh: "返回服务" },
   "identityConcept.action": { en: "View journey context", zh: "查看旅程语境" },
   "journey.eyebrow":    { en: "SIMULATED JOURNEY", zh: "模拟旅程" },
-  "journey.title":      { en: "Begin a lunar transit concept.", zh: "开始一段月球运输概念旅程。" },
+  "journey.title":      { en: "Begin a lunar transit concept", zh: "开始一段月球运输概念旅程" },
   "journey.body":       { en: "This is not a booking flow. It is a simulated entry into the AUREN transit concept, with no account, payment, or real-world reservation.", zh: "这不是预订流程。它是进入 AUREN 运输概念的模拟入口，不涉及账户、支付或现实世界预订。" },
   "journey.back":       { en: "Back to Home", zh: "返回首页" },
   "journey.action":     { en: "View Transit Concept", zh: "查看运输概念" },
   "myAuren.eyebrow":    { en: "MY AUREN / RESERVED", zh: "我的 AUREN / 预留" },
-  "myAuren.title":      { en: "A personal space, reserved for later.", zh: "一个个人空间，留待未来。" },
+  "myAuren.title":      { en: "A personal space, reserved for later", zh: "一个个人空间，留待未来" },
   "myAuren.body":       { en: "My AUREN is a conceptual placeholder. This version does not offer accounts, identity processing, or personal data storage.", zh: "我的 AUREN 是一个概念占位页。本版本不提供账户、身份处理或个人数据存储。" },
   "myAuren.back":       { en: "Back to Home", zh: "返回首页" },
 
@@ -136,8 +136,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
 
   // ── Home Hero ──
   "hero.brand":         { en: "AUREN",                                   zh: "AUREN" },
-  "brand.slogan":       { en: "Movement without boundaries.",             zh: "跨越边界，无远弗届。" },
-  "hero.headline":      { en: "Movement without boundaries.",             zh: "跨越边界，无远弗届。" },
+  "brand.slogan":       { en: "Movement without boundaries",              zh: "跨越边界，无远弗届" },
+  "hero.headline":      { en: "Movement without boundaries",              zh: "跨越边界，无远弗届" },
   "hero.description":   { en: "Connecting exploration records, current missions, and future Earth–Moon services.",
                            zh: "连接探索记录、当前任务与未来地月服务。" },
   "hero.orbitLabel":    { en: "ORBIT PATH — EARTH TO LUNAR STATION / 384,400 KM", zh: "轨道路径 — 地月站 / 384,400 公里" },
@@ -149,7 +149,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
 
   // ── Home Systems ──
   "home.systems.eyebrow":   { en: "NETWORK / REV.04",                zh: "网络 / 版本 04" },
-  "home.systems.title":     { en: "One brand, three initial systems.",zh: "一个品牌，三个初始系统。" },
+  "home.systems.title":     { en: "One brand, three initial systems", zh: "一个品牌，三个初始系统" },
   "home.systems.01.name":   { en: "Transit",                         zh: "运输" },
   "home.systems.01.body":   { en: "A simulated passage concept connecting Earth, orbit, and lunar nodes.",
                                zh: "连接地球、轨道与月面节点的模拟通行概念。" },
@@ -172,8 +172,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
 
   // ── Home Artifacts ──
   "home.artifacts.eyebrow": { en: "VISUAL ARTIFACTS",                zh: "视觉物证" },
-  "home.artifacts.title":   { en: "Physical proof for a digital brand.",
-                              zh: "一个数字品牌的物理证明。" },
+  "home.artifacts.title":   { en: "Physical proof for a digital brand",
+                              zh: "一个数字品牌的物理证明" },
   "home.artifacts.vessel.label": { en: "AUREN TRANSIT / SERVICE CONCEPT", zh: "运输 / 服务概念" },
   "home.artifacts.vessel.title": { en: "Transit Vessel",             zh: "运输飞船" },
   "home.artifacts.vessel.body":  { en: "A quiet passenger spacecraft language: white surface, graphite seams, and a single blue route marker.",
@@ -189,14 +189,14 @@ export const DICT: Record<string, Record<Lang, string>> = {
 
   // ── Home Passage ──
   "home.pass.eyebrow":  { en: "PASSAGE INTERFACE",                   zh: "通行界面" },
-  "home.pass.title":    { en: "Ticket, credential, dashboard: one interaction language.",
-                          zh: "票据、凭证、信息面板：一套交互语言。" },
+  "home.pass.title":    { en: "Ticket, credential, dashboard: one interaction language",
+                          zh: "票据、凭证、信息面板：一套交互语言" },
   "home.pass.body":     { en: "The design system treats every surface as a precise document: labeled fields, restrained hierarchy, thin dividers, stable grids, and almost no ornament.",
                           zh: "设计系统将每一个界面视为精确文档：标签字段、克制层级、细分割线、稳定网格，几乎不加装饰。" },
 
   // ── Home Foundation ──
   "home.foundation.eyebrow": { en: "FOUNDATION TOKENS",              zh: "基础标记" },
-  "home.foundation.title":   { en: "Rules for the next iteration.",  zh: "下一迭代的设计规则。" },
+  "home.foundation.title":   { en: "Rules for the next iteration", zh: "下一迭代的设计规则" },
   "home.foundation.rule1":   { en: "8pt spacing grid. 1px technical lines. Radius under 8px except physical media.",
                               zh: "8pt 间距网格。1px 技术线条。除物理媒介外圆角不超过 8px。" },
   "home.foundation.rule2":   { en: "Typography stays quiet: light weight, wide tracking for labels, strong whitespace.",
@@ -218,7 +218,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "sub.infra.eyebrow":      { en: "SYSTEM ARCHITECTURE — PUBLIC REFERENCE", zh: "系统架构 — 公开参考" },
   "sub.infra.title":        { en: "AUREN Infrastructure",                 zh: "基础设施" },
   "networkInfrastructure.eyebrow": { en: "NETWORK / INFRASTRUCTURE", zh: "网络 / 基础设施" },
-  "networkInfrastructure.title": { en: "Shared systems, described before they are built.", zh: "在建成之前，先把共享系统说清楚。" },
+  "networkInfrastructure.title": { en: "Shared systems, described before they are built", zh: "在建成之前，先把共享系统说清楚" },
   "networkInfrastructure.body": { en: "This V1 page reserves the infrastructure layer for public standards, interfaces, and safety principles. It does not describe active AUREN facilities or live technical capability.", zh: "V1 在此预留基础设施层，用于公开标准、接口与安全原则；它不描述正在运行的 AUREN 设施或实时技术能力。" },
   "networkInfrastructure.back": { en: "Back to Network", zh: "返回网络" },
   "sub.journal.eyebrow":    { en: "AUREN JOURNAL / CONCEPTUAL RECORD",    zh: "概念记录" },
@@ -251,7 +251,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "journal.related.missions.title": { en: "Mission Tracking", zh: "任务跟进" },
   "journal.related.missions.body": { en: "See the boundary for publishing officially confirmed current progress.", zh: "了解官方确认的当前进展如何发布。" },
   "sub.about.eyebrow":      { en: "AUREN / COMPANY",                      zh: "AUREN / 公司" },
-  "sub.about.title":        { en: "A public infrastructure prototype.",   zh: "一个公共基础设施原型。" },
+  "sub.about.title":        { en: "A public infrastructure prototype", zh: "一个公共基础设施原型" },
 
   // ── Network page ──
   "net.specs":              { en: "TECHNICAL SPECIFICATIONS",             zh: "技术规格" },
@@ -583,8 +583,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "jour.tags.identity":     { en: "IDENTITY",                             zh: "身份" },
 
   // ── About page ──
-  "about.section1.title":   { en: "A public path, not a private monopoly.",
-                              zh: "一条公共道路，而非私有垄断。" },
+  "about.section1.title":   { en: "A public path, not a private monopoly",
+                              zh: "一条公共道路，而非私有垄断" },
   "about.section1.body":    { en: "AUREN is a concept foundation for studying the shared systems that future interworld life may require: movement, shelter, identity, supply, and open coordination. It does not operate a real service, collect personal data, or claim an existing lunar network.",
                               zh: "AUREN 是一套概念基础，用于研究未来跨世界生活可能需要的共享系统：移动、居住、身份、供应与开放协作。它不运营真实服务、不收集个人数据，也不宣称已有月球网络。" },
   "about.fact1.label":      { en: "Mission",                              zh: "使命" },
@@ -622,8 +622,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "about.stat.departures":  { en: "Illustrative departures / day",        zh: "示意日出发人数" },
   "about.stat.uptime":      { en: "Conceptual network uptime",            zh: "概念网络正常运行时间" },
   "about.posture.eyebrow":  { en: "POSTURE",                              zh: "姿态" },
-  "about.posture.title":    { en: "Movement without boundaries.",
-                              zh: "跨越边界，无远弗届。" },
+  "about.posture.title":    { en: "Movement without boundaries",
+                              zh: "跨越边界，无远弗届" },
   "about.posture.body":     { en: "Available to all, regardless of origin. The system works the same for everyone, runs before you need it and after, and is designed to outlast this generation.",
                               zh: "对所有人开放，不论来源。系统对每个人一视同仁，在你需要之前与之后持续运转，并设计为超越这一代人而存在。" },
 
@@ -701,8 +701,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
 
   // ── Safety & Trust ──
   "safety.eyebrow":         { en: "SAFETY & TRUST",                       zh: "安全与信任" },
-  "safety.title":           { en: "Reliability is not a feature in deep space.",
-                                zh: "在深空中，可靠不是附加功能。" },
+  "safety.title":           { en: "Reliability is not a feature in deep space",
+                               zh: "在深空中，可靠不是附加功能" },
   "safety.p1.title":        { en: "Safety First",                         zh: "安全优先" },
   "safety.p1.body":         { en: "Every system is engineered so failure modes are reversible and crews can always return.",
                                 zh: "每个系统的设计都使失效模式可逆，机组人员始终能够返回。" },
@@ -719,7 +719,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
 
   // ── Final CTA ──
   "final.eyebrow":          { en: "BEGIN LUNAR TRANSIT",                  zh: "开启月球之旅" },
-  "final.title":            { en: "The future is here.",                 zh: "未来已来。" },
+  "final.title":            { en: "The future is here",                  zh: "未来已来" },
   "final.body":             { en: "It begins with a path that can be understood, trusted, and actually used.",
                               zh: "它始于一条能够被理解、信任并真正使用的道路。" },
   "final.primary":          { en: "Begin Lunar Transit",                  zh: "开启月球之旅" },
@@ -729,8 +729,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
   // ── Homepage rewrite (HOME_PRD §3) ──
   "home.hero.kicker":        { en: "LUNAR SYSTEM / VERSION 1.0",              zh: "月球系统 / 版本 1.0" },
   "home.definition.eyebrow": { en: "AUREN DEFINITION",                        zh: "AUREN 定义" },
-  "home.definition.title":  { en: "From the record of exploration to the service of what comes next.",
-                              zh: "从探索记录，到未来服务。" },
+  "home.definition.title":  { en: "From the record of exploration to the service of what comes next",
+                              zh: "从探索记录，到未来服务" },
   "home.definition.body":   { en: "AUREN records exploration progress and designs an Earth–Moon foundation that connects people, facilities, missions, and services.",
                               zh: "AUREN 记录探索进程，并设计连接人、设施、任务与服务的地月基础。" },
   "home.definition.past.title": { en: "Exploration Archive", zh: "探索档案" },
@@ -742,8 +742,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "home.definition.archive": { en: "View Exploration Archive", zh: "查看探索档案" },
   "home.definition.missions": { en: "Track Current Missions", zh: "跟进当前任务" },
   "home.path.eyebrow":      { en: "EARTH — MOON PATH",                    zh: "地月路径" },
-  "home.path.title":        { en: "From Earth to the Moon, as one quiet passage.",
-                              zh: "从地球到月球，如一段安静的路。" },
+  "home.path.title":        { en: "From Earth to the Moon, as one quiet passage",
+                              zh: "从地球到月球，如一段安静的路" },
   "home.path.step1.title":  { en: "Earth Gateway Terminal",               zh: "地球门户" },
   "home.path.step1.body":   { en: "A conceptual departure node. Boarding preparation, simulated health clearance, and identity review.",
                                zh: "概念出发节点。登舱准备、模拟健康确认与身份核验。" },
@@ -757,8 +757,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "home.path.step4.body":   { en: "A conceptual lunar arrival: orientation, passage review, habitat allocation, and support handover.",
                                zh: "概念月球抵达：抵达说明、通行核验、居住分配与支持交接。" },
   "home.journey.eyebrow":   { en: "HUMAN JOURNEY",                        zh: "人的旅程" },
-  "home.journey.title":     { en: "Prepare, depart, transit, arrive, live.",
-                              zh: "准备，出发，运输，抵达，居住。" },
+  "home.journey.title":     { en: "Prepare, depart, transit, arrive, live",
+                              zh: "准备，出发，运输，抵达，居住" },
   "home.journey.body":      { en: "Five quiet steps that any user can take.",
                               zh: "五段安静的路，任何用户都可以走。" },
   "home.journey.01":        { en: "Prepare",                              zh: "准备" },
@@ -767,7 +767,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "home.journey.04":        { en: "Arrive",                               zh: "抵达" },
   "home.journey.05":        { en: "Live",                                 zh: "居住" },
   "home.service.eyebrow":   { en: "SERVICE SYSTEM",                       zh: "服务体系" },
-  "home.service.title":     { en: "Four services, one shared standard.",  zh: "四项服务，一套共享标准。" },
+  "home.service.title":     { en: "Four services, one shared standard",   zh: "四项服务，一套共享标准" },
   "home.service.01.name":   { en: "Transit",                              zh: "运输" },
   "home.service.01.body":   { en: "A simulated, continuous passage experience between Earth and the Moon.",
                                zh: "地球与月球之间连续通行的模拟体验。" },
@@ -782,13 +782,13 @@ export const DICT: Record<string, Record<Lang, string>> = {
                               zh: "面向网络的货运、供应与地面配送。" },
   "home.service.open":      { en: "View service",                         zh: "查看服务" },
   "home.network.eyebrow":   { en: "NETWORK",                              zh: "网络" },
-  "home.network.title":     { en: "AUREN is the connective layer, never the only owner.",
-                              zh: "AUREN 是连接层，不是唯一拥有者。" },
+  "home.network.title":     { en: "AUREN is the connective layer, never the only owner",
+                              zh: "AUREN 是连接层，不是唯一拥有者" },
   "home.network.body":      { en: "Any compliant system can join. Hardware, data formats, and human interfaces follow open standards.",
                               zh: "任何合规系统皆可加入。硬件、数据格式和人机界面遵循开放标准。" },
   "home.network.cta":       { en: "Explore Network",                       zh: "探索网络" },
   "home.reveal.eyebrow":    { en: "MOON WHITE / SCROLL TO REVEAL",        zh: "月白 / 滚动以揭示" },
-  "home.reveal.title":      { en: "The next station begins with a shared path.", zh: "下一站，始于一条共同的道路。" },
+  "home.reveal.title":      { en: "The next station begins with a shared path", zh: "下一站，始于一条共同的道路" },
   "home.reveal.body":       { en: "From Earth to the Moon, AUREN makes the space between systems visible, continuous, and ready to be understood.", zh: "从地球到月球，AUREN 让系统之间的道路变得可见、连续，并能够被理解。" },
   "home.reveal.earthAlt":   { en: "Earth, shown as a distant scale reference", zh: "作为遥远尺度参照的地球" },
 };
