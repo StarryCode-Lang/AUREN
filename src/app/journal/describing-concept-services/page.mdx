@@ -1,0 +1,39 @@
+import JournalArticleShell from "@/components/content/journal-article-shell";
+
+export const metadata = {
+  title: "How to Describe a Service That Does Not Yet Operate — AUREN Journal",
+  description: "A practical boundary between confirmed facts, official plans, estimates, simulations, and future service concepts.",
+  alternates: {
+    canonical: "/journal/describing-concept-services",
+    languages: { "zh-CN": "/journal/describing-concept-services?lang=zh-CN", en: "/journal/describing-concept-services?lang=en" },
+  },
+};
+
+<JournalArticleShell slug="describing-concept-services">
+  <div data-article-lang="zh">
+    ## 先说明时间层
+
+    历史档案、当前任务与未来服务不能使用相同语气。已完成任务可以陈述经过审核的结果；当前任务必须给出来源与更新时间；未来服务只能描述设计目标、模拟流程和仍待验证的限制。
+
+    ## 状态不是装饰标签
+
+    `CONFIRMED` 只用于可靠来源支持的事实。`PLANNED` 表示存在正式计划但尚未执行。`ESTIMATED` 表示时间或结果仍可能变化。`SIMULATED` 表示用户正在体验前端流程，而不是提交真实业务。
+
+    ## 信任来自可修正性
+
+    可信界面不需要表现得无所不知。它应允许更新状态、修正来源、解释未知，并让用户随时回到正常导航。AUREN V1 不处理真实身份、健康或支付数据，也不生成有效票证。
+  </div>
+  <div data-article-lang="en">
+    ## Begin with the time layer
+
+    Historical records, current missions, and future services cannot use the same voice. Completed missions can state reviewed outcomes. Current missions require sources and update dates. Future services can describe design intent, simulated flows, and limitations that remain unverified.
+
+    ## Status is not decoration
+
+    `CONFIRMED` is reserved for facts supported by reliable sources. `PLANNED` means a formal plan exists but has not been executed. `ESTIMATED` means timing or outcomes can still change. `SIMULATED` means the visitor is using a frontend experience, not submitting a real service request.
+
+    ## Trust requires correctability
+
+    A trustworthy interface does not need to appear omniscient. It should support status updates, source corrections, explicit unknowns, and an immediate return to normal navigation. AUREN V1 does not process real identity, health, or payment data, and it does not issue valid credentials.
+  </div>
+</JournalArticleShell>

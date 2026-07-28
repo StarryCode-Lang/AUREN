@@ -1,0 +1,43 @@
+import JournalArticleShell from "@/components/content/journal-article-shell";
+
+export const metadata = {
+  title: "From Lunar Maps to Continuous Corridors — AUREN Journal",
+  description: "How verified observations become navigation context, landing decisions, and understandable human journeys.",
+  alternates: {
+    canonical: "/journal/maps-to-corridors",
+    languages: { "zh-CN": "/journal/maps-to-corridors?lang=zh-CN", en: "/journal/maps-to-corridors?lang=en" },
+  },
+};
+
+<JournalArticleShell slug="maps-to-corridors">
+  <div data-article-lang="zh">
+    ## 地图不是服务本身
+
+    月面高程、光照、温度、成分与辐射数据首先属于科学记录。只有在来源、时间和限制被保留的前提下，这些记录才能进一步支持着陆区评估、路径规划和设施选址。
+
+    月球勘测轨道飞行器自 2009 年以来持续提供月面观测。AUREN 不复制一套“实时任务控制台”，而是把已确认的公开信息转化为普通访问者可以理解的空间关系。
+
+    ## 从数据到连续旅程
+
+    一条地月路径需要同时说明出发节点、运输走廊、轨道状态、抵达节点和异常返回路径。视觉上的细线只是表达；真正重要的是每个节点的含义一致、状态可追溯、限制不被隐藏。
+
+    ## 不把推断写成事实
+
+    当数据只能支持估算时，页面应明确使用 `ESTIMATED`。当设施仍是设计研究时，应使用 `CONCEPTUAL`。地图越精确，越需要诚实说明它没有证明什么。
+  </div>
+  <div data-article-lang="en">
+    ## A map is not a service
+
+    Lunar elevation, illumination, temperature, composition, and radiation data begin as scientific records. They can support landing assessment, route planning, and site selection only when their sources, dates, and limitations remain attached.
+
+    The Lunar Reconnaissance Orbiter has continued observing the Moon since 2009. AUREN does not recreate a fictional live mission console. It translates confirmed public information into spatial relationships that an ordinary visitor can understand.
+
+    ## From observations to a continuous journey
+
+    An Earth–Moon corridor must explain departure nodes, the transit corridor, orbital conditions, arrival nodes, and abnormal return paths. The thin line is only a visual expression. The essential work is consistent meaning, traceable status, and visible limitations at every node.
+
+    ## Never turn inference into fact
+
+    When evidence supports only an estimate, the interface should say `ESTIMATED`. When infrastructure remains a design study, it should say `CONCEPTUAL`. The more precise a map appears, the more clearly it must explain what it does not prove.
+  </div>
+</JournalArticleShell>

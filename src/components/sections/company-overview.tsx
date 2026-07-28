@@ -6,6 +6,8 @@ import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { localize } from "@/lib/content";
+import { companyPages } from "@/lib/section-pages";
 import { SITE_ROUTES } from "@/lib/site-map";
 
 export default function CompanyOverview() {
@@ -15,14 +17,6 @@ export default function CompanyOverview() {
     { label: t(lang, "about.fact2.label"), value: t(lang, "about.fact2.value") },
     { label: t(lang, "about.fact3.label"), value: t(lang, "about.fact3.value") },
     { label: t(lang, "about.fact4.label"), value: t(lang, "about.fact4.value") },
-  ];
-  const focus = [
-    { title: t(lang, "about.focus.mission.title"), body: t(lang, "about.focus.mission.body") },
-    { title: t(lang, "about.focus.philosophy.title"), body: t(lang, "about.focus.philosophy.body") },
-    { title: t(lang, "about.focus.governance.title"), body: t(lang, "about.focus.governance.body") },
-    { title: t(lang, "about.focus.safety.title"), body: t(lang, "about.focus.safety.body") },
-    { title: t(lang, "about.focus.standards.title"), body: t(lang, "about.focus.standards.body") },
-    { title: t(lang, "about.focus.brand.title"), body: t(lang, "about.focus.brand.body") },
   ];
 
   return (
@@ -59,13 +53,14 @@ export default function CompanyOverview() {
       <section className="route-index-group" data-fade aria-labelledby="company-focus-title">
         <p className="eyebrow" id="company-focus-title">{t(lang, "about.focus.eyebrow")}</p>
         <div className="route-index-list">
-          {focus.map((item) => (
-            <div className="route-index-item" key={item.title}>
+          {companyPages.map((item) => (
+            <Link className="route-index-item" href={`/company/${item.slug}`} key={item.slug}>
               <span>
-                <strong>{item.title}</strong>
-                <span>{item.body}</span>
+                <strong>{localize(item.title, lang)}</strong>
+                <span>{localize(item.summary, lang)}</span>
               </span>
-            </div>
+              <span aria-hidden="true">→</span>
+            </Link>
           ))}
         </div>
       </section>
@@ -86,7 +81,7 @@ export default function CompanyOverview() {
               {t(lang, "about.posture.eyebrow")}<ConceptBadge variant="conceptual" />
             </p>
             <p className="section-title" style={{ fontSize: "clamp(28px, 3.4vw, 48px)", maxWidth: 880 }}>
-              {t(lang, "about.posture.title")}
+              {t(lang, "brand.slogan")}
             </p>
             <p className="section-lead" style={{ marginTop: 16 }}>
               {t(lang, "about.posture.body")}

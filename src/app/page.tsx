@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { SITE_ROUTES } from "@/lib/site-map";
@@ -22,27 +21,18 @@ const SERVICE_HREFS = [
 
 export default function Home() {
   const { lang } = useLang();
-  const [moonImageFailed, setMoonImageFailed] = useState(false);
   const lunarSequenceRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="home-page">
       <div className="home-lunar-sequence" ref={lunarSequenceRef}>
-        <div className="lunar-sequence-viewport" aria-hidden="true">
-          <div className={`lunar-sequence-moon${moonImageFailed ? " is-fallback" : ""}`}>
-            {moonImageFailed ? <span className="lunar-sequence-fallback" /> : (
-              <Image src="/assets/lunar-globe-v1.png" alt="" fill sizes="(max-width: 768px) 150vw, 140vw" priority onError={() => setMoonImageFailed(true)} />
-            )}
-          </div>
-        </div>
-
         {/* ── 01 Hero ── */}
         <section className="screen home-hero">
           <p className="eyebrow-top">{t(lang, "home.hero.kicker")}</p>
           <div className="home-hero-inner">
             <ConceptBadge variant="concept" />
-            <h1 className="home-headline">{t(lang, "hero.headline")}</h1>
-            <p className="home-sub">{t(lang, "home.definition.body")}</p>
+            <h1 className="home-headline">{t(lang, "brand.slogan")}</h1>
+            <p className="home-sub">{t(lang, "hero.description")}</p>
             <div className="home-ai-slot">
               <AIRouter />
             </div>

@@ -6,7 +6,9 @@ output
 .agents
 .codegraph
 .omo
-archive
+/archive/
+design/visual-references/
+design/prototypes/
 .env
 .env.*
 .DS_Store

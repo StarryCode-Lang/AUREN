@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { matchIntent, buildRoute, type Intent } from "@/lib/router";
+import { SITE_ROUTES } from "@/lib/site-map";
 import { useMotionMode } from "@/components/motion/motion-mode";
 import styles from "./AIRouter.module.css";
 
@@ -19,6 +20,16 @@ const QUICK_CHIP_KEYS = [
   "ai.quick6",
 ] as const;
 
+const INTENTS: Intent[] = ["travel", "explore", "research", "cargo", "habitat", "professional", "archive", "missions", "unknown"];
+
+function withRouteState(href: string, lang: "en" | "zh", intent: Intent) {
+  const url = new URL(href, window.location.origin);
+  url.searchParams.set("lang", lang === "zh" ? "zh-CN" : "en");
+  url.searchParams.set("intent", intent);
+  url.searchParams.set("route", href);
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
 export default function AIRouter() {
   const { lang } = useLang();
   const motionMode = useMotionMode();
@@ -30,29 +41,27 @@ export default function AIRouter() {
   const [intent, setIntent] = useState<Intent>("unknown");
   const route = buildRoute(intent, lang);
 
-  // Restore from URL hash on mount
+  // Restore the route decision from shareable, non-sensitive URL state.
   useEffect(() => {
-    const hash = window.location.hash;
-    const match = hash.match(/^#route=(.+)$/);
-    if (match) {
-      const q = decodeURIComponent(match[1]);
-      setInputValue(q);
-      const matched = matchIntent(q);
-      setIntent(matched);
+    const query = new URLSearchParams(window.location.search);
+    const restored = query.get("intent") as Intent | null;
+    if (restored && INTENTS.includes(restored)) {
+      setIntent(restored);
       setPhase("confirm");
     }
   }, []);
 
-  // Write hash when in confirm phase
+  // Persist only the intent and destination. The user's original text never
+  // leaves component state or enters browser history.
   useEffect(() => {
-    if (phase === "confirm" && inputValue.trim()) {
-      const encoded = encodeURIComponent(inputValue.trim());
-      history.replaceState(null, "", `#route=${encoded}`);
-    } else if (phase === "idle" && !window.location.hash.startsWith("#route=")) {
-      // Only clear if no route hash is present
-      // (don't interfere with other hash usage)
+    if (phase === "confirm") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", lang === "zh" ? "zh-CN" : "en");
+      url.searchParams.set("intent", intent);
+      url.searchParams.set("route", route.steps[0]?.href ?? SITE_ROUTES.explore);
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
     }
-  }, [phase, inputValue]);
+  }, [intent, lang, phase, route.steps]);
 
   const handleSubmit = useCallback(
     (value: string) => {
@@ -88,22 +97,25 @@ export default function AIRouter() {
   const handleAdjust = useCallback(() => {
     setPhase("idle");
     setInputValue("");
-    history.replaceState(null, "", window.location.pathname);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("intent");
+    url.searchParams.delete("route");
+    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
     // Focus input after state update
     requestAnimationFrame(() => inputRef.current?.focus());
   }, []);
 
   const handleStart = useCallback(() => {
     if (route.steps.length > 0) {
-      router.push(route.steps[0].href);
+      router.push(withRouteState(route.steps[0].href, lang, intent));
     }
-  }, [route.steps, router]);
+  }, [intent, lang, route.steps, router]);
 
   const handleSkipTo = useCallback(
     (href: string) => {
-      router.push(href);
+      router.push(withRouteState(href, lang, intent));
     },
-    [router],
+    [intent, lang, router],
   );
 
   const intentKeys: Record<Intent, string> = {

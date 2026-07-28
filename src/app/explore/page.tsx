@@ -6,36 +6,13 @@ import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { localize } from "@/lib/content";
+import { explorePages } from "@/lib/section-pages";
 import { SITE_ROUTES } from "@/lib/site-map";
 
 export default function ExplorePage() {
   const { lang } = useLang();
-  const experiences = [
-    {
-      href: `${SITE_ROUTES.home}#path`,
-      titleKey: "explore.path.title",
-      bodyKey: "explore.path.body",
-      image: "/assets/terminal-ert.png",
-      alt: "AUREN Earth Gateway terminal concept",
-      index: "01",
-    },
-    {
-      href: SITE_ROUTES.transit,
-      titleKey: "explore.transit.title",
-      bodyKey: "explore.transit.body",
-      image: "/assets/transit-vessel.png",
-      alt: "AUREN lunar transit vessel concept",
-      index: "02",
-    },
-    {
-      href: SITE_ROUTES.habitat,
-      titleKey: "explore.habitat.title",
-      bodyKey: "explore.habitat.body",
-      image: "/assets/habitat-suite.png",
-      alt: "AUREN lunar habitat interior concept",
-      index: "03",
-    },
-  ];
+  const experiences = explorePages.filter((item) => item.image);
 
   return (
     <main className="page explore-page">
@@ -55,15 +32,15 @@ export default function ExplorePage() {
         <p className="eyebrow" id="explore-experience-title">{t(lang, "explore.experience")}</p>
         <div className="explore-rows">
           {experiences.map((item) => (
-            <Link className="explore-row" href={item.href} key={item.href} data-fade>
+            <Link className="explore-row" href={`/explore/${item.slug}`} key={item.slug} data-fade>
               <div className="explore-row-copy">
-                <span className="explore-index">{item.index}</span>
-                <h2>{t(lang, item.titleKey)}</h2>
-                <p>{t(lang, item.bodyKey)}</p>
+                <span className="explore-index">{String(explorePages.indexOf(item) + 1).padStart(2, "0")}</span>
+                <h2>{localize(item.title, lang)}</h2>
+                <p>{localize(item.summary, lang)}</p>
                 <span className="text-link">{lang === "zh" ? "进入体验" : "Enter experience"} <span aria-hidden="true">→</span></span>
               </div>
               <div className="explore-row-media" data-media-reveal>
-                <AssetImage src={item.image} alt={item.alt} fill sizes="(max-width: 800px) 100vw, 42vw" />
+                <AssetImage src={item.image!.src} alt={item.image!.alt} fill sizes="(max-width: 800px) 100vw, 42vw" />
               </div>
             </Link>
           ))}
@@ -78,6 +55,7 @@ export default function ExplorePage() {
         <div className="explore-record-links">
           <Link href={SITE_ROUTES.archive}><strong>{t(lang, "explore.archive.title")}</strong><span>{t(lang, "explore.archive.body")}</span><b aria-hidden="true">→</b></Link>
           <Link href={SITE_ROUTES.missions}><strong>{t(lang, "explore.missions.title")}</strong><span>{t(lang, "explore.missions.body")}</span><b aria-hidden="true">→</b></Link>
+          <Link href="/explore/future-destinations"><strong>{localize(explorePages[5].title, lang)}</strong><span>{localize(explorePages[5].summary, lang)}</span><b aria-hidden="true">→</b></Link>
         </div>
       </section>
     </main>

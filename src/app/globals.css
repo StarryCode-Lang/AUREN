@@ -58,7 +58,7 @@ body {
      keeps all public surfaces in one spatial environment without competing
      with section content or the hero's lunar scale reveal. */
   background-color: var(--moon);
-  background-image: linear-gradient(rgba(247, 245, 242, 0.48), rgba(247, 245, 242, 0.48)), url("/assets/moon-surface-foundation.png");
+  background-image: linear-gradient(rgba(247, 245, 242, 0.38), rgba(247, 245, 242, 0.38)), url("/assets/moon-surface-foundation.png");
   background-position: center, center;
   background-size: cover, cover;
   background-attachment: fixed, fixed;
@@ -584,43 +584,6 @@ html:not(.motion-ready) [data-fade] {
   position: relative;
 }
 
-.lunar-sequence-viewport {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-  isolation: isolate;
-  background: transparent;
-  pointer-events: none;
-}
-
-.lunar-sequence-moon {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: min(150vw, 1900px);
-  height: min(150vw, 1900px);
-  inset: auto -16vw auto auto;
-  top: -34vh;
-  aspect-ratio: 1;
-  transform-origin: 68% 56%;
-  will-change: transform;
-}
-
-.lunar-sequence-moon img { object-fit: contain; }
-
-.lunar-sequence-fallback {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 36% 31%, rgba(255, 255, 255, 0.92) 0 1%, transparent 1.4%),
-    radial-gradient(circle at 58% 46%, rgba(67, 67, 67, 0.11) 0 3%, transparent 3.4%),
-    radial-gradient(circle at 45% 62%, rgba(96, 96, 96, 0.09) 0 5%, transparent 5.8%),
-    radial-gradient(circle at 37% 33%, #fbfaf6 0%, #e5e3de 58%, #c9c7c1 100%);
-}
-
 .home-page {
   min-height: 100vh;
 }
@@ -663,7 +626,6 @@ html:not(.motion-ready) [data-fade] {
 
 .home-lunar-sequence .home-hero {
   z-index: 1;
-  margin-top: -100svh;
   background: transparent;
 }
 
@@ -704,11 +666,12 @@ html:not(.motion-ready) [data-fade] {
 }
 
 .home-headline {
-  font-size: clamp(56px, 7vw, 112px);
+  font-size: clamp(52px, 7vw, 108px);
   font-weight: 200;
-  line-height: 1;
+  line-height: 0.98;
   letter-spacing: -0.02em;
   margin: 0;
+  max-width: 1120px;
 }
 
 .home-hero .eyebrow-top {
@@ -2608,8 +2571,9 @@ html[data-motion-mode="static"] .skip-link {
   }
   .home-hero .eyebrow-top {
     left: 24px;
-    top: 10%;
+    top: 16px;
   }
+  .home-hero .scroll-cue { bottom: 24px; }
 
   .safety-grid { grid-template-columns: 1fr; gap: 32px; }
   .safety-trust { padding: 64px 24px 48px; }
@@ -2624,8 +2588,6 @@ html[data-motion-mode="static"] .skip-link {
   .artifact-grid { grid-template-columns: 1fr; }
   .journey-strip { grid-template-columns: repeat(5, auto); overflow-x: auto; }
   .journey-step { min-width: 100px; }
-  .lunar-sequence-viewport { height: min(740px, 105svh); }
-  .lunar-sequence-moon { width: 150vw; height: 150vw; top: 12%; right: -46vw; transform: none !important; }
   .lunar-reveal { height: auto; min-height: 0; overflow: visible; }
   .lunar-reveal-frame { height: min(740px, 105svh); min-height: 600px; }
   .lunar-reveal-grid { inset: 56px 20px 28px; background-size: calc(100% / 4) 100%; }
@@ -2737,6 +2699,244 @@ html[data-motion-mode="static"] .skip-link {
 .concept-badge {
   vertical-align: middle;
   white-space: nowrap;
+}
+
+/* ---------- Editorial content ---------- */
+.content-collection > .section-lead,
+.content-detail > .section-lead,
+.editorial-detail > .section-lead,
+.journal-article > .section-lead {
+  max-width: 760px;
+  padding: 24px;
+  background: rgba(247, 245, 242, 0.78);
+  border-left: 1px solid var(--hairline);
+}
+
+.content-record-list {
+  border-top: 1px solid var(--hairline);
+  background: rgba(247, 245, 242, 0.72);
+}
+
+.content-record {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+  padding: 28px 24px;
+  border-bottom: 1px solid var(--hairline);
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+
+.content-record:hover {
+  background: rgba(247, 245, 242, 0.94);
+}
+
+.content-record > span:nth-child(2) {
+  display: grid;
+  gap: 8px;
+}
+
+.content-record strong {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 300;
+}
+
+.content-record small,
+.content-record-index,
+.content-status,
+.content-reviewed {
+  color: var(--system-gray);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.content-status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.content-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  background: rgba(247, 245, 242, 0.82);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.content-facts div {
+  padding: 24px;
+  border-right: 1px solid var(--hairline);
+}
+
+.content-facts div:last-child {
+  border-right: 0;
+}
+
+.content-facts dt {
+  color: var(--system-gray);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.content-facts dd {
+  margin: 12px 0 0;
+  line-height: 1.6;
+}
+
+.content-reading,
+.journal-article-body {
+  max-width: 820px;
+  padding: clamp(28px, 5vw, 56px);
+  background: rgba(247, 245, 242, 0.84);
+  border: 1px solid rgba(28, 28, 30, 0.12);
+}
+
+.content-reading > p:not(.eyebrow),
+.journal-article-body p {
+  color: #454548;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.content-milestones {
+  display: grid;
+  gap: 0;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.content-milestones li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hairline);
+  line-height: 1.65;
+}
+
+.content-milestones li span {
+  color: var(--system-gray);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.content-sources {
+  display: grid;
+  margin-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
+.content-sources a {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hairline);
+  color: inherit;
+  text-decoration: none;
+}
+
+.content-reviewed {
+  margin-top: 24px;
+}
+
+.content-back {
+  display: inline-flex;
+  width: fit-content;
+}
+
+.editorial-detail-media {
+  position: relative;
+  min-height: clamp(360px, 56vw, 680px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+
+.editorial-detail-media img {
+  object-fit: cover;
+}
+
+.editorial-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: rgba(247, 245, 242, 0.76);
+  border-top: 1px solid var(--hairline);
+}
+
+.editorial-point {
+  padding: clamp(28px, 4vw, 48px);
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.editorial-point > span {
+  color: var(--system-gray);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+}
+
+.editorial-point h2 {
+  margin: 32px 0 14px;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 300;
+}
+
+.editorial-point p {
+  color: #454548;
+  line-height: 1.8;
+}
+
+.journal-article-body {
+  display: grid;
+  gap: 0;
+}
+
+.journal-article-body h2 {
+  margin: 48px 0 16px;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 300;
+}
+
+.journal-article-body h2:first-child {
+  margin-top: 0;
+}
+
+html[lang="zh-CN"] [data-article-lang="en"],
+html[lang="en"] [data-article-lang="zh"] {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .content-facts,
+  .editorial-points {
+    grid-template-columns: 1fr;
+  }
+
+  .content-facts div,
+  .editorial-point {
+    border-right: 0;
+  }
+
+  .content-record {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 24px 0;
+  }
+
+  .content-reading,
+  .journal-article-body {
+    padding: 28px 20px;
+  }
 }
 
 

@@ -36,56 +36,65 @@ const ROUTE_MAP: Record<
   travel: {
     steps: [
       { labelKey: "route.travel.1", href: SITE_ROUTES.journey },
-      { labelKey: "route.travel.2", href: SITE_ROUTES.transit },
+      { labelKey: "route.travel.2", href: SITE_ROUTES.identity },
+      { labelKey: "route.travel.3", href: SITE_ROUTES.transit },
+      { labelKey: "route.travel.4", href: "/explore/lunar-station" },
     ],
     timeKey: "route.travel.time",
   },
   explore: {
     steps: [
       { labelKey: "route.explore.1", href: SITE_ROUTES.explore },
-      { labelKey: "route.explore.2", href: SITE_ROUTES.network },
+      { labelKey: "route.explore.2", href: "/explore/earth-gateway" },
+      { labelKey: "route.explore.3", href: "/explore/lunar-transit" },
+      { labelKey: "route.explore.4", href: "/explore/habitat-life" },
+      { labelKey: "route.explore.5", href: SITE_ROUTES.network },
     ],
     timeKey: "route.explore.time",
   },
   research: {
     steps: [
-      { labelKey: "route.research.1", href: SITE_ROUTES.networkInfrastructure },
-      { labelKey: "route.research.2", href: SITE_ROUTES.journal },
+      { labelKey: "route.research.1", href: SITE_ROUTES.missions },
+      { labelKey: "route.research.2", href: SITE_ROUTES.networkInfrastructure },
+      { labelKey: "route.research.3", href: "/journal/maps-to-corridors" },
     ],
     timeKey: "route.research.time",
   },
   cargo: {
     steps: [
       { labelKey: "route.cargo.1", href: SITE_ROUTES.logistics },
-      { labelKey: "route.cargo.2", href: SITE_ROUTES.network },
+      { labelKey: "route.cargo.2", href: "/network/transit-corridor" },
+      { labelKey: "route.cargo.3", href: SITE_ROUTES.network },
     ],
     timeKey: "route.cargo.time",
   },
   habitat: {
     steps: [
       { labelKey: "route.habitat.1", href: SITE_ROUTES.habitat },
-      { labelKey: "route.habitat.2", href: SITE_ROUTES.company },
+      { labelKey: "route.habitat.2", href: "/explore/habitat-life" },
+      { labelKey: "route.habitat.3", href: "/company/safety" },
     ],
     timeKey: "route.habitat.time",
   },
   professional: {
     steps: [
       { labelKey: "route.professional.1", href: SITE_ROUTES.networkInfrastructure },
-      { labelKey: "route.professional.2", href: SITE_ROUTES.company },
+      { labelKey: "route.professional.2", href: "/company/standards" },
+      { labelKey: "route.professional.3", href: "/company/governance" },
     ],
     timeKey: "route.professional.time",
   },
   archive: {
     steps: [
       { labelKey: "route.archive.1", href: SITE_ROUTES.archive },
-      { labelKey: "route.archive.2", href: SITE_ROUTES.company },
+      { labelKey: "route.archive.2", href: SITE_ROUTES.journal },
     ],
     timeKey: "route.archive.time",
   },
   missions: {
     steps: [
       { labelKey: "route.missions.1", href: SITE_ROUTES.missions },
-      { labelKey: "route.missions.2", href: SITE_ROUTES.network },
+      { labelKey: "route.missions.2", href: "/network/lunar-orbit" },
     ],
     timeKey: "route.missions.time",
   },
@@ -105,7 +114,12 @@ export function matchIntent(input: string): Intent {
   const scores = rankedIntents.map((intent) => ({
     intent,
     score: KEYWORDS[intent].reduce(
-      (total, keyword) => total + (lower.includes(keyword.toLowerCase()) ? 1 : 0),
+      (total, keyword) => {
+        if (!lower.includes(keyword.toLowerCase())) return total;
+        // Specific phrases should outweigh shared nouns such as “月球” or
+        // “运输”. This keeps “运输设备到月球” in the cargo route.
+        return total + (keyword.length >= 4 || keyword.includes(" ") ? 2 : 1);
+      },
       0,
     ),
   }));

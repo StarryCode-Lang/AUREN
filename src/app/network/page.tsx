@@ -6,6 +6,7 @@ import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
+import { networkPages } from "@/lib/section-pages";
 import { SITE_ROUTES } from "@/lib/site-map";
 
 type NetworkNode = {
@@ -217,7 +218,7 @@ export default function NetworkPage() {
         </Link>
 
         <div className="net-timeline" style={{ marginTop: 72 }}>
-          {content.nodes.map((node) => (
+          {content.nodes.map((node, index) => (
             <article className="net-node is-future" data-fade key={node.index}>
               <span className="net-dot" aria-hidden="true" />
               <div className="net-body">
@@ -227,6 +228,9 @@ export default function NetworkPage() {
                 </p>
                 <h2 className="net-title">{node.title}</h2>
                 <p className="net-body">{node.body}</p>
+                <Link className="text-link" href={`/network/${networkPages[index].slug}`}>
+                  {lang === "zh" ? "查看节点" : "View node"} <span aria-hidden="true">→</span>
+                </Link>
               </div>
               <div className="net-metric-field">
                 <p className="eyebrow">{content.roleLabel}</p>

@@ -6,48 +6,10 @@ import PageHeader from "@/components/sections/page-header";
 import ConceptBadge from "@/components/sections/concept-badge";
 import Link from "next/link";
 import { SITE_ROUTES } from "@/lib/site-map";
+import { journalEntries, localize } from "@/lib/content";
 
 export default function JournalPage() {
   const { lang } = useLang();
-
-  const LANES = [
-    {
-      index: "01",
-      tag: t(lang, "journal.lane.missions.tag"),
-      title: t(lang, "journal.lane.missions.title"),
-      body: t(lang, "journal.lane.missions.body"),
-    },
-    {
-      index: "02",
-      tag: t(lang, "journal.lane.engineering.tag"),
-      title: t(lang, "journal.lane.engineering.title"),
-      body: t(lang, "journal.lane.engineering.body"),
-    },
-    {
-      index: "03",
-      tag: t(lang, "journal.lane.habitat.tag"),
-      title: t(lang, "journal.lane.habitat.title"),
-      body: t(lang, "journal.lane.habitat.body"),
-    },
-    {
-      index: "04",
-      tag: t(lang, "journal.lane.research.tag"),
-      title: t(lang, "journal.lane.research.title"),
-      body: t(lang, "journal.lane.research.body"),
-    },
-    {
-      index: "05",
-      tag: t(lang, "journal.lane.updates.tag"),
-      title: t(lang, "journal.lane.updates.title"),
-      body: t(lang, "journal.lane.updates.body"),
-    },
-    {
-      index: "06",
-      tag: t(lang, "journal.lane.stories.tag"),
-      title: t(lang, "journal.lane.stories.title"),
-      body: t(lang, "journal.lane.stories.body"),
-    },
-  ];
 
   return (
     <div className="page">
@@ -66,15 +28,15 @@ export default function JournalPage() {
         {t(lang, "journal.boundary")}
       </p>
       <div className="journal-list" style={{ marginTop: 64 }}>
-        {LANES.map((lane) => (
-          <article className="journal-item" data-fade key={lane.index}>
-            <span className="date">{lane.index}</span>
+        {journalEntries.map((entry, index) => (
+          <Link className="journal-item" data-fade key={entry.slug} href={`/journal/${entry.slug}`}>
+            <span className="date">{String(index + 1).padStart(2, "0")}</span>
             <div>
-              <h3>{lane.title}</h3>
-              <p>{lane.body}</p>
+              <h3>{localize(entry.title, lang)}</h3>
+              <p>{localize(entry.summary, lang)}</p>
             </div>
-            <span className="tag">{lane.tag}</span>
-          </article>
+            <span className="tag">{localize(entry.category, lang)}</span>
+          </Link>
         ))}
       </div>
       <section className="route-index-group" data-fade aria-labelledby="journal-related-title">
