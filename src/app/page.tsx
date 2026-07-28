@@ -6,7 +6,6 @@ import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { SITE_ROUTES } from "@/lib/site-map";
 import AIRouter from "@/components/ai/AIRouter";
-import ConceptBadge from "@/components/sections/concept-badge";
 import SafetyTrust from "@/components/sections/safety-trust";
 import FinalCTA from "@/components/sections/final-cta";
 import LunarReveal from "@/components/motion/lunar-reveal";
@@ -30,8 +29,9 @@ export default function Home() {
         <section className="screen home-hero">
           <p className="eyebrow-top">{t(lang, "home.hero.kicker")}</p>
           <div className="home-hero-inner">
-            <ConceptBadge variant="concept" />
-            <h1 className="home-headline">{t(lang, "brand.slogan")}</h1>
+            <h1 className={`home-headline${lang === "en" ? " is-en" : ""}`}>
+              {t(lang, "brand.slogan")}
+            </h1>
             <p className="home-sub">{t(lang, "hero.description")}</p>
             <div className="home-ai-slot">
               <AIRouter />

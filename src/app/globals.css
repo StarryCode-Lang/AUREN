@@ -77,7 +77,7 @@ body {
 .lunar-backdrop-layer {
   position: absolute;
   inset: -72px;
-  background: var(--moon) url("/assets/moon-surface-foundation-4k.webp") center / cover no-repeat;
+  background: var(--moon) url("/assets/moon-surface-user-portrait-4k.webp") center / cover no-repeat;
   transform: translate3d(0, 0, 0) scale(1.06);
   will-change: transform;
 }
@@ -723,6 +723,21 @@ html:not(.motion-ready) [data-fade] {
   letter-spacing: -0.02em;
   margin: 0;
   max-width: 1180px;
+}
+
+.home-headline.is-en {
+  width: max-content;
+  max-width: calc(100vw - 96px);
+  white-space: nowrap;
+  font-size: clamp(54px, 5.8vw, 104px);
+  letter-spacing: -0.045em;
+}
+
+@media (max-width: 900px) {
+  .home-headline.is-en {
+    max-width: calc(100vw - 32px);
+    font-size: clamp(23px, 6.8vw, 54px);
+  }
 }
 
 .home-hero .eyebrow-top {
