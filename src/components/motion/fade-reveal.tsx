@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useMotionMode } from "@/components/motion/motion-mode";
 
-// [data-fade] elements rise in once when they scroll into view.
+// Content and media reveal once when they scroll into view.
 // Uses IntersectionObserver + MutationObserver so new elements
 // injected by client-side navigation are also picked up.
 export default function FadeReveal() {
@@ -52,17 +52,17 @@ export default function FadeReveal() {
 
     // Observe existing elements
     document
-      .querySelectorAll<HTMLElement>("[data-fade]")
+      .querySelectorAll<HTMLElement>("[data-fade], [data-media-reveal]")
       .forEach(observeElement);
 
-    // Watch for new [data-fade] elements added by client-side navigation
+    // Watch for new reveal elements added by client-side navigation
     const mutationObserver = new MutationObserver((mutations) => {
       for (const m of mutations) {
         m.addedNodes.forEach((node) => {
           if (node instanceof HTMLElement) {
-            if (node.matches("[data-fade]")) observeElement(node);
+            if (node.matches("[data-fade], [data-media-reveal]")) observeElement(node);
             node
-              .querySelectorAll<HTMLElement>("[data-fade]")
+              .querySelectorAll<HTMLElement>("[data-fade], [data-media-reveal]")
               .forEach(observeElement);
           }
         });

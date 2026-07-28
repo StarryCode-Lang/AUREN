@@ -6,7 +6,7 @@ export type SectionPage = {
   title: LocalizedText;
   summary: LocalizedText;
   status: ContentStatus;
-  image?: { src: string; alt: string };
+  image?: { src: string; nightSrc?: string; alt: string };
   points: { title: LocalizedText; body: LocalizedText }[];
 };
 
@@ -29,7 +29,7 @@ export const explorePages: SectionPage[] = [
     title: { en: "Lunar Transit", zh: "地月运输体验" },
     summary: { en: "A simulated journey from preparation and departure through transit and lunar arrival.", zh: "从准备、出发、地月航行到月球抵达的模拟旅程。" },
     status: "SIMULATED",
-    image: { src: "/assets/transit-spacecraft.png", alt: "AUREN lunar transit spacecraft concept" },
+    image: { src: "/assets/transit-spacecraft-day.webp", nightSrc: "/assets/transit-spacecraft.png", alt: "AUREN lunar transit spacecraft concept" },
     points: [
       { title: { en: "Continuous context", zh: "连续背景" }, body: { en: "Route, cabin, status, and arrival information share one calm visual language.", zh: "路线、舱内、状态与抵达信息使用同一套克制语言。" } },
       { title: { en: "No real booking", zh: "非真实预订" }, body: { en: "The experience demonstrates service logic and does not sell or reserve transport.", zh: "该体验仅演示服务逻辑，不出售或预留真实运输。" } },
@@ -65,7 +65,7 @@ export const explorePages: SectionPage[] = [
     title: { en: "Vehicles", zh: "运载与移动设备" },
     summary: { en: "A conceptual family of transport interfaces spanning Earth departure, cislunar transit, and local lunar mobility.", zh: "覆盖地球出发、地月运输与月面本地移动的概念运载接口体系。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/transit-vessel.png", alt: "AUREN transport vehicle concept" },
+    image: { src: "/assets/transit-spacecraft-day.webp", nightSrc: "/assets/transit-vessel.png", alt: "AUREN transport vehicle concept" },
     points: [
       { title: { en: "Interface before brand", zh: "接口先于品牌" }, body: { en: "AUREN coordinates route and service information without claiming ownership of every vehicle.", zh: "AUREN 协调路线与服务信息，但不声称拥有所有运载器。" } },
       { title: { en: "Physical credibility", zh: "物理可信" }, body: { en: "Imagery follows aerospace structure, material, lighting, and human-scale references.", zh: "图像遵循航天结构、材料、光照与人体尺度逻辑。" } },
@@ -103,7 +103,7 @@ export const networkPages: SectionPage[] = [
     title: { en: "Transit Corridor", zh: "地月运输走廊" },
     summary: { en: "A conceptual information corridor connecting departure, trajectory, communications, contingency, and arrival states.", zh: "连接出发、轨迹、通信、应急与抵达状态的概念信息走廊。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/earth-moon-network-concept.png", alt: "Earth to Moon corridor concept" },
+    image: { src: "/assets/earth-moon-network-concept-day.webp", nightSrc: "/assets/earth-moon-network-concept.png", alt: "Earth to Moon corridor concept" },
     points: [
       { title: { en: "Shared state", zh: "共享状态" }, body: { en: "Essential route meaning remains consistent across organizations.", zh: "关键路线含义在不同组织之间保持一致。" } },
       { title: { en: "No fake telemetry", zh: "不使用假遥测" }, body: { en: "V1 shows relationships, not invented live operational data.", zh: "V1 展示系统关系，不展示编造的实时运营数据。" } },
@@ -126,7 +126,7 @@ export const networkPages: SectionPage[] = [
     title: { en: "Lunar Orbit", zh: "月球轨道" },
     summary: { en: "The handover layer between cislunar navigation, orbital observation, descent planning, and surface access.", zh: "连接地月导航、轨道观测、下降规划与月面进入的交接层。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/moon-orbit.png", alt: "Lunar orbit concept" },
+    image: { src: "/assets/lunar-orbit-handover-day.webp", nightSrc: "/assets/lunar-orbit-handover-night.webp", alt: "Conceptual lunar orbital handover paths" },
     points: [
       { title: { en: "Observation", zh: "观测" }, body: { en: "Confirmed orbital missions remain separate from AUREN service concepts.", zh: "已确认的在轨任务与 AUREN 服务概念保持明确区分。" } },
       { title: { en: "Handover", zh: "交接" }, body: { en: "Route context must persist when control and service responsibility changes.", zh: "当控制权与服务责任变化时，路线背景必须保持连续。" } },

@@ -24,7 +24,7 @@ export default function ExplorePage() {
           <p className="section-lead">{t(lang, "explore.lead")}</p>
         </div>
         <div className="explore-intro-media" data-media-reveal>
-          <AssetImage src="/assets/earth-moon-network-concept.png" alt="AUREN Earth to Moon network concept" fill sizes="(max-width: 800px) 100vw, 48vw" loading="eager" />
+          <AssetImage src="/assets/earth-moon-network-concept-day.webp" nightSrc="/assets/earth-moon-network-concept.png" alt="AUREN Earth to Moon network concept" fill sizes="(max-width: 800px) 100vw, 48vw" loading="eager" />
         </div>
       </section>
 
@@ -40,7 +40,7 @@ export default function ExplorePage() {
                 <span className="text-link">{lang === "zh" ? "进入体验" : "Enter experience"} <span aria-hidden="true">→</span></span>
               </div>
               <div className="explore-row-media" data-media-reveal>
-                <AssetImage src={item.image!.src} alt={item.image!.alt} fill sizes="(max-width: 800px) 100vw, 42vw" />
+                <AssetImage src={item.image!.src} nightSrc={item.image!.nightSrc} alt={item.image!.alt} fill sizes="(max-width: 800px) 100vw, 42vw" />
               </div>
             </Link>
           ))}

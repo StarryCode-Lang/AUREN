@@ -57,7 +57,10 @@ export default function LunarBackdrop() {
 
   return (
     <div className="lunar-backdrop" aria-hidden="true">
-      <div className="lunar-backdrop-layer" ref={layerRef} />
+      <div className="lunar-backdrop-stage" ref={layerRef}>
+        <div className="lunar-backdrop-layer lunar-backdrop-layer--day" />
+        <div className="lunar-backdrop-layer lunar-backdrop-layer--night" />
+      </div>
     </div>
   );
 }

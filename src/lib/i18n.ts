@@ -23,6 +23,10 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "nav.openMenu":       { en: "Open navigation", zh: "打开导航" },
   "nav.closeMenu":      { en: "Close navigation", zh: "关闭导航" },
   "nav.skipToContent":  { en: "Skip to content", zh: "跳至主要内容" },
+  "theme.label":        { en: "Theme",          zh: "主题" },
+  "theme.day":          { en: "Moon Day",       zh: "月昼" },
+  "theme.night":        { en: "Orbital Night",  zh: "月夜" },
+  "theme.system":       { en: "System",         zh: "随系统" },
 
   // ── Shared labels ──
   "doc.document":       { en: "Document",       zh: "文档" },

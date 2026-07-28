@@ -21,7 +21,7 @@ export default function EditorialDetail({ page, backHref, backLabel }: {
       <p className="section-lead">{localize(page.summary, lang)}</p>
       {page.image ? (
         <figure className="editorial-detail-media" data-media-reveal>
-          <AssetImage src={page.image.src} alt={page.image.alt} fill sizes="(max-width: 900px) 100vw, 1120px" />
+          <AssetImage src={page.image.src} nightSrc={page.image.nightSrc} alt={page.image.alt} fill sizes="(max-width: 900px) 100vw, 1120px" />
         </figure>
       ) : null}
       <div className="editorial-points">

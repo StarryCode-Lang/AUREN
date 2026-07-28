@@ -121,7 +121,7 @@ export default function Home() {
         <h2 className="section-title">{t(lang, "home.network.title")}</h2>
         <p className="section-lead">{t(lang, "home.network.body")}</p>
         <figure className="home-network-visual" data-media-reveal>
-          <AssetImage src="/assets/earth-moon-network-concept.png" alt="Conceptual Earth–Moon network relationship" fill sizes="(max-width: 900px) 100vw, 1200px" />
+          <AssetImage src="/assets/earth-moon-network-concept-day.webp" nightSrc="/assets/earth-moon-network-concept.png" alt="Conceptual Earth–Moon network relationship" fill sizes="(max-width: 900px) 100vw, 1200px" />
         </figure>
         <Link href={SITE_ROUTES.network} className="text-link">
           {t(lang, "home.network.cta")} →

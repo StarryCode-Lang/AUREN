@@ -8,6 +8,7 @@ import FadeReveal from "@/components/motion/fade-reveal";
 import PageTransition from "@/components/motion/page-transition";
 import { MotionModeProvider } from "@/components/motion/motion-mode";
 import LunarBackdrop from "@/components/motion/lunar-backdrop";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import "./globals.css";
 
 const inter = Inter({
@@ -18,6 +19,21 @@ const inter = Inter({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://auren-foundation-demo.roberfan.chatgpt.site";
+const themeBootstrap = `
+(() => {
+  try {
+    const saved = localStorage.getItem("auren-theme");
+    const mode = saved === "day" || saved === "night" ? saved : "system";
+    const theme = mode === "system"
+      ? (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day")
+      : mode;
+    const root = document.documentElement;
+    root.dataset.themeMode = mode;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme === "night" ? "dark" : "light";
+  } catch {}
+})();
+`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -47,18 +63,31 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className={inter.variable} data-scroll-behavior="smooth" data-motion-mode="static">
+    <html
+      lang="zh-CN"
+      className={inter.variable}
+      data-scroll-behavior="smooth"
+      data-motion-mode="static"
+      data-theme="day"
+      data-theme-mode="system"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
       <body>
-        <MotionModeProvider>
-          <LunarBackdrop />
-          <LangProvider>
-            <SkipLink />
-            <Nav />
-            <main id="main-content" className="site-main" tabIndex={-1}><PageTransition>{children}</PageTransition></main>
-            <Footer />
-            <FadeReveal />
-          </LangProvider>
-        </MotionModeProvider>
+        <ThemeProvider>
+          <MotionModeProvider>
+            <LunarBackdrop />
+            <LangProvider>
+              <SkipLink />
+              <Nav />
+              <main id="main-content" className="site-main" tabIndex={-1}><PageTransition>{children}</PageTransition></main>
+              <Footer />
+              <FadeReveal />
+            </LangProvider>
+          </MotionModeProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
