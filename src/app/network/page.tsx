@@ -160,7 +160,7 @@ export default function NetworkPage() {
           {content.mapBody}
         </p>
 
-        <div className="network-map">
+        <div className="network-overview-map">
           <figure
             aria-describedby="network-map-caption"
             className="network-map-figure"

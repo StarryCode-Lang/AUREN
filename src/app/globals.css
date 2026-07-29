@@ -1319,7 +1319,7 @@ html:not(.motion-ready) [data-fade] {
   margin-bottom: 16px;
 }
 
-.network-map {
+.network-overview-map {
   overflow-x: auto;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
@@ -3101,7 +3101,7 @@ html[data-motion-mode="reduced"] .lunar-backdrop-stage {
 }
 
 @media (max-width: 700px) {
-  .network-map {
+  .network-overview-map {
     overflow: visible;
   }
 
