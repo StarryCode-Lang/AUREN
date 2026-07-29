@@ -26,7 +26,10 @@ export default function LunarReveal({ scopeRef }: { scopeRef: RefObject<HTMLDivE
       scrollTrigger: {
         trigger: hero,
         start: "top top",
-        end: "bottom top",
+        // Complete the exit before the reveal copy reaches the navigation.
+        // This prevents translucent quick actions from lingering under the
+        // fixed navigation while keeping reverse scrolling fully responsive.
+        end: "65% top",
         scrub: 0.45,
       },
     });
@@ -34,7 +37,7 @@ export default function LunarReveal({ scopeRef }: { scopeRef: RefObject<HTMLDivE
     heroTimeline
       .to(heroTargets, {
         yPercent: -6,
-        autoAlpha: 0.16,
+        autoAlpha: 0,
         ease: "none",
       }, 0);
 

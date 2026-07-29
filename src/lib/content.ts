@@ -150,7 +150,7 @@ export const missionRecords: RecordEntry[] = [
       { en: "South-pole illumination and resource data maintained", zh: "持续积累南极光照与资源数据" },
     ],
     sources: [{ label: "NASA Science — LRO", url: "https://science.nasa.gov/mission/lro/" }],
-    reviewedAt: "2026-07-28",
+    reviewedAt: "2026-07-29",
   },
   {
     slug: "change-7",
@@ -178,7 +178,7 @@ export const missionRecords: RecordEntry[] = [
       label: "China Manned Space — Chang’e 7 preparation",
       url: "https://www.cmse.gov.cn/xwzx/202604/t20260410_57385.html",
     }],
-    reviewedAt: "2026-07-28",
+    reviewedAt: "2026-07-29",
   },
   {
     slug: "lumio",
@@ -206,7 +206,7 @@ export const missionRecords: RecordEntry[] = [
       label: "ESA — LUMIO Phase C",
       url: "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Shaping_the_Future/A_leap_forward_for_Lumio_Phase_C_officially_launched",
     }],
-    reviewedAt: "2026-07-28",
+    reviewedAt: "2026-07-29",
   },
 ];
 

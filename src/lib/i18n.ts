@@ -650,7 +650,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "ai.estimated":    { en: "Estimated time",                        zh: "预计用时" },
   "ai.start":        { en: "Start journey",                         zh: "开始旅程" },
   "ai.adjust":       { en: "Adjust route",                          zh: "调整路线" },
-  "ai.skipTo":       { en: "View result directly",                  zh: "直接查看结果" },
+  "ai.openStep":     { en: "Open step",                             zh: "打开步骤" },
+  "ai.viewResult":   { en: "View result directly",                  zh: "直接查看结果" },
   "ai.unknown":      { en: "I couldn't classify your request. Choose a direction:",
                                                                     zh: "未能识别你的需求，可选方向：" },
   "ai.simulated":    { en: "SIMULATED SERVICE",                     zh: "模拟服务" },
@@ -662,7 +663,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "ai.intent.habitat":      { en: "Live in lunar habitat",          zh: "长期居住" },
   "ai.intent.professional": { en: "Open the professional entry",    zh: "进入专业入口" },
   "ai.intent.archive":      { en: "Browse the archive",             zh: "浏览档案" },
-  "ai.intent.missions":     { en: "Review past missions",           zh: "查看历史任务" },
+  "ai.intent.missions":     { en: "Track current missions",         zh: "跟进当前任务" },
 
   // ── Route step labels ──
   "route.travel.1":         { en: "Begin simulated journey",        zh: "开始模拟旅程" },

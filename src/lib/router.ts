@@ -29,6 +29,26 @@ const KEYWORDS: Record<Exclude<Intent, "unknown">, string[]> = {
   missions: ["mission", "apollo", "artemis", "luna", "history", "任务", "阿波罗", "阿尔忒弥斯"],
 };
 
+const LOW_SIGNAL_KEYWORDS = new Set([
+  "go",
+  "moon",
+  "去",
+  "月球",
+  "see",
+  "look",
+  "看",
+  "system",
+  "系统",
+  "history",
+]);
+
+function includesKeyword(input: string, keyword: string) {
+  const normalizedKeyword = keyword.toLowerCase();
+  const isEnglishWord = /^[a-z]+$/i.test(normalizedKeyword);
+  if (!isEnglishWord) return input.includes(normalizedKeyword);
+  return new RegExp(`\\b${normalizedKeyword}\\b`, "i").test(input);
+}
+
 const ROUTE_MAP: Record<
   Intent,
   { steps: { labelKey: string; href: string }[]; timeKey: string }
@@ -109,15 +129,16 @@ const ROUTE_MAP: Record<
 };
 
 export function matchIntent(input: string): Intent {
-  const lower = input.toLowerCase();
+  const lower = input.toLowerCase().replace(/[.,!?;:，。！？；：]/g, " ").replace(/\s+/g, " ").trim();
   const rankedIntents = Object.keys(KEYWORDS) as Exclude<Intent, "unknown">[];
   const scores = rankedIntents.map((intent) => ({
     intent,
     score: KEYWORDS[intent].reduce(
       (total, keyword) => {
-        if (!lower.includes(keyword.toLowerCase())) return total;
+        if (!includesKeyword(lower, keyword)) return total;
         // Specific phrases should outweigh shared nouns such as “月球” or
         // “运输”. This keeps “运输设备到月球” in the cargo route.
+        if (LOW_SIGNAL_KEYWORDS.has(keyword.toLowerCase())) return total + 1;
         return total + (keyword.length >= 4 || keyword.includes(" ") ? 2 : 1);
       },
       0,

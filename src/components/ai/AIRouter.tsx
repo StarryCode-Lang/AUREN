@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef, type FormEvent } from "react";
+import { useState, useCallback, useEffect, useMemo, useRef, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
@@ -39,7 +39,7 @@ export default function AIRouter() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [inputValue, setInputValue] = useState("");
   const [intent, setIntent] = useState<Intent>("unknown");
-  const route = buildRoute(intent, lang);
+  const route = useMemo(() => buildRoute(intent, lang), [intent, lang]);
 
   // Restore the route decision from shareable, non-sensitive URL state.
   useEffect(() => {
@@ -118,6 +118,11 @@ export default function AIRouter() {
     [intent, lang, router],
   );
 
+  const handleViewResult = useCallback(() => {
+    const destination = route.steps[route.steps.length - 1]?.href;
+    if (destination) router.push(withRouteState(destination, lang, intent));
+  }, [intent, lang, route.steps, router]);
+
   const intentKeys: Record<Intent, string> = {
     travel: "ai.intent.travel",
     explore: "ai.intent.explore",
@@ -191,7 +196,7 @@ export default function AIRouter() {
                       onClick={() => handleSkipTo(step.href)}
                       type="button"
                     >
-                      {t(lang, "ai.skipTo")}
+                      {t(lang, "ai.openStep")}
                       <span className={styles.actionArrow}>→</span>
                     </button>
                   </li>
@@ -205,6 +210,10 @@ export default function AIRouter() {
               <div className={styles.actionGroup}>
                 <button className={styles.actionBtn} onClick={handleStart} type="button">
                   {t(lang, "ai.start")}
+                  <span className={styles.actionArrow}>→</span>
+                </button>
+                <button className={styles.actionBtn} onClick={handleViewResult} type="button">
+                  {t(lang, "ai.viewResult")}
                   <span className={styles.actionArrow}>→</span>
                 </button>
                 <button className={styles.actionBtn} onClick={handleAdjust} type="button">
@@ -227,7 +236,7 @@ export default function AIRouter() {
                       onClick={() => handleSkipTo(step.href)}
                       type="button"
                     >
-                      {t(lang, "ai.skipTo")}
+                      {t(lang, "ai.openStep")}
                       <span className={styles.actionArrow}>→</span>
                     </button>
                   </li>
