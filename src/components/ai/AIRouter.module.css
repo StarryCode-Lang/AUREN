@@ -241,3 +241,32 @@
   color: var(--system-gray, #8a8a8e);
   margin-bottom: 12px;
 }
+
+@media (max-width: 560px) {
+  :global(.home-hero) .wrapper {
+    padding: 10px 12px 12px;
+  }
+
+  .input {
+    padding: 10px 0 8px;
+    font-size: 16px;
+  }
+
+  .chipSet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .chip {
+    min-height: 40px;
+    padding: 7px 9px;
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  .result {
+    padding: 18px;
+  }
+}

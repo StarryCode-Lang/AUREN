@@ -160,15 +160,15 @@ export default function NetworkPage() {
           {content.mapBody}
         </p>
 
-        <div style={{ overflowX: "auto", borderTop: "1px solid var(--hairline)", borderBottom: "1px solid var(--hairline)" }}>
+        <div className="network-map">
           <figure
             aria-describedby="network-map-caption"
-            style={{ position: "relative", minWidth: 760, minHeight: 430, margin: 0, overflow: "hidden" }}
+            className="network-map-figure"
           >
             <svg
               viewBox="0 0 1200 430"
               aria-hidden="true"
-              style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+              className="network-map-svg"
             >
               <path d="M105 282 C330 378 540 110 810 205 C925 246 1000 230 1080 196" fill="none" stroke="var(--orbit-blue)" strokeDasharray="5 8" strokeWidth="1.25" opacity="0.72" />
               <path d="M715 255 C835 62 1108 70 1152 236" fill="none" stroke="var(--hairline)" strokeWidth="1" />
@@ -179,22 +179,22 @@ export default function NetworkPage() {
               <circle cx="1060" cy="204" r="6" fill="var(--moon)" stroke="var(--orbit-blue)" strokeWidth="1.25" />
             </svg>
 
-            <div style={{ position: "absolute", left: "7%", top: "66%", width: 58, height: 58, borderRadius: "50%", border: "1px solid rgba(26, 58, 92, 0.45)", display: "grid", placeItems: "center" }}>
-              <span style={{ width: 34, height: 34, borderRadius: "50%", background: "radial-gradient(circle at 35% 28%, #b8c8d7 0 10%, #587490 11% 34%, #1a3a5c 35% 69%, #102337 70%)" }} />
+            <div className="network-map-earth">
+              <span />
             </div>
-            <div style={{ position: "absolute", left: "7%", top: "calc(66% + 72px)", color: "var(--system-gray)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+            <div className="network-map-label network-map-label--earth">
               {content.earth}
             </div>
-            <div style={{ position: "absolute", left: "31%", top: "calc(57% + 24px)", color: "var(--system-gray)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+            <div className="network-map-label network-map-label--corridor">
               {content.corridor}
             </div>
-            <div style={{ position: "absolute", left: "50%", top: "calc(40% - 32px)", color: "var(--system-gray)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+            <div className="network-map-label network-map-label--l1">
               {content.l1}
             </div>
-            <div style={{ position: "absolute", left: "66%", top: "calc(51% + 24px)", color: "var(--system-gray)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+            <div className="network-map-label network-map-label--orbit">
               {content.orbit}
             </div>
-            <div style={{ position: "absolute", right: "6%", top: "calc(47% + 28px)", color: "var(--system-gray)", fontSize: 11, letterSpacing: "0.14em", textAlign: "right", textTransform: "uppercase" }}>
+            <div className="network-map-label network-map-label--station">
               {content.station}
             </div>
             <AssetImage
@@ -203,12 +203,21 @@ export default function NetworkPage() {
               width={1254}
               height={1254}
               aria-hidden="true"
-              style={{ position: "absolute", right: -64, top: -126, width: 440, height: 440, objectFit: "contain", opacity: 0.9 }}
+              className="network-map-moon"
+              loading="eager"
             />
-            <figcaption id="network-map-caption" className="label" style={{ position: "absolute", left: 24, bottom: 22, maxWidth: 430 }}>
+            <figcaption id="network-map-caption" className="network-map-caption label">
               {content.mapCaption}
             </figcaption>
           </figure>
+          <ol className="network-map-mobile" aria-label={content.mapLegend}>
+            {[content.earth, content.corridor, content.l1, content.orbit, content.station].map((label, index) => (
+              <li key={label}>
+                <span>{`0${index + 1}`}</span>
+                <strong>{label}</strong>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
