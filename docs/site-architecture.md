@@ -17,7 +17,7 @@ Updated: 2026-08-01
 → 在详情页完成阅读，并沿当前栏目的单一下一步继续
 ```
 
-一级导航遵循：`看懂品牌 → 探索场景 → 使用服务 → 理解系统 → 信任组织`。Journal 是独立内容出版层；Book Transit 和 My AUREN 是功能入口，不与内容栏目混排。
+V1 的五个一级栏目都属于公开展示层：`探索场景 → 了解服务概念 → 理解系统 → 判断组织是否可信 → 阅读观点`。它们不承载账户、预订、支付或用户数据操作。Book Transit 和 My AUREN 是 V2 功能入口；当前只保留概念预览，不扩展 CRUD、账户管理或真实业务流程。
 
 ### 栏目内容契约
 
@@ -93,7 +93,7 @@ Explore
 
 ## 4. Services `/services`
 
-Services 负责“未来能力概念”，全部保持 `CONCEPTUAL` 或 `SIMULATED`。
+Services 负责“未来能力概念”的轻量目录，全部保持 `CONCEPTUAL` 或 `SIMULATED`。它帮助用户按需求发现四类能力，不承担真实操作。
 
 | 页面 | 内容 | 下一步 |
 |---|---|---|
@@ -106,7 +106,7 @@ Services 与 Explore 的区别：前者解释“能力如何服务用户”，�
 
 ## 5. Network `/network`
 
-Network 负责“系统之间如何连接”，不重复介绍产品。
+Network 负责“系统之间如何连接”。它同时展示四类服务如何依赖同一组节点与共享基础设施，但服务关系层不再建立可点击的第二套浏览路径。
 
 ```text
 Earth Gateway
@@ -135,13 +135,13 @@ Journal 文章可以引用 Archive 和 Mission Tracking，但不能替代结构�
 
 ## 8. 功能入口
 
-### Book Transit `/journey`
+### Book Transit `/journey`（V2）
 
-五阶段模拟旅程：准备 → 通行 → 运输 → 抵达 → 继续。明确说明不涉及账户、支付或现实预订；五个阶段均在同一页面完整呈现，不再跳往 Explore、Services 或 Network。读完后可选择结束浏览，或单向进入 Services 深入了解能力概念。
+未来用于五阶段旅程与预订操作。V1 只保留不涉及账户、支付或现实预订的概念预览，不继续开发操作流程、CRUD 或用户状态。
 
-### My AUREN `/my-auren`
+### My AUREN `/my-auren`（V2）
 
-仅为未来个人空间预留入口。V1 不提供登录、身份处理和个人数据存储。
+仅为未来个人空间预留入口。V1 不提供登录、身份处理、用户管理和个人数据存储。
 
 ### AI Route
 

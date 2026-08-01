@@ -39,7 +39,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(STORAGE_KEY, lang);
     const url = new URL(window.location.href);
     url.searchParams.set("lang", lang === "zh" ? "zh-CN" : "en");
-    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
   }, [lang, pathname]);
 
   const toggle = useCallback(() => {

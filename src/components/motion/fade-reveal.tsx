@@ -26,11 +26,26 @@ export default function FadeReveal() {
     };
 
     const observeElement = (el: HTMLElement) => {
+      if (el.dataset.revealObserved === "true" || el.classList.contains("is-visible")) return;
+
       if (!shouldReveal) {
+        el.classList.add("is-visible");
+        el.classList.remove("reveal-pending");
+        drawLines(el);
+        return;
+      }
+
+      el.dataset.revealObserved = "true";
+
+      const bounds = el.getBoundingClientRect();
+      const isAlreadyInView = bounds.bottom > 0 && bounds.top < window.innerHeight * 0.92;
+      if (isAlreadyInView) {
         el.classList.add("is-visible");
         drawLines(el);
         return;
       }
+
+      el.classList.add("reveal-pending");
       observerRef.current?.observe(el);
     };
 
@@ -41,6 +56,7 @@ export default function FadeReveal() {
             if (entry.isIntersecting) {
               const el = entry.target as HTMLElement;
               el.classList.add("is-visible");
+              el.classList.remove("reveal-pending");
               drawLines(el);
               observerRef.current?.unobserve(el);
             }

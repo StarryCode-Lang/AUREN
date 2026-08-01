@@ -25,7 +25,7 @@ export default function ServicesPage() {
         <p className="eyebrow" id="services-rail-title">{t(lang, "services.systems")}</p>
         <div className="services-list">
           {servicePages.map((service, index) => (
-            <Link className="service-entry" href={`/services/${service.slug}`} key={service.slug} data-fade>
+            <Link className="service-entry" href={`/services/${service.slug}`} prefetch={false} key={service.slug} data-fade>
               <div className="service-entry-copy">
                 <span className="service-code">{String(index + 1).padStart(2, "0")} · {localize(service.eyebrow, lang)}</span>
                 <h2>{localize(service.title, lang)}</h2>

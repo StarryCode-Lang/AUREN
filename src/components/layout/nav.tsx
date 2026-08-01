@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { PRIMARY_NAV, SITE_ROUTES } from "@/lib/site-map";
@@ -14,7 +14,6 @@ import { useMotionMode } from "@/components/motion/motion-mode";
 
 export default function Nav() {
   const pathname = usePathname();
-  const router = useRouter();
   const { lang } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const motionMode = useMotionMode();
@@ -24,20 +23,6 @@ export default function Nav() {
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    const warmPrimaryRoutes = () => {
-      PRIMARY_NAV.forEach(({ href }) => router.prefetch(href));
-      router.prefetch(SITE_ROUTES.journey);
-      router.prefetch(SITE_ROUTES.myAuren);
-    };
-    const idleId = window.requestIdleCallback?.(warmPrimaryRoutes, { timeout: 1200 });
-    if (!idleId) {
-      const timeoutId = window.setTimeout(warmPrimaryRoutes, 250);
-      return () => window.clearTimeout(timeoutId);
-    }
-    return () => window.cancelIdleCallback?.(idleId);
-  }, [router]);
 
   return (
     <nav className="site-nav" aria-label={t(lang, "nav.primary")}>
@@ -49,17 +34,17 @@ export default function Nav() {
           <Link
             key={r.href}
             href={r.href}
-            prefetch
+            prefetch={false}
             className={`nav-link${isActive(r.href) ? " is-active" : ""}`}
           >
             {t(lang, r.key)}
           </Link>
         ))}
         <span className="nav-divider" aria-hidden="true" />
-        <Link href={SITE_ROUTES.journey} prefetch className={`nav-utility${isActive(SITE_ROUTES.journey) ? " is-active" : ""}`}>
+        <Link href={SITE_ROUTES.journey} prefetch={false} className={`nav-utility${isActive(SITE_ROUTES.journey) ? " is-active" : ""}`}>
           {t(lang, "nav.bookTransit")}
         </Link>
-        <Link href={SITE_ROUTES.myAuren} prefetch className={`nav-utility${isActive(SITE_ROUTES.myAuren) ? " is-active" : ""}`}>
+        <Link href={SITE_ROUTES.myAuren} prefetch={false} className={`nav-utility${isActive(SITE_ROUTES.myAuren) ? " is-active" : ""}`}>
           {t(lang, "nav.myAuren")}
         </Link>
         <ThemeSwitch />
@@ -80,11 +65,11 @@ export default function Nav() {
           transition={{ duration: animateMenu ? 0.24 : 0, ease: [0.22, 1, 0.36, 1] }}
         >
           {PRIMARY_NAV.map((r) => (
-            <Link key={r.href} href={r.href} prefetch className={`nav-mobile-link${isActive(r.href) ? " is-active" : ""}`}>{t(lang, r.key)}</Link>
+            <Link key={r.href} href={r.href} prefetch={false} className={`nav-mobile-link${isActive(r.href) ? " is-active" : ""}`}>{t(lang, r.key)}</Link>
           ))}
           <div className="nav-mobile-utility">
-            <Link href={SITE_ROUTES.journey}>{t(lang, "nav.bookTransit")}</Link>
-            <Link href={SITE_ROUTES.myAuren}>{t(lang, "nav.myAuren")}</Link>
+            <Link href={SITE_ROUTES.journey} prefetch={false}>{t(lang, "nav.bookTransit")}</Link>
+            <Link href={SITE_ROUTES.myAuren} prefetch={false}>{t(lang, "nav.myAuren")}</Link>
             <ThemeSwitch />
             <SpatialMotionSwitch />
             <LangSwitch />

@@ -37,7 +37,7 @@ export default function JournalPage() {
       </section>
       <div className="journal-list" style={{ marginTop: 64 }}>
         {journalEntries.map((entry, index) => (
-          <Link className="journal-item" data-fade key={entry.slug} href={`/journal/${entry.slug}`}>
+          <Link className="journal-item" data-fade key={entry.slug} href={`/journal/${entry.slug}`} prefetch={false}>
             <span className="date">{String(index + 1).padStart(2, "0")}</span>
             <div>
               <h3>{localize(entry.title, lang)}</h3>

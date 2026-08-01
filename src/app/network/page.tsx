@@ -7,6 +7,8 @@ import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { SITE_ROUTES } from "@/lib/site-map";
+import { localize } from "@/lib/content";
+import { servicePages } from "@/lib/service-pages";
 
 const copy = {
   en: {
@@ -23,6 +25,17 @@ const copy = {
     mapLegend: "Illustrative relationship map — not to scale",
     roleLabel: "ROLE IN THE MAP",
     principlesLabel: "CONCEPTUAL PRINCIPLES",
+    serviceEyebrow: "PUBLIC SERVICE LAYER",
+    serviceTitle: "Four services, supported by one shared network",
+    serviceBody:
+      "Services describe the user need. This layer shows where each service depends on shared nodes and infrastructure, without creating another path through the site.",
+    serviceDependencies: [
+      "Earth Gateway → Transit Corridor → Lunar Orbit",
+      "Lunar Station Bravo + shared infrastructure",
+      "Every access and responsibility handover",
+      "Transit Corridor → Lunar Station Bravo",
+    ],
+    dependencyLabel: "NETWORK DEPENDENCY",
     nodes: [
       {
         slug: "earth-gateway",
@@ -87,6 +100,17 @@ const copy = {
     mapLegend: "概念关系图 — 非按比例绘制",
     roleLabel: "在系统中的角色",
     principlesLabel: "概念原则",
+    serviceEyebrow: "公共服务层",
+    serviceTitle: "四类服务，共用一张网络",
+    serviceBody:
+      "服务页面回答用户需要什么；这里说明每类服务依赖哪些共享节点与基础设施，不再建立另一条站内跳转路径。",
+    serviceDependencies: [
+      "地球门户 → 地月运输走廊 → 月球轨道",
+      "月球 Bravo 站 + 共享基础设施",
+      "贯穿每一次通行与责任交接",
+      "地月运输走廊 → 月球 Bravo 站",
+    ],
+    dependencyLabel: "网络依赖",
     nodes: [
       {
         slug: "earth-gateway",
@@ -224,8 +248,40 @@ export default function NetworkPage() {
         </div>
       </section>
 
+      <section className="network-service-layer" data-fade aria-labelledby="network-service-title">
+        <div className="network-service-heading">
+          <p className="eyebrow">{content.serviceEyebrow}</p>
+          <h2 id="network-service-title" className="section-title">{content.serviceTitle}</h2>
+          <p className="section-lead">{content.serviceBody}</p>
+        </div>
+        <div className="network-service-grid">
+          {servicePages.map((service, index) => (
+            <article className="network-service-item" key={service.slug}>
+              <div className="network-service-media">
+                <AssetImage
+                  src={service.image.src}
+                  nightSrc={service.image.nightSrc}
+                  alt={service.image.alt}
+                  fill
+                  sizes="(max-width: 700px) 100vw, 25vw"
+                />
+              </div>
+              <div className="network-service-copy">
+                <span className="service-code">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{localize(service.title, lang)}</h3>
+                <p>{localize(service.summary, lang)}</p>
+                <div className="network-service-dependency">
+                  <span>{content.dependencyLabel}</span>
+                  <strong>{content.serviceDependencies[index]}</strong>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section data-fade>
-        <Link href={SITE_ROUTES.networkInfrastructure} className="text-link">
+        <Link href={SITE_ROUTES.networkInfrastructure} prefetch={false} className="text-link">
           {t(lang, "net.infrastructureCta")}
         </Link>
 
@@ -240,7 +296,7 @@ export default function NetworkPage() {
                 </p>
                 <h2 className="net-title">{node.title}</h2>
                 <p className="net-body">{node.body}</p>
-                <Link className="text-link" href={`/network/${node.slug}`}>
+                <Link className="text-link" href={`/network/${node.slug}`} prefetch={false}>
                   {lang === "zh" ? "查看节点" : "View node"} <span aria-hidden="true">→</span>
                 </Link>
               </div>

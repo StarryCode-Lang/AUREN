@@ -34,7 +34,7 @@ export default function ExplorePage() {
         <p className="eyebrow" id="explore-experience-title">{t(lang, "explore.experience")}</p>
         <div className="explore-rows">
           {experiences.map((item) => (
-            <Link className="explore-row" href={`/explore/${item.slug}`} key={item.slug} data-fade>
+            <Link className="explore-row" href={`/explore/${item.slug}`} prefetch={false} key={item.slug} data-fade>
               <div className="explore-row-copy">
                 <span className="explore-index">{String(explorePages.indexOf(item) + 1).padStart(2, "0")}</span>
                 <h2>{localize(item.title, lang)}</h2>
@@ -52,7 +52,7 @@ export default function ExplorePage() {
       {futureDestinations ? (
         <section className="explore-future" data-fade aria-labelledby="explore-future-title">
           <p className="eyebrow">{lang === "zh" ? "体验边界" : "EXPERIENCE BOUNDARY"}</p>
-          <Link className="route-index-item" href={`/explore/${futureDestinations.slug}`}>
+          <Link className="route-index-item" href={`/explore/${futureDestinations.slug}`} prefetch={false}>
             <span>
               <strong id="explore-future-title">{localize(futureDestinations.title, lang)}</strong>
               <span>{localize(futureDestinations.summary, lang)}</span>
@@ -68,8 +68,8 @@ export default function ExplorePage() {
           <h2>{lang === "zh" ? "将过去与进行中的探索，放在清楚的时间层中" : "Keep past and ongoing exploration in clear time layers"}</h2>
         </div>
         <div className="explore-record-links">
-          <Link href={SITE_ROUTES.archive}><strong>{t(lang, "explore.archive.title")}</strong><span>{t(lang, "explore.archive.body")}</span><b aria-hidden="true">→</b></Link>
-          <Link href={SITE_ROUTES.missions}><strong>{t(lang, "explore.missions.title")}</strong><span>{t(lang, "explore.missions.body")}</span><b aria-hidden="true">→</b></Link>
+          <Link href={SITE_ROUTES.archive} prefetch={false}><strong>{t(lang, "explore.archive.title")}</strong><span>{t(lang, "explore.archive.body")}</span><b aria-hidden="true">→</b></Link>
+          <Link href={SITE_ROUTES.missions} prefetch={false}><strong>{t(lang, "explore.missions.title")}</strong><span>{t(lang, "explore.missions.body")}</span><b aria-hidden="true">→</b></Link>
         </div>
       </section>
     </main>
