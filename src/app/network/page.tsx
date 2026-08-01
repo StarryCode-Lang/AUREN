@@ -6,16 +6,7 @@ import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
-import { networkPages } from "@/lib/section-pages";
 import { SITE_ROUTES } from "@/lib/site-map";
-
-type NetworkNode = {
-  index: string;
-  title: string;
-  body: string;
-  role: string;
-  principles: string[];
-};
 
 const copy = {
   en: {
@@ -34,6 +25,7 @@ const copy = {
     principlesLabel: "CONCEPTUAL PRINCIPLES",
     nodes: [
       {
+        slug: "earth-gateway",
         index: "01",
         title: "Earth Gateway",
         body: "A proposed public-facing entry point where departure preparation, access, and orientation could become one continuous experience.",
@@ -41,6 +33,7 @@ const copy = {
         principles: ["Accessible preparation", "Shared wayfinding", "Interoperable handover"],
       },
       {
+        slug: "transit-corridor",
         index: "02",
         title: "Transit Corridor",
         body: "A conceptual connection between Earth departure and cislunar arrival, designed around continuity rather than a single operator.",
@@ -48,6 +41,7 @@ const copy = {
         principles: ["Route continuity", "Safety coordination", "Open interfaces"],
       },
       {
+        slug: "l1-station",
         index: "03",
         title: "Earth–Moon L1",
         body: "A possible coordination waypoint for transfer, communications, and shared contingency planning within the Earth–Moon system.",
@@ -55,6 +49,7 @@ const copy = {
         principles: ["Shared access", "Contingency planning", "Resource handover"],
       },
       {
+        slug: "lunar-orbit",
         index: "04",
         title: "Lunar Orbit",
         body: "The orbital layer connects arriving vehicles, navigation context, and descent planning before the lunar surface.",
@@ -62,6 +57,7 @@ const copy = {
         principles: ["Navigation context", "Relay coordination", "Arrival sequencing"],
       },
       {
+        slug: "lunar-station-bravo",
         index: "05",
         title: "Lunar Station Bravo",
         body: "A future lunar-arrival scenario that brings transit, habitat, logistics, and care into one understandable public service layer.",
@@ -69,6 +65,7 @@ const copy = {
         principles: ["Human-scale arrival", "Shared support", "Clear next steps"],
       },
       {
+        slug: "roadmap",
         index: "06",
         title: "Network Roadmap",
         body: "Expansion is only meaningful when the safety, access, and interoperability lessons of the Earth–Moon system can travel with it.",
@@ -86,12 +83,13 @@ const copy = {
     corridor: "地月运输走廊",
     l1: "地月 L1 点",
     orbit: "月球轨道",
-    station: "月球 Bravo 站",
+    station: "月球站 Bravo",
     mapLegend: "概念关系图 — 非按比例绘制",
     roleLabel: "在系统中的角色",
     principlesLabel: "概念原则",
     nodes: [
       {
+        slug: "earth-gateway",
         index: "01",
         title: "地球门户",
         body: "一个面向公众的未来入口设想，让出发准备、通行与导向成为连续的体验。",
@@ -99,6 +97,7 @@ const copy = {
         principles: ["易理解的准备流程", "共享导向", "可互操作的交接"],
       },
       {
+        slug: "transit-corridor",
         index: "02",
         title: "地月运输走廊",
         body: "连接地球出发与地月空间抵达的概念路径，强调连续协作而非由单一运营者控制。",
@@ -106,6 +105,7 @@ const copy = {
         principles: ["路径连续性", "安全协调", "开放接口"],
       },
       {
+        slug: "l1-station",
         index: "03",
         title: "地月 L1 点",
         body: "用于转移、通信与共同应急规划的潜在协调节点，位于地月系统之间。",
@@ -113,6 +113,7 @@ const copy = {
         principles: ["共享接入", "应急规划", "资源交接"],
       },
       {
+        slug: "lunar-orbit",
         index: "04",
         title: "月球轨道",
         body: "连接抵达飞行器、导航环境与月面下降规划的轨道层。",
@@ -120,6 +121,7 @@ const copy = {
         principles: ["导航环境", "中继协调", "抵达排序"],
       },
       {
+        slug: "lunar-station-bravo",
         index: "05",
         title: "月球 Bravo 站",
         body: "一个未来月球抵达情境，把运输、居住、物流与关怀整合为可理解的公共服务层。",
@@ -127,6 +129,7 @@ const copy = {
         principles: ["以人为尺度的抵达", "共享支持", "明确下一步"],
       },
       {
+        slug: "roadmap",
         index: "06",
         title: "网络路线图",
         body: "只有当地月系统已经建立安全、接入与互操作经验，扩展到更远世界才具有意义。",
@@ -227,7 +230,7 @@ export default function NetworkPage() {
         </Link>
 
         <div className="net-timeline" style={{ marginTop: 72 }}>
-          {content.nodes.map((node, index) => (
+          {content.nodes.map((node) => (
             <article className="net-node is-future" data-fade key={node.index}>
               <span className="net-dot" aria-hidden="true" />
               <div className="net-body">
@@ -237,7 +240,7 @@ export default function NetworkPage() {
                 </p>
                 <h2 className="net-title">{node.title}</h2>
                 <p className="net-body">{node.body}</p>
-                <Link className="text-link" href={`/network/${networkPages[index].slug}`}>
+                <Link className="text-link" href={`/network/${node.slug}`}>
                   {lang === "zh" ? "查看节点" : "View node"} <span aria-hidden="true">→</span>
                 </Link>
               </div>

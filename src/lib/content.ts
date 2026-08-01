@@ -214,7 +214,7 @@ export const journalEntries: JournalEntry[] = [
   {
     slug: "shared-interfaces",
     title: { en: "Why Lunar Infrastructure Begins With Shared Interfaces", zh: "共享接口为何是地月基础设施的起点" },
-    category: { en: "Standards", zh: "标准" },
+    category: { en: "Engineering", zh: "工程" },
     summary: {
       en: "AUREN’s case for coordinating essential interfaces while preserving institutional and technical diversity.",
       zh: "AUREN 关于统一关键接口、同时保留机构与技术多样性的基本主张。",
@@ -238,7 +238,7 @@ export const journalEntries: JournalEntry[] = [
   {
     slug: "describing-concept-services",
     title: { en: "How to Describe a Service That Does Not Yet Operate", zh: "如何描述一项尚未投入运营的服务" },
-    category: { en: "Trust", zh: "信任" },
+    category: { en: "System Updates", zh: "系统更新" },
     summary: {
       en: "A practical boundary between confirmed facts, official plans, estimates, simulations, and future service concepts.",
       zh: "在已确认事实、正式计划、估算、模拟与未来服务概念之间建立清晰边界。",

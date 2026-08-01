@@ -1,17 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 
 export default function LegacyRedirect({ href }: { href: string }) {
   const { lang } = useLang();
   const target = `${href}?lang=${lang === "zh" ? "zh-CN" : "en"}`;
+  const requestedLang = useRef<string | null>(null);
+  if (requestedLang.current === null && typeof window !== "undefined") {
+    requestedLang.current = new URLSearchParams(window.location.search).get("lang") ?? "";
+  }
 
   useEffect(() => {
-    window.location.replace(target);
-  }, [target]);
+    const requested = requestedLang.current;
+    const preservedLang = requested === "en" ? "en" : requested === "zh" || requested === "zh-CN" ? "zh-CN" : lang === "zh" ? "zh-CN" : "en";
+    const timer = window.setTimeout(() => window.location.replace(`${href}?lang=${preservedLang}`), 0);
+    return () => window.clearTimeout(timer);
+  }, [href, lang]);
 
   return (
     <main className="page legacy-redirect">

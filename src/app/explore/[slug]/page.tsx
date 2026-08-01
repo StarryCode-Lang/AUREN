@@ -22,5 +22,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ExploreDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const page = getSectionPage(explorePages, (await params).slug);
   if (!page) notFound();
-  return <EditorialDetail page={page} backHref="/explore" backLabel={{ en: "Explore", zh: "返回探索" }} />;
+  return <EditorialDetail page={page} section="explore" backHref="/explore" backLabel={{ en: "Explore", zh: "返回探索" }} />;
 }

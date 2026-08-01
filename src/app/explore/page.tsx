@@ -23,9 +23,10 @@ export default function ExplorePage() {
         <div>
           <ConceptBadge variant="conceptual" />
           <p className="section-lead">{t(lang, "explore.lead")}</p>
+          <p className="section-boundary-note">{lang === "zh" ? "这里回答“一个人会看到和经历什么”。服务能力请进入服务，接口与节点关系请进入网络。" : "This section answers what a person would see and experience. For service capabilities use Services; for interfaces and node relationships use Network."}</p>
         </div>
         <div className="explore-intro-media" data-media-reveal>
-          <AssetImage src="/assets/earth-moon-network-concept-day.webp" nightSrc="/assets/earth-moon-network-concept.png" alt="AUREN Earth to Moon network concept" fill sizes="(max-width: 800px) 100vw, 48vw" loading="eager" />
+          <AssetImage src="/assets/lunar-arrival-orientation.png" alt="A human-scale conceptual lunar arrival hall" fill sizes="(max-width: 800px) 100vw, 48vw" loading="eager" />
         </div>
       </section>
 

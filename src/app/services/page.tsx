@@ -6,37 +6,34 @@ import ConceptBadge from "@/components/sections/concept-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
-import { SITE_ROUTES } from "@/lib/site-map";
+import { localize } from "@/lib/content";
+import { servicePages } from "@/lib/service-pages";
 
 export default function ServicesPage() {
   const { lang } = useLang();
-  const services = [
-    { href: SITE_ROUTES.transit, titleKey: "services.transit.title", bodyKey: "services.transit.body", image: "/assets/transit-spacecraft-day.webp", nightImage: "/assets/transit-spacecraft.png", alt: "AUREN transit spacecraft concept", code: "01" },
-    { href: SITE_ROUTES.habitat, titleKey: "services.habitat.title", bodyKey: "services.habitat.body", image: "/assets/lunar-habitat-residential-module-v2.png", nightImage: undefined, alt: "AUREN lunar residential habitat module concept", code: "02" },
-    { href: SITE_ROUTES.identity, titleKey: "services.identity.title", bodyKey: "services.identity.body", image: "/assets/identity-passport.png", nightImage: undefined, alt: "AUREN identity document concept", code: "03" },
-    { href: SITE_ROUTES.logistics, titleKey: "services.logistics.title", bodyKey: "services.logistics.body", image: "/assets/lunar-logistics-transfer-bay-v2.png", nightImage: undefined, alt: "AUREN lunar logistics transfer bay concept", code: "04" },
-  ];
-
   return (
     <main className="page services-page">
       <PageHeader eyebrow={t(lang, "services.eyebrow")} title={t(lang, "services.title")} />
       <section className="services-intro" data-fade>
         <ConceptBadge variant="simulated" />
-        <p className="section-lead">{t(lang, "services.lead")}</p>
+        <div>
+          <p className="section-lead">{t(lang, "services.lead")}</p>
+          <p className="section-boundary-note">{lang === "zh" ? "这里回答“系统能如何支持用户”。如果你想先看场景，请进入探索；如果你想理解接口与依赖，请进入网络。" : "This section answers how the system could support a user. For scenes, use Explore; for interfaces and dependencies, use Network."}</p>
+        </div>
       </section>
       <section className="services-rail" aria-labelledby="services-rail-title">
         <p className="eyebrow" id="services-rail-title">{t(lang, "services.systems")}</p>
         <div className="services-list">
-          {services.map((service) => (
-            <Link className="service-entry" href={service.href} key={service.href} data-fade>
+          {servicePages.map((service, index) => (
+            <Link className="service-entry" href={`/services/${service.slug}`} key={service.slug} data-fade>
               <div className="service-entry-copy">
-                <span className="service-code">{service.code}</span>
-                <h2>{t(lang, service.titleKey)}</h2>
-                <p>{t(lang, service.bodyKey)}</p>
+                <span className="service-code">{String(index + 1).padStart(2, "0")} · {localize(service.eyebrow, lang)}</span>
+                <h2>{localize(service.title, lang)}</h2>
+                <p>{localize(service.need, lang)}</p>
                 <span className="text-link">{lang === "zh" ? "查看服务概念" : "View service concept"}<span aria-hidden="true">→</span></span>
               </div>
               <div className="service-entry-media" data-media-reveal>
-                <AssetImage src={service.image} nightSrc={service.nightImage} alt={service.alt} fill sizes="(max-width: 900px) 100vw, 40vw" loading={service.code === "01" ? "eager" : "lazy"} />
+                <AssetImage src={service.image.src} nightSrc={service.image.nightSrc} alt={service.image.alt} fill sizes="(max-width: 900px) 100vw, 40vw" loading={index === 0 ? "eager" : "lazy"} />
               </div>
             </Link>
           ))}

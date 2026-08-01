@@ -1,0 +1,52 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useLang } from "@/hooks/use-lang";
+import { buildRoute, type Intent } from "@/lib/router";
+
+const intents: Intent[] = ["travel", "explore", "research", "cargo", "habitat", "professional", "archive", "missions"];
+
+function routeHref(href: string, lang: "en" | "zh", intent: Intent) {
+  const query = new URLSearchParams({ lang: lang === "zh" ? "zh-CN" : "en", intent, route: href });
+  return `${href}?${query}`;
+}
+
+export default function RouteGuide() {
+  const pathname = usePathname();
+  const { lang } = useLang();
+  const [intent, setIntent] = useState<Intent | null>(null);
+
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("intent") as Intent | null;
+    setIntent(value && intents.includes(value) ? value : null);
+  }, [pathname]);
+
+  const route = useMemo(() => intent ? buildRoute(intent, lang) : null, [intent, lang]);
+  if (!intent || !route) return null;
+
+  const current = route.steps.findIndex((step) => step.href === pathname);
+  const nextIndex = current >= 0 ? current + 1 : 0;
+  const next = route.steps[nextIndex];
+  const complete = current === route.steps.length - 1;
+
+  const dismiss = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("intent");
+    url.searchParams.delete("route");
+    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    setIntent(null);
+  };
+
+  return (
+    <aside className="route-guide" aria-label={lang === "zh" ? "推荐浏览路线" : "Recommended browsing route"}>
+      <div>
+        <span className="eyebrow">{lang === "zh" ? "推荐浏览路线" : "RECOMMENDED ROUTE"}</span>
+        <strong>{complete ? (lang === "zh" ? "路线完成" : "Route complete") : `${Math.max(current + 1, 0)} / ${route.steps.length}`}</strong>
+      </div>
+      {next ? <Link href={routeHref(next.href, lang, intent)}>{lang === "zh" ? "下一步" : "Next"} · {next.label} <span aria-hidden="true">→</span></Link> : <Link href={`/?lang=${lang === "zh" ? "zh-CN" : "en"}`}>{lang === "zh" ? "返回首页并调整" : "Return home and adjust"} <span aria-hidden="true">→</span></Link>}
+      <button type="button" onClick={dismiss} aria-label={lang === "zh" ? "关闭推荐路线" : "Dismiss recommended route"}>×</button>
+    </aside>
+  );
+}

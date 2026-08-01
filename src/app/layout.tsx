@@ -9,6 +9,7 @@ import PageTransition from "@/components/motion/page-transition";
 import { MotionModeProvider } from "@/components/motion/motion-mode";
 import LunarBackdrop from "@/components/motion/lunar-backdrop";
 import { ThemeProvider } from "@/components/theme/theme-provider";
+import RouteGuide from "@/components/ai/route-guide";
 import "./globals.css";
 
 const inter = Inter({
@@ -91,7 +92,7 @@ export default function RootLayout({
             <LangProvider>
               <SkipLink />
               <Nav />
-              <main id="main-content" className="site-main" tabIndex={-1}><PageTransition>{children}</PageTransition></main>
+              <main id="main-content" className="site-main" tabIndex={-1}><RouteGuide /><PageTransition>{children}</PageTransition></main>
               <Footer />
               <FadeReveal />
             </LangProvider>
