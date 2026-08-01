@@ -5,7 +5,6 @@ import { t } from "@/lib/i18n";
 import PageHeader from "@/components/sections/page-header";
 import StatusBadge from "@/components/sections/status-badge";
 import Link from "next/link";
-import { SITE_ROUTES } from "@/lib/site-map";
 import { journalEntries, localize } from "@/lib/content";
 
 export default function JournalPage() {
@@ -49,25 +48,6 @@ export default function JournalPage() {
           </Link>
         ))}
       </div>
-      <section className="route-index-group" data-fade aria-labelledby="journal-related-title">
-        <p className="eyebrow" id="journal-related-title">{t(lang, "journal.related")}</p>
-        <div className="route-index-list">
-          <Link className="route-index-item" href={SITE_ROUTES.archive}>
-            <span>
-              <strong>{t(lang, "journal.related.archive.title")}</strong>
-              <span>{t(lang, "journal.related.archive.body")}</span>
-            </span>
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link className="route-index-item" href={SITE_ROUTES.missions}>
-            <span>
-              <strong>{t(lang, "journal.related.missions.title")}</strong>
-              <span>{t(lang, "journal.related.missions.body")}</span>
-            </span>
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

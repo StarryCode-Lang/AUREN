@@ -54,20 +54,6 @@ export default function RecordDetail({ record, backHref, backLabel }: {
         <p className="content-reviewed">{lang === "zh" ? "最后审核" : "Last reviewed"} · {record.reviewedAt}</p>
       </section>
 
-      <section className="route-index-group" data-fade aria-labelledby="record-continue-title">
-        <p className="eyebrow" id="record-continue-title">{lang === "zh" ? "继续" : "CONTINUE"}</p>
-        <div className="route-index-list">
-          <Link className="route-index-item" href={record.status === "ARCHIVED" ? "/explore/missions" : "/explore/archive"}>
-            <span><strong>{lang === "zh" ? (record.status === "ARCHIVED" ? "查看当前任务" : "查看历史档案") : (record.status === "ARCHIVED" ? "View current missions" : "View historical archive")}</strong><span>{lang === "zh" ? "将这条记录放回完整的探索时间层。" : "Place this record in the wider exploration timeline."}</span></span>
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link className="route-index-item" href="/journal/maps-to-corridors">
-            <span><strong>{lang === "zh" ? "阅读：从地图到路径" : "Read: From maps to corridors"}</strong><span>{lang === "zh" ? "理解可靠观测如何成为路线背景。" : "Understand how verified observations become route context."}</span></span>
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
-
       <Link className="text-link content-back" href={backHref}>← {backLabel[lang]}</Link>
     </article>
   );

@@ -94,13 +94,6 @@ export default function CompanyOverview() {
       <section className="route-index-group" data-fade aria-labelledby="company-related-title">
         <p className="eyebrow" id="company-related-title">{t(lang, "about.related")}</p>
         <div className="route-index-list">
-          <Link className="route-index-item" href={SITE_ROUTES.network}>
-            <span>
-              <strong>{t(lang, "about.related.network.title")}</strong>
-              <span>{t(lang, "about.related.network.body")}</span>
-            </span>
-            <span aria-hidden="true">→</span>
-          </Link>
           <Link className="route-index-item" href={SITE_ROUTES.journal}>
             <span>
               <strong>{t(lang, "about.related.journal.title")}</strong>

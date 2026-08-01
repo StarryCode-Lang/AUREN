@@ -10,7 +10,7 @@ export type ServicePage = {
   image: { src: string; nightSrc?: string; alt: string };
   stages: { title: LocalizedText; body: LocalizedText }[];
   boundary: LocalizedText;
-  related: { href: string; label: LocalizedText; body: LocalizedText }[];
+  next: { href: string; label: LocalizedText; body: LocalizedText };
 };
 
 export const servicePages: ServicePage[] = [
@@ -28,11 +28,7 @@ export const servicePages: ServicePage[] = [
       { title: { en: "Arrive", zh: "抵达" }, body: { en: "Transfer the traveler from transit context to local orientation, access, habitat, and support.", zh: "将旅客从运输背景平稳交接至本地导向、通行、居住与支持服务。" } },
     ],
     boundary: { en: "No schedules, seats, fares, reservations, or transport operations are offered in V1.", zh: "V1 不提供班次、座位、票价、预订或真实运输运营。" },
-    related: [
-      { href: "/journey", label: { en: "Try the simulated journey", zh: "体验模拟旅程" }, body: { en: "Follow the user-facing sequence without creating an account or reservation.", zh: "在不创建账户或预订的前提下体验面向用户的流程。" } },
-      { href: "/explore/lunar-transit", label: { en: "See the transit scene", zh: "查看运输场景" }, body: { en: "Explore what the passage may look and feel like.", zh: "探索这段通行可能呈现的空间与体验。" } },
-      { href: "/network/transit-corridor", label: { en: "Understand the corridor", zh: "理解运输走廊" }, body: { en: "See the interfaces that must preserve context between operators.", zh: "查看不同运营主体之间必须保持背景连续的接口。" } },
-    ],
+    next: { href: "/services/habitat", label: { en: "Next service: Habitat", zh: "下一项服务：居住" }, body: { en: "Continue from passage into the systems that support daily life.", zh: "从通行继续了解支持日常生活的系统。" } },
   },
   {
     slug: "habitat",
@@ -48,11 +44,7 @@ export const servicePages: ServicePage[] = [
       { title: { en: "Maintain", zh: "维护" }, body: { en: "Make resource limits, repairs, environmental changes, and emergency actions visible before they become crises.", zh: "在问题演变为危机前，让资源限制、维修、环境变化与应急行动清晰可见。" } },
     ],
     boundary: { en: "V1 does not provide housing, medical care, food services, or real habitat operations.", zh: "V1 不提供住房、医疗、餐饮或真实居住设施运营。" },
-    related: [
-      { href: "/explore/habitat-life", label: { en: "Observe habitat life", zh: "观察月球生活" }, body: { en: "See the human-scale scene rather than a service specification.", zh: "从人的尺度观察场景，而不是阅读服务规格。" } },
-      { href: "/network/lunar-station-bravo", label: { en: "See the arrival node", zh: "查看抵达节点" }, body: { en: "Understand where habitat access meets the wider network.", zh: "理解居住入口如何与更大的网络相接。" } },
-      { href: "/company/safety", label: { en: "Read the safety commitment", zh: "阅读安全承诺" }, body: { en: "Review the principle that life safety precedes efficiency.", zh: "了解生命安全优先于效率的原则。" } },
-    ],
+    next: { href: "/services/identity", label: { en: "Next service: Identity", zh: "下一项服务：身份" }, body: { en: "Continue to the permission layer that connects people with places and services.", zh: "继续了解连接人员、地点与服务的权限层。" } },
   },
   {
     slug: "identity",
@@ -68,11 +60,7 @@ export const servicePages: ServicePage[] = [
       { title: { en: "Handover", zh: "交接" }, body: { en: "Transfer only the minimum verified meaning needed for the next service or location.", zh: "只向下一项服务或地点传递最少且已验证的必要含义。" } },
     ],
     boundary: { en: "AUREN does not issue valid identity documents, verify people, or store personal data in V1.", zh: "AUREN 在 V1 中不签发有效证件、不核验人员，也不存储个人数据。" },
-    related: [
-      { href: "/journey", label: { en: "See identity in the journey", zh: "查看旅程中的身份逻辑" }, body: { en: "Understand where access decisions appear in the simulated passage.", zh: "理解模拟通行中会在何处出现访问决策。" } },
-      { href: "/explore/earth-gateway", label: { en: "Visit the Earth Gateway", zh: "进入地球门户" }, body: { en: "Observe the public setting where access and orientation meet.", zh: "观察通行与导向相遇的公共场景。" } },
-      { href: "/company/governance", label: { en: "Review governance", zh: "查看治理原则" }, body: { en: "See how accountability and emergency access are proposed to work.", zh: "了解责任与紧急访问机制的治理提议。" } },
-    ],
+    next: { href: "/services/logistics", label: { en: "Next service: Logistics", zh: "下一项服务：物流" }, body: { en: "Continue from personal permission to the meaning carried with supplies and equipment.", zh: "从个人权限继续了解物资与设备在流转中需要保留的含义。" } },
   },
   {
     slug: "logistics",
@@ -88,11 +76,7 @@ export const servicePages: ServicePage[] = [
       { title: { en: "Receive", zh: "接收" }, body: { en: "Confirm delivery, exceptions, storage needs, and the final surface-distribution step.", zh: "确认交付、异常、存储需求与最终月面配送步骤。" } },
     ],
     boundary: { en: "V1 does not accept cargo, quote prices, track real shipments, or operate a supply chain.", zh: "V1 不接收货物、不报价、不追踪真实货运，也不运营供应链。" },
-    related: [
-      { href: "/explore/vehicles", label: { en: "Observe lunar mobility", zh: "观察月面移动设备" }, body: { en: "See the equipment and environments involved in the physical scene.", zh: "查看物理场景中涉及的设备与环境。" } },
-      { href: "/network/transit-corridor", label: { en: "Understand the corridor", zh: "理解运输走廊" }, body: { en: "See where shared cargo meaning must cross organizational boundaries.", zh: "查看共享货运含义必须跨越哪些组织边界。" } },
-      { href: "/network/infrastructure", label: { en: "Review supporting interfaces", zh: "查看支撑接口" }, body: { en: "Connect logistics to communications, energy, computing, and emergency layers.", zh: "理解物流与通信、能源、算力及应急层的关系。" } },
-    ],
+    next: { href: "/network", label: { en: "Services complete: Understand the Network", zh: "服务浏览完成：理解网络" }, body: { en: "After the user-facing services, continue to the nodes and interfaces that connect them.", zh: "完成面向用户的服务后，继续了解连接这些服务的节点与接口。" } },
   },
 ];
 

@@ -2608,19 +2608,42 @@ html:not(.motion-ready) [data-fade] {
 .journey-stage {
   position: relative;
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) 24px;
+  grid-template-columns: 72px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
   padding: 32px 24px;
   border-bottom: 1px solid var(--hairline);
-  transition: padding-left var(--motion-fast) var(--ease-standard), background var(--motion-fast) var(--ease-standard);
 }
 
-.journey-stage:hover { padding-left: 32px; background: linear-gradient(90deg, var(--surface-soft), transparent); }
 .journey-stage > span { color: var(--system-gray); font-size: 11px; letter-spacing: 0.14em; }
 .journey-stage h2 { margin: 0; font-size: clamp(26px, 3vw, 40px); font-weight: 300; }
 .journey-stage p { max-width: 60ch; margin: 12px 0 0; color: var(--body-copy); line-height: 1.7; }
-.journey-stage b { color: var(--orbit-blue); font-weight: 400; }
+
+.journey-sequence-note {
+  width: min(100%, 720px);
+  margin: 32px 0 24px;
+}
+
+.journey-complete {
+  margin-top: 72px;
+  padding: clamp(32px, 5vw, 64px) 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.journey-complete h2 {
+  max-width: 18ch;
+  margin: 14px 0 0;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 300;
+}
+
+.journey-complete p:last-child {
+  max-width: 62ch;
+  margin: 18px 0 0;
+  color: var(--body-copy);
+  line-height: 1.75;
+}
 
 .infrastructure-layers {
   display: grid;
@@ -3366,12 +3389,10 @@ html[data-motion-mode="static"] .lunar-backdrop-motion {
   .infrastructure-layer { min-height: 0; border-right: 0; }
 
   .journey-stage {
-    grid-template-columns: 44px minmax(0, 1fr) 18px;
+    grid-template-columns: 44px minmax(0, 1fr);
     gap: 14px;
     padding: 26px 8px;
   }
-
-  .journey-stage:hover { padding-left: 8px; }
 
   .network-overview-map {
     overflow: visible;

@@ -44,15 +44,13 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
         <p>{localize(page.boundary, lang)}</p>
       </section>
 
-      <section className="route-index-group" data-fade aria-labelledby="service-related-title">
-        <p className="eyebrow" id="service-related-title">{lang === "zh" ? "继续理解" : "CONTINUE"}</p>
+      <section className="route-index-group" data-fade aria-labelledby="service-next-title">
+        <p className="eyebrow" id="service-next-title">{lang === "zh" ? "服务系统下一步" : "NEXT IN SERVICES"}</p>
         <div className="route-index-list">
-          {page.related.map((item) => (
-            <Link className="route-index-item" href={item.href} key={item.href}>
-              <span><strong>{localize(item.label, lang)}</strong><span>{localize(item.body, lang)}</span></span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          ))}
+          <Link className="route-index-item" href={page.next.href}>
+            <span><strong>{localize(page.next.label, lang)}</strong><span>{localize(page.next.body, lang)}</span></span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
       <Link className="text-link content-back" href={SITE_ROUTES.services}>← {lang === "zh" ? "返回服务" : "Services"}</Link>

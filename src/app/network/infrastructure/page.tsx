@@ -52,12 +52,12 @@ export default function NetworkInfrastructurePage() {
       </section>
       <section className="detail-boundary" data-fade><p className="eyebrow">{lang === "zh" ? "边界" : "BOUNDARY"}</p><p>{content.boundary}</p></section>
       <section className="route-index-group" data-fade aria-labelledby="infra-continue-title">
-        <p className="eyebrow" id="infra-continue-title">{lang === "zh" ? "继续" : "CONTINUE"}</p>
+        <p className="eyebrow" id="infra-continue-title">{lang === "zh" ? "网络浏览完成" : "NETWORK COMPLETE"}</p>
         <div className="route-index-list">
-          <Link className="route-index-item" href="/network"><span><strong>{lang === "zh" ? "返回网络关系图" : "Return to the network map"}</strong><span>{lang === "zh" ? "查看这些支撑层服务于哪些节点。" : "See which nodes depend on these support layers."}</span></span><span aria-hidden="true">→</span></Link>
-          <Link className="route-index-item" href="/company/standards"><span><strong>{lang === "zh" ? "查看标准原则" : "Review standards"}</strong><span>{lang === "zh" ? "理解哪些关键含义应保持开放与可互操作。" : "Understand which essential meanings should remain open and interoperable."}</span></span><span aria-hidden="true">→</span></Link>
+          <Link className="route-index-item" href="/company/standards"><span><strong>{lang === "zh" ? "下一栏目：标准与信任" : "Next section: Standards and trust"}</strong><span>{lang === "zh" ? "完成网络结构后，继续理解哪些关键含义应保持开放与可互操作。" : "After the network structure, continue to the meanings that should remain open and interoperable."}</span></span><span aria-hidden="true">→</span></Link>
         </div>
       </section>
+      <Link className="text-link content-back" href="/network">← {lang === "zh" ? "返回网络" : "Network"}</Link>
     </main>
   );
 }

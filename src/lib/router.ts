@@ -56,9 +56,6 @@ const ROUTE_MAP: Record<
   travel: {
     steps: [
       { labelKey: "route.travel.1", href: SITE_ROUTES.journey },
-      { labelKey: "route.travel.2", href: SITE_ROUTES.identity },
-      { labelKey: "route.travel.3", href: SITE_ROUTES.transit },
-      { labelKey: "route.travel.4", href: "/explore/lunar-station" },
     ],
     timeKey: "route.travel.time",
   },
@@ -68,7 +65,6 @@ const ROUTE_MAP: Record<
       { labelKey: "route.explore.2", href: "/explore/earth-gateway" },
       { labelKey: "route.explore.3", href: "/explore/lunar-transit" },
       { labelKey: "route.explore.4", href: "/explore/habitat-life" },
-      { labelKey: "route.explore.5", href: SITE_ROUTES.network },
     ],
     timeKey: "route.explore.time",
   },
@@ -90,8 +86,8 @@ const ROUTE_MAP: Record<
   },
   habitat: {
     steps: [
-      { labelKey: "route.habitat.1", href: SITE_ROUTES.habitat },
       { labelKey: "route.habitat.2", href: "/explore/habitat-life" },
+      { labelKey: "route.habitat.1", href: SITE_ROUTES.habitat },
       { labelKey: "route.habitat.3", href: "/company/safety" },
     ],
     timeKey: "route.habitat.time",
@@ -100,7 +96,7 @@ const ROUTE_MAP: Record<
     steps: [
       { labelKey: "route.professional.1", href: SITE_ROUTES.networkInfrastructure },
       { labelKey: "route.professional.2", href: "/company/standards" },
-      { labelKey: "route.professional.3", href: "/company/governance" },
+      { labelKey: "route.professional.3", href: "/journal/shared-interfaces" },
     ],
     timeKey: "route.professional.time",
   },
