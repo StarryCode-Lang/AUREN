@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/static-link";
 import { usePathname } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { buildRoute, type Intent } from "@/lib/router";
@@ -35,7 +35,7 @@ export default function RouteGuide() {
     const url = new URL(window.location.href);
     url.searchParams.delete("intent");
     url.searchParams.delete("route");
-    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
     setIntent(null);
   };
 

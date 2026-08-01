@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/static-link";
 import AssetImage from "@/components/ui/asset-image";
 import StatusBadge from "@/components/sections/status-badge";
 import PageHeader from "@/components/sections/page-header";

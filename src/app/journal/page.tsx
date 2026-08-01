@@ -4,7 +4,7 @@ import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import PageHeader from "@/components/sections/page-header";
 import StatusBadge from "@/components/sections/status-badge";
-import Link from "next/link";
+import Link from "@/components/ui/static-link";
 import { journalEntries, localize } from "@/lib/content";
 
 export default function JournalPage() {

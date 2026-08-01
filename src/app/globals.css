@@ -1,6 +1,16 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme="night"], [data-theme="night"] *));
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
   color-scheme: light;
   --moon: #f7f5f2;

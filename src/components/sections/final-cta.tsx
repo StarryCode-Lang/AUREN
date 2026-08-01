@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/ui/static-link";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { SITE_ROUTES } from "@/lib/site-map";
