@@ -15,7 +15,7 @@ type Props = {
   backHref: string;
   backKey: string;
   action?: { href: string; key: string };
-  media?: { src: string; alt: string };
+  media?: { src: string; nightSrc?: string; alt: string };
 };
 
 export default function ConceptLanding({
@@ -35,7 +35,7 @@ export default function ConceptLanding({
       <PageHeader eyebrow={t(lang, eyebrowKey)} title={t(lang, titleKey)} />
       <ConceptBadge variant={variant} />
       <p className="section-lead">{t(lang, bodyKey)}</p>
-      {media ? <figure className="concept-landing-media" data-fade><AssetImage src={media.src} alt={media.alt} fill sizes="(max-width: 900px) 100vw, 960px" loading="eager" /></figure> : null}
+      {media ? <figure className="concept-landing-media" data-fade><AssetImage src={media.src} nightSrc={media.nightSrc} alt={media.alt} fill sizes="(max-width: 900px) 100vw, 960px" loading="eager" /></figure> : null}
       <div className="concept-landing-actions">
         <Link href={backHref} className="text-link">{t(lang, backKey)} →</Link>
         {action ? <Link href={action.href} className="text-link">{t(lang, action.key)} →</Link> : null}

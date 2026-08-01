@@ -13,4 +13,3 @@ design/prototypes/
 .env.*
 .DS_Store
 *.local
-.superdesign/tmp/

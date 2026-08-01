@@ -18,7 +18,7 @@ Current-mission status must be reviewed against the linked official source befor
 
 ## Visual and motion boundary
 
-The global lunar-surface overhead texture is static in Full, Reduced, and Static modes. GSAP controls only foreground copy, path, Earth-reference, and navigation transitions. No background parallax or spherical homepage Moon is mounted.
+The global lunar-surface overhead texture uses a small scroll-linked offset in Full and Reduced modes and remains still in Static mode. On touch devices, an optional user-activated spatial-parallax control may use device orientation; it is never enabled without user action and is hidden in Reduced and Static modes. GSAP continues to control foreground copy, path, Earth-reference, navigation transitions, and the bounded background offset. No WebGL background or spherical homepage Moon is mounted.
 
 ## Release checks
 

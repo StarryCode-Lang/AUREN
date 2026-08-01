@@ -1,5 +1,13 @@
 export type MotionMode = "full" | "reduced" | "static";
 
+export interface AurenWorldSystem {
+  id: string;
+  name: string;
+  destination: string;
+  basePath: string;
+  enabled: boolean;
+}
+
 export interface AurenConfig {
   version: string;
   theme: "moon-white";
@@ -10,6 +18,8 @@ export interface AurenConfig {
   enableArchive: boolean;
   enableMissionTracking: boolean;
   conceptMode: boolean;
+  activeSystem: string;
+  systems: readonly AurenWorldSystem[];
 }
 
 /**
@@ -26,4 +36,14 @@ export const aurenConfig: AurenConfig = {
   enableArchive: true,
   enableMissionTracking: true,
   conceptMode: true,
+  activeSystem: "lunar",
+  systems: [
+    {
+      id: "lunar",
+      name: "Lunar System 1.0",
+      destination: "moon",
+      basePath: "/",
+      enabled: true,
+    },
+  ],
 };

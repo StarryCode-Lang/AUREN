@@ -70,7 +70,7 @@ const copy = {
       },
       {
         index: "06",
-        title: "Future Destinations",
+        title: "Network Roadmap",
         body: "Expansion is only meaningful when the safety, access, and interoperability lessons of the Earth–Moon system can travel with it.",
         role: "Long-term extension",
         principles: ["Interoperability first", "No single-owner lock-in", "Measured expansion"],
@@ -128,7 +128,7 @@ const copy = {
       },
       {
         index: "06",
-        title: "未来目的地",
+        title: "网络路线图",
         body: "只有当地月系统已经建立安全、接入与互操作经验，扩展到更远世界才具有意义。",
         role: "长期延展层",
         principles: ["互操作优先", "避免单一控制", "审慎扩展"],

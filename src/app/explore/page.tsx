@@ -12,7 +12,8 @@ import { SITE_ROUTES } from "@/lib/site-map";
 
 export default function ExplorePage() {
   const { lang } = useLang();
-  const experiences = explorePages.filter((item) => item.image);
+  const futureDestinations = explorePages.find((item) => item.slug === "future-destinations");
+  const experiences = explorePages.filter((item) => item.slug !== "future-destinations");
 
   return (
     <main className="page explore-page">
@@ -47,6 +48,19 @@ export default function ExplorePage() {
         </div>
       </section>
 
+      {futureDestinations ? (
+        <section className="explore-future" data-fade aria-labelledby="explore-future-title">
+          <p className="eyebrow">{lang === "zh" ? "体验边界" : "EXPERIENCE BOUNDARY"}</p>
+          <Link className="route-index-item" href={`/explore/${futureDestinations.slug}`}>
+            <span>
+              <strong id="explore-future-title">{localize(futureDestinations.title, lang)}</strong>
+              <span>{localize(futureDestinations.summary, lang)}</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+      ) : null}
+
       <section className="explore-records" data-fade aria-labelledby="explore-records-title">
         <div>
           <p className="eyebrow" id="explore-records-title">{t(lang, "explore.records")}</p>
@@ -55,7 +69,6 @@ export default function ExplorePage() {
         <div className="explore-record-links">
           <Link href={SITE_ROUTES.archive}><strong>{t(lang, "explore.archive.title")}</strong><span>{t(lang, "explore.archive.body")}</span><b aria-hidden="true">→</b></Link>
           <Link href={SITE_ROUTES.missions}><strong>{t(lang, "explore.missions.title")}</strong><span>{t(lang, "explore.missions.body")}</span><b aria-hidden="true">→</b></Link>
-          <Link href="/explore/future-destinations"><strong>{localize(explorePages[5].title, lang)}</strong><span>{localize(explorePages[5].summary, lang)}</span><b aria-hidden="true">→</b></Link>
         </div>
       </section>
     </main>

@@ -2437,6 +2437,9 @@ html:not(.motion-ready) [data-fade] {
 .explore-record-links strong { font-size: 18px; font-weight: 500; }
 .explore-record-links span { max-width: 44ch; color: var(--system-gray); line-height: 1.55; }
 .explore-record-links b { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--orbit-blue); font-weight: 400; transition: transform var(--motion-fast) var(--ease-standard); }
+.explore-future { margin: 96px 48px 0; padding-top: 40px; border-top: 1px solid var(--hairline); }
+.explore-future > .eyebrow { margin-bottom: 20px; }
+.explore-future .route-index-item { border-top: 1px solid var(--hairline); }
 
 /* ---------- Services ---------- */
 .services-page { padding-bottom: 128px; }
@@ -3120,6 +3123,7 @@ html[data-motion-mode="static"] .lunar-backdrop-motion {
   .explore-row-copy { padding: 40px 24px 36px; }
   .explore-row h2 { max-width: 14ch; }
   .explore-row-media { aspect-ratio: 16 / 9; min-height: 0; }
+  .explore-future { margin: 72px 24px 0; padding-top: 32px; }
   .explore-records { margin: 80px 24px 0; padding-top: 48px; }
   .services-intro { grid-template-columns: 1fr; gap: 24px; padding: 0 24px 80px; }
   .services-rail { padding: 0 24px; }

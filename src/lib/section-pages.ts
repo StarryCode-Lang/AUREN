@@ -63,9 +63,9 @@ export const explorePages: SectionPage[] = [
     slug: "vehicles",
     eyebrow: { en: "EXPERIENCE / 05", zh: "体验 / 05" },
     title: { en: "Vehicles", zh: "运载与移动设备" },
-    summary: { en: "A conceptual family of transport interfaces spanning Earth departure, cislunar transit, and local lunar mobility.", zh: "覆盖地球出发、地月运输与月面本地移动的概念运载接口体系。" },
+    summary: { en: "Conceptual local mobility equipment for moving people, instruments, and cargo between lunar nodes.", zh: "用于在月面节点之间运送人员、仪器与货物的概念本地移动设备。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/transit-spacecraft-day.webp", nightSrc: "/assets/transit-vessel.png", alt: "AUREN transport vehicle concept" },
+    image: { src: "/assets/lunar-logistics-transfer-bay-v2.png", alt: "Conceptual autonomous lunar cargo mobility equipment" },
     points: [
       { title: { en: "Interface before brand", zh: "接口先于品牌" }, body: { en: "AUREN coordinates route and service information without claiming ownership of every vehicle.", zh: "AUREN 协调路线与服务信息，但不声称拥有所有运载器。" } },
       { title: { en: "Physical credibility", zh: "物理可信" }, body: { en: "Imagery follows aerospace structure, material, lighting, and human-scale references.", zh: "图像遵循航天结构、材料、光照与人体尺度逻辑。" } },

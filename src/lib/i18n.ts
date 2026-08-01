@@ -111,6 +111,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "logistics.title":    { en: "Logistics", zh: "物流" },
   "logistics.body":     { en: "AUREN is not an operating logistics provider. This concept page reserves space for a future, clearly simulated logistics service.", zh: "AUREN 不是运营中的物流提供方。该概念页面为未来清晰标记的模拟物流服务预留空间。" },
   "logistics.back":     { en: "Back to Services", zh: "返回服务" },
+  "logistics.action":   { en: "View the transit corridor", zh: "查看运输走廊" },
   "transitConcept.eyebrow": { en: "LUNAR TRANSIT / SIMULATED SERVICE", zh: "地月运输 / 模拟服务" },
   "transitConcept.title": { en: "Lunar Transit", zh: "地月运输" },
   "transitConcept.body": { en: "A route-preview prototype for understanding an Earth–Moon journey. It does not represent an operating schedule, booking, or transport service.", zh: "用于理解地月旅程的航线预览原型，不代表正在运营的班次、预订或运输服务。" },
@@ -145,8 +146,8 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "hero.brand":         { en: "AUREN",                                   zh: "AUREN" },
   "brand.slogan":       { en: "Movement without boundaries",              zh: "跨越边界，无远弗届" },
   "hero.headline":      { en: "Movement without boundaries",              zh: "跨越边界，无远弗届" },
-  "hero.description":   { en: "Connecting exploration records, current missions, and future Earth–Moon services.",
-                           zh: "连接探索记录、当前任务与未来地月服务。" },
+  "hero.description":   { en: "A public infrastructure prototype connecting exploration records, current missions, and future Earth–Moon services.",
+                           zh: "AUREN 是连接探索档案、当前任务与未来地月服务的公共基础设施原型。" },
   "hero.orbitLabel":    { en: "ORBIT PATH — EARTH TO LUNAR STATION / 384,400 KM", zh: "轨道路径 — 地月站 / 384,400 公里" },
   "hero.scroll":        { en: "↓ SCROLL",                                zh: "↓ 向下滚动" },
 
