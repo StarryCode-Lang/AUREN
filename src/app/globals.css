@@ -510,9 +510,12 @@ html[data-theme="night"] .asset-image {
   filter: saturate(0.74) contrast(1.02) brightness(0.86);
 }
 
-html[data-theme="night"] .asset-identity-passport,
-html[data-theme="night"] .asset-brand-book-cover {
+html[data-theme="night"] .asset-identity-passport {
   filter: saturate(0.62) contrast(1.05) brightness(0.78);
+}
+
+html[data-theme="night"] .asset-brand-book-cover {
+  filter: none;
 }
 
 html[data-theme="day"] .asset-lunar-globe-transparent {
@@ -3524,6 +3527,12 @@ html[data-motion-mode="static"] .lunar-backdrop-motion {
 .editorial-detail-media .asset-lunar-station,
 .editorial-detail-media .asset-brand-book-cover {
   object-fit: contain;
+}
+
+html[data-theme="night"] .editorial-detail-media:has(.asset-brand-book-cover) {
+  border: 1px solid rgba(241, 239, 235, 0.16);
+  background: #0b0d10;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(134, 166, 196, 0.06);
 }
 
 .editorial-points {

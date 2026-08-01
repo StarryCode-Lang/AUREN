@@ -224,7 +224,7 @@ export const companyPages: SectionPage[] = [
     title: { en: "Movement without boundaries.", zh: "跨越边界，无远弗届。" },
     summary: { en: "Moon White, graphite, titanium, restrained orbit blue, industrial geometry, and editorial precision form the AUREN visual system.", zh: "Moon White、石墨黑、钛灰、克制的轨道蓝、工业几何与编辑式精密共同构成 AUREN 视觉系统。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/brand-book-cover.png", alt: "AUREN brand book cover" },
+    image: { src: "/assets/brand-book-cover.png", nightSrc: "/assets/brand-book-cover-night.png", alt: "AUREN brand book cover" },
     points: [{ title: { en: "Wordmark first", zh: "字标优先" }, body: { en: "The AUREN wordmark remains the primary brand mark across public surfaces.", zh: "AUREN 字标始终是公共界面的主要品牌标识。" } }],
   },
 ];
