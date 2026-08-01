@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { LangProvider } from "@/hooks/use-lang";
 import Nav from "@/components/layout/nav";
@@ -54,7 +54,16 @@ export const metadata: Metadata = {
       en: "./?lang=en",
     },
   },
-  other: { "theme-color": "#F7F5F2" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F7F5F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#111316" },
+  ],
 };
 
 export default function RootLayout({

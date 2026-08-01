@@ -41,19 +41,28 @@ export function MotionModeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let layoutWidth = document.documentElement.clientWidth;
     const updateMotionMode = () => {
       const nextMode = getMotionMode();
       setMotionMode(nextMode);
       document.documentElement.dataset.motionMode = nextMode;
     };
+    const updateAfterLayoutWidthChange = () => {
+      const nextWidth = document.documentElement.clientWidth;
+      // Mobile address bars resize only the visual viewport height. Re-running
+      // capability detection there can rebuild active GSAP layers mid-scroll.
+      if (Math.abs(nextWidth - layoutWidth) < 2) return;
+      layoutWidth = nextWidth;
+      updateMotionMode();
+    };
 
     updateMotionMode();
     mediaQuery.addEventListener("change", updateMotionMode);
-    window.addEventListener("resize", updateMotionMode, { passive: true });
+    window.addEventListener("resize", updateAfterLayoutWidthChange, { passive: true });
 
     return () => {
       mediaQuery.removeEventListener("change", updateMotionMode);
-      window.removeEventListener("resize", updateMotionMode);
+      window.removeEventListener("resize", updateAfterLayoutWidthChange);
     };
   }, []);
 

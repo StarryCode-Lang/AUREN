@@ -38,6 +38,11 @@
   --motion-standard: 360ms;
   --motion-section: 720ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }
 
 html[data-theme="night"] {
@@ -100,16 +105,29 @@ body {
 
 .lunar-backdrop {
   position: fixed;
-  inset: -72px;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
 }
 
 .lunar-backdrop-stage {
   position: absolute;
-  inset: -72px;
+  inset: -144px;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.lunar-backdrop-motion {
+  position: absolute;
+  inset: 0;
   transform: translate3d(0, 0, 0) scale(1.06);
+  transform-origin: center;
   will-change: transform;
 }
 
@@ -202,11 +220,11 @@ body::-webkit-scrollbar {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  height: 64px;
+  height: calc(var(--nav-height) + var(--safe-top));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 48px;
+  padding: var(--safe-top) max(48px, var(--safe-right)) 0 max(48px, var(--safe-left));
   background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -354,6 +372,48 @@ body::-webkit-scrollbar {
 .theme-switch-trigger[aria-expanded="true"] {
   color: var(--orbit-blue);
   background: var(--chrome-hover);
+}
+
+.spatial-motion-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--system-gray);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease-standard);
+}
+
+.spatial-motion-switch:hover,
+.spatial-motion-switch[aria-pressed="true"] {
+  color: var(--orbit-blue);
+}
+
+.spatial-motion-orbit {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.spatial-motion-orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
 }
 
 .theme-orbit {
@@ -504,7 +564,7 @@ html:not(.motion-ready) [data-media-reveal] { clip-path: inset(0); }
 .site-main {
   position: relative;
   z-index: 1;
-  padding-top: 64px;
+  padding-top: calc(var(--nav-height) + var(--safe-top));
   padding-bottom: 0;
 }
 
@@ -2820,20 +2880,24 @@ html[data-motion-mode="static"] .skip-link {
 }
 
 html[data-motion-mode="static"] .lunar-backdrop-stage,
-html[data-motion-mode="reduced"] .lunar-backdrop-stage {
+html[data-motion-mode="static"] .lunar-backdrop-motion {
   will-change: auto;
 }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1180px) {
+  :root {
+    --nav-height: 60px;
+  }
+
   .site-nav {
-    height: 60px;
-    padding: 0 32px;
+    height: calc(var(--nav-height) + var(--safe-top));
+    padding: var(--safe-top) max(32px, var(--safe-right)) 0 max(32px, var(--safe-left));
   }
 
   .site-main {
-    padding-top: 60px;
+    padding-top: calc(var(--nav-height) + var(--safe-top));
   }
 
   .nav-desktop-links {
@@ -2863,13 +2927,13 @@ html[data-motion-mode="reduced"] .lunar-backdrop-stage {
 
   .nav-mobile-panel {
     position: absolute;
-    top: 60px;
+    top: 100%;
     left: 0;
     right: 0;
     display: grid;
-    max-height: calc(100dvh - 60px);
+    max-height: calc(100dvh - var(--nav-height) - var(--safe-top));
     overflow-y: auto;
-    padding: 8px 32px 24px;
+    padding: 8px max(32px, var(--safe-right)) calc(24px + var(--safe-bottom)) max(32px, var(--safe-left));
     background: var(--paper);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
@@ -2901,6 +2965,11 @@ html[data-motion-mode="reduced"] .lunar-backdrop-stage {
     margin-top: 14px;
   }
 
+  .nav-mobile-utility .spatial-motion-switch {
+    justify-self: start;
+    margin-top: 4px;
+  }
+
   .nav-mobile-utility .theme-menu {
     left: 0;
     right: auto;
@@ -2916,24 +2985,28 @@ html[data-motion-mode="reduced"] .lunar-backdrop-stage {
 }
 
 @media (max-width: 900px) {
+  :root {
+    --nav-height: 56px;
+  }
+
   .site-nav {
-    padding: 0 20px;
-    height: 56px;
+    padding: var(--safe-top) max(20px, var(--safe-right)) 0 max(20px, var(--safe-left));
+    height: calc(var(--nav-height) + var(--safe-top));
   }
   .site-main {
-    padding-top: 56px;
+    padding-top: calc(var(--nav-height) + var(--safe-top));
   }
   .nav-menu-button { width: 44px; height: 44px; }
   .nav-menu-button span { width: 20px; }
   .nav-mobile-panel {
-    top: 56px;
-    padding: 8px 20px 20px;
-    max-height: calc(100dvh - 56px);
+    top: 100%;
+    padding: 8px max(20px, var(--safe-right)) calc(20px + var(--safe-bottom)) max(20px, var(--safe-left));
+    max-height: calc(100dvh - var(--nav-height) - var(--safe-top));
   }
   .site-footer {
     flex-wrap: wrap;
     height: auto;
-    padding: 10px 20px;
+    padding: 10px max(20px, var(--safe-right)) calc(10px + var(--safe-bottom)) max(20px, var(--safe-left));
     gap: 8px;
     justify-content: flex-start;
   }
@@ -2943,7 +3016,7 @@ html[data-motion-mode="reduced"] .lunar-backdrop-stage {
     padding: 0 24px;
   }
   .page {
-    padding: 64px 24px 48px;
+    padding: 64px max(24px, var(--safe-right)) 48px max(24px, var(--safe-left));
   }
   .page > * + * {
     margin-top: 64px;
@@ -2966,9 +3039,9 @@ html[data-motion-mode="reduced"] .lunar-backdrop-stage {
   .home-artifacts,
   .home-pass,
   .home-foundation {
-    padding: 0 24px;
+    padding: 0 max(24px, var(--safe-right)) 0 max(24px, var(--safe-left));
   }
-  .home-definition { padding-left: 24px; padding-right: 24px; }
+  .home-definition { padding-left: max(24px, var(--safe-left)); padding-right: max(24px, var(--safe-right)); }
   .definition-timeline { grid-template-columns: 1fr; margin-top: 40px; }
   .definition-timeline li { min-height: 0; border-right: 0; border-bottom: 1px solid var(--hairline); }
   .definition-timeline li:last-child { border-bottom: 0; }
@@ -3036,7 +3109,7 @@ html[data-motion-mode="reduced"] .lunar-backdrop-stage {
   .home-path,
   .home-journey,
   .home-service,
-  .home-network { padding-left: 24px; padding-right: 24px; }
+  .home-network { padding-left: max(24px, var(--safe-left)); padding-right: max(24px, var(--safe-right)); }
   .path-line { display: none; }
   .explore-intro,
   .explore-records { grid-template-columns: 1fr; gap: 36px; }

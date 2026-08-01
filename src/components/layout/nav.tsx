@@ -9,6 +9,7 @@ import { t } from "@/lib/i18n";
 import { PRIMARY_NAV, SITE_ROUTES } from "@/lib/site-map";
 import LangSwitch from "@/components/layout/lang-switch";
 import ThemeSwitch from "@/components/layout/theme-switch";
+import SpatialMotionSwitch from "@/components/motion/spatial-motion-switch";
 import { useMotionMode } from "@/components/motion/motion-mode";
 
 export default function Nav() {
@@ -85,6 +86,7 @@ export default function Nav() {
             <Link href={SITE_ROUTES.journey}>{t(lang, "nav.bookTransit")}</Link>
             <Link href={SITE_ROUTES.myAuren}>{t(lang, "nav.myAuren")}</Link>
             <ThemeSwitch />
+            <SpatialMotionSwitch />
             <LangSwitch />
           </div>
         </motion.div>

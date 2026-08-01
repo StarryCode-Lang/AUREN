@@ -27,6 +27,9 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "theme.day":          { en: "Moon Day",       zh: "月昼" },
   "theme.night":        { en: "Orbital Night",  zh: "月夜" },
   "theme.system":       { en: "System",         zh: "随系统" },
+  "motion.spatialEnable": { en: "Enable spatial view", zh: "启用空间视差" },
+  "motion.spatialOn":     { en: "Spatial view on",     zh: "空间视差已开启" },
+  "motion.spatialDenied": { en: "Motion access denied", zh: "未获得运动权限" },
 
   // ── Shared labels ──
   "doc.document":       { en: "Document",       zh: "文档" },

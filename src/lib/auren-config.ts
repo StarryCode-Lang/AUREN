@@ -6,6 +6,7 @@ export interface AurenConfig {
   defaultLanguage: "zh-CN" | "en";
   enableAIRouting: boolean;
   enableFullMotion: boolean;
+  enableSpatialMotion: boolean;
   enableArchive: boolean;
   enableMissionTracking: boolean;
   conceptMode: boolean;
@@ -21,6 +22,7 @@ export const aurenConfig: AurenConfig = {
   defaultLanguage: "zh-CN",
   enableAIRouting: true,
   enableFullMotion: true,
+  enableSpatialMotion: true,
   enableArchive: true,
   enableMissionTracking: true,
   conceptMode: true,
