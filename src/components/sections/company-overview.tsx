@@ -70,6 +70,7 @@ export default function CompanyOverview() {
           <div style={{ flex: "0 0 320px", maxWidth: 400 }}>
             <AssetImage
               src="/assets/brand-book-cover.png"
+              nightSrc="/assets/brand-book-cover-night.png"
               alt="AUREN Brand Book cover — visual identity system documentation"
               width={400}
               height={560}
