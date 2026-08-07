@@ -8,6 +8,7 @@ import { useLang } from "@/hooks/use-lang";
 import { localize } from "@/lib/content";
 import type { SectionPage } from "@/lib/section-pages";
 import { detailPerspective, getDetailNext, type DetailSection } from "@/lib/site-relations";
+import BrandMark from "@/components/ui/brand-mark";
 
 export default function EditorialDetail({ page, backHref, backLabel, section }: {
   page: SectionPage;
@@ -20,6 +21,12 @@ export default function EditorialDetail({ page, backHref, backLabel, section }: 
   const next = getDetailNext(section, page.slug);
   return (
     <article className="page editorial-detail">
+      {section === "company" && page.slug === "brand" ? (
+        <div className="company-brand-intro company-brand-intro--detail" data-fade>
+          <BrandMark kind="symbol" label={lang === "zh" ? "AUREN 图形标识" : "AUREN symbol mark"} />
+          <BrandMark kind="wordmark" language={lang} label={lang === "zh" ? "奥伦" : "AUREN"} />
+        </div>
+      ) : null}
       <PageHeader eyebrow={localize(page.eyebrow, lang)} title={localize(page.title, lang)} />
       <StatusBadge status={page.status} />
       <p className="section-lead">{localize(page.summary, lang)}</p>

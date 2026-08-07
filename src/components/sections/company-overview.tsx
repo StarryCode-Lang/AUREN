@@ -9,6 +9,7 @@ import { t } from "@/lib/i18n";
 import { localize } from "@/lib/content";
 import { companyPages } from "@/lib/section-pages";
 import { SITE_ROUTES } from "@/lib/site-map";
+import BrandMark from "@/components/ui/brand-mark";
 
 export default function CompanyOverview() {
   const { lang } = useLang();
@@ -21,6 +22,9 @@ export default function CompanyOverview() {
 
   return (
     <main className="page">
+      <div className="company-brand-intro" data-fade>
+        <BrandMark kind="symbol" label={lang === "zh" ? "AUREN 图形标识" : "AUREN symbol mark"} />
+      </div>
       <PageHeader
         eyebrow={t(lang, "sub.about.eyebrow")}
         eyebrowClass="eyebrow-blue"

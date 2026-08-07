@@ -11,6 +11,7 @@ import LangSwitch from "@/components/layout/lang-switch";
 import ThemeSwitch from "@/components/layout/theme-switch";
 import SpatialMotionSwitch from "@/components/motion/spatial-motion-switch";
 import { useMotionMode } from "@/components/motion/motion-mode";
+import BrandMark from "@/components/ui/brand-mark";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -27,7 +28,7 @@ export default function Nav() {
   return (
     <nav className="site-nav" aria-label={t(lang, "nav.primary")}>
       <Link href={SITE_ROUTES.home} className="brand" aria-label={t(lang, "nav.homeAria")}>
-        AUREN
+        <BrandMark kind="wordmark" language={lang} />
       </Link>
       <div className="nav-links nav-desktop-links">
         {PRIMARY_NAV.map((r) => (

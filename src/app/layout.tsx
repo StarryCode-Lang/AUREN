@@ -47,6 +47,11 @@ export const metadata: Metadata = {
       "An immersive, clearly labeled concept for future Earth–Moon movement, services, and shared infrastructure.",
     type: "website",
   },
+  icons: {
+    icon: "/assets/brand/favicon.svg",
+    shortcut: "/assets/brand/favicon.svg",
+    apple: "/assets/brand/apple-touch-icon.png",
+  },
   robots: { index: true, follow: true },
   alternates: {
     canonical: "./",
