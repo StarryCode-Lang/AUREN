@@ -26,8 +26,8 @@ export default function Nav() {
   }, [pathname]);
 
   return (
-    <nav className="site-nav" aria-label={t(lang, "nav.primary")}>
-      <Link href={SITE_ROUTES.home} className="brand" aria-label={t(lang, "nav.homeAria")}>
+    <nav className="site-nav" data-lang={lang} aria-label={t(lang, "nav.primary")}>
+      <Link href={SITE_ROUTES.home} className="brand" aria-label={t(lang, "nav.homeAria")} aria-current={pathname === SITE_ROUTES.home ? "page" : undefined}>
         <BrandMark kind="wordmark" language={lang} />
       </Link>
       <div className="nav-links nav-desktop-links">
@@ -37,15 +37,16 @@ export default function Nav() {
             href={r.href}
             prefetch={false}
             className={`nav-link${isActive(r.href) ? " is-active" : ""}`}
+            aria-current={isActive(r.href) ? "page" : undefined}
           >
             {t(lang, r.key)}
           </Link>
         ))}
         <span className="nav-divider" aria-hidden="true" />
-        <Link href={SITE_ROUTES.journey} prefetch={false} className={`nav-utility${isActive(SITE_ROUTES.journey) ? " is-active" : ""}`}>
+        <Link href={SITE_ROUTES.journey} prefetch={false} className={`nav-utility${isActive(SITE_ROUTES.journey) ? " is-active" : ""}`} aria-current={isActive(SITE_ROUTES.journey) ? "page" : undefined}>
           {t(lang, "nav.bookTransit")}
         </Link>
-        <Link href={SITE_ROUTES.myAuren} prefetch={false} className={`nav-utility${isActive(SITE_ROUTES.myAuren) ? " is-active" : ""}`}>
+        <Link href={SITE_ROUTES.myAuren} prefetch={false} className={`nav-utility${isActive(SITE_ROUTES.myAuren) ? " is-active" : ""}`} aria-current={isActive(SITE_ROUTES.myAuren) ? "page" : undefined}>
           {t(lang, "nav.myAuren")}
         </Link>
         <ThemeSwitch />
