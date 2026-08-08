@@ -20,6 +20,24 @@ const inter = Inter({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://auren-foundation-demo.roberfan.chatgpt.site";
+const languageBootstrap = `
+(() => {
+  const root = document.documentElement;
+  root.dataset.langReady = "false";
+  try {
+    const requested = new URLSearchParams(location.search).get("lang");
+    const stored = localStorage.getItem("auren-lang");
+    const browser = navigator.language.toLowerCase();
+    const lang = requested === "en" || requested === "zh" || requested === "zh-CN"
+      ? (requested === "en" ? "en" : "zh")
+      : (stored === "en" || stored === "zh" ? stored : (browser.startsWith("zh") ? "zh" : "en"));
+    root.dataset.lang = lang;
+    root.lang = lang === "zh" ? "zh-CN" : "en";
+  } catch {
+    root.dataset.lang = "zh";
+  }
+})();
+`;
 const themeBootstrap = `
 (() => {
   try {
@@ -88,6 +106,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: languageBootstrap }} />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
       <body>

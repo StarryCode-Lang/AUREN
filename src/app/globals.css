@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme="night"], [data-theme="night"] *));
 
+html[data-lang-ready="false"] .site-nav,
+html[data-lang-ready="false"] .site-main,
+html[data-lang-ready="false"] .site-footer {
+  visibility: hidden;
+}
+
 @view-transition {
   navigation: auto;
 }
@@ -741,32 +747,6 @@ html.motion-ready [data-fade].reveal-pending {
   background: var(--surface-soft);
   border-color: rgba(26, 58, 92, 0.28);
   transform: translate3d(0, -2px, 0);
-}
-
-.spec-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.spec-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.spec-row .label {
-  color: var(--system-gray);
-}
-
-.spec-row .value {
-  color: var(--graphite);
-  font-weight: 300;
-}
-
-.spec-row .ok {
-  color: var(--green);
 }
 
 .stat-grid {
@@ -1740,77 +1720,6 @@ html.motion-ready [data-fade].reveal-pending {
   display: inline-block;
 }
 
-.fleet {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.vehicle-card {
-  border: 1px solid var(--hairline);
-  padding: 24px;
-  cursor: pointer;
-  background: transparent;
-  transition:
-    background var(--motion-fast) var(--ease-standard),
-    border-color var(--motion-fast) var(--ease-standard),
-    transform var(--motion-fast) var(--ease-standard);
-}
-
-.vehicle-card:hover {
-  background: var(--surface-soft);
-  border-color: rgba(26, 58, 92, 0.34);
-  transform: translate3d(0, -2px, 0);
-}
-
-.vehicle-card .vc-kind {
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--system-gray);
-}
-
-.vehicle-card h3 {
-  font-size: 20px;
-  font-weight: 300;
-  margin: 8px 0 16px;
-}
-
-.vehicle-card .vc-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  padding: 6px 0;
-}
-
-.vehicle-card .vc-row .label {
-  color: var(--system-gray);
-}
-
-.fleet-acc {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.35s ease;
-}
-
-.vehicle-card.is-open .fleet-acc {
-  max-height: 360px;
-}
-
-.fleet-acc-inner {
-  margin-top: 16px;
-  border-top: 1px solid var(--hairline);
-  padding-top: 16px;
-}
-
-.expand-label {
-  margin-top: 16px;
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--system-gray);
-}
-
 .system-stack .system-row:first-child {
   border-top: 0;
 }
@@ -2024,60 +1933,6 @@ html.motion-ready [data-fade].reveal-pending {
   stroke: #fff;
   stroke-width: 0.5;
   opacity: 0.6;
-}
-
-.id-types {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-}
-
-.type-card {
-  border: 1px solid var(--hairline);
-  padding: 16px;
-  cursor: pointer;
-  background: transparent;
-  transition:
-    background var(--motion-fast) var(--ease-standard),
-    border-color var(--motion-fast) var(--ease-standard),
-    transform var(--motion-fast) var(--ease-standard);
-}
-
-.type-card:hover {
-  background: var(--surface-soft);
-  border-color: rgba(26, 58, 92, 0.34);
-  transform: translate3d(0, -2px, 0);
-}
-
-.type-card .num {
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  color: var(--system-gray);
-}
-
-.type-card h3 {
-  font-size: 14px;
-  font-weight: 300;
-  margin: 8px 0 12px;
-}
-
-.type-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-
-.type-card.is-open .type-content {
-  max-height: 200px;
-}
-
-.type-content-inner {
-  font-size: 11px;
-  color: var(--system-gray);
-  line-height: 1.6;
-  border-top: 1px solid var(--hairline);
-  padding-top: 12px;
-  margin: 0;
 }
 
 .passport {
@@ -2932,39 +2787,6 @@ html.motion-ready [data-fade].reveal-pending {
   line-height: 1.55;
 }
 
-.concept-landing {
-  min-height: calc(100vh - 112px);
-}
-
-.concept-landing > .concept-badge {
-  margin-top: 40px;
-}
-
-.concept-landing .section-lead {
-  margin-bottom: 40px;
-}
-
-.concept-landing-media,
-.record-skeleton-media {
-  position: relative;
-  width: min(100%, 960px);
-  aspect-ratio: 16 / 9;
-  margin: 48px 0 0;
-  overflow: hidden;
-  border: 0;
-  background: transparent;
-}
-
-.concept-landing-media img,
-.record-skeleton-media img {
-  object-fit: cover;
-  filter: saturate(0.72) contrast(0.94) brightness(1.02);
-}
-
-.record-skeleton-media {
-  aspect-ratio: 16 / 10;
-}
-
 .home-network-visual {
   position: relative;
   width: min(100%, 1000px);
@@ -3720,11 +3542,6 @@ html[data-motion-mode="static"] .lunar-backdrop-motion {
 }
 
 @media (max-width: 980px) {
-  .fleet,
-  .id-types {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .schedule-row {
     grid-template-columns: 1fr 1fr;
     row-gap: 6px;
@@ -3764,10 +3581,6 @@ html[data-motion-mode="static"] .lunar-backdrop-motion {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-  }
-  .fleet,
-  .id-types {
-    grid-template-columns: 1fr;
   }
   .cabin-row {
     flex-wrap: wrap;
