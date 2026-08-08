@@ -167,14 +167,14 @@ Agent 在实现功能前必须读取配置，不得在多个文件重复定义�
 const content = {
   "zh-CN": {
     hero: {
-      title: "让世界之间，成为可以抵达的日常。",
+      title: "跨越边界，无远弗届",
       description:
         "AUREN 连接地球、月球与未来深空服务，构建安全、连续且可理解的跨世界旅程。"
     }
   },
   en: {
     hero: {
-      title: "Making the space between worlds part of everyday life.",
+      title: "Movement without boundaries",
       description:
         "AUREN connects Earth, the Moon and future deep-space services through a continuous and trusted human journey."
     }
@@ -579,3 +579,29 @@ AI 路由失败时：
 不得声称尚未测试的功能已经完成。
 
 不得把控制台无报错等同于视觉验收完成。
+
+---
+
+## 22. 当前工程与发布契约
+
+当前技术栈：Next.js 16、React 19、TypeScript、Tailwind CSS 4、Motion 与 GSAP。内部链接在静态 Sites 环境使用 `src/components/ui/static-link.tsx` 的原生同源导航，避免 RSC 冷导航不一致。
+
+运行素材统一位于 `public/assets/`，大图优先 WebP。视觉原始参考位于 `design/visual-references/`，不得因运行时优化而删除。
+
+每次生产发布必须完成：
+
+```text
+npm run typecheck
+npm run build
+53 个静态页面生成成功
+dist/client 存在
+dist/server/index.js 存在
+dist/.openai/hosting.json 内容为 {}
+robots.txt 与 sitemap.xml 存在
+1440 / 1024 / 390 关键视口通过
+中英文、深浅主题、Reduced Motion 通过
+冷导航、AI URL 隐私和未知地址 404 通过
+Sites 版本使用完整且已推送的 commit SHA
+```
+
+`.next/`、`out/`、`dist/` 是可重新生成目录，发布验证完成后可以清理；`node_modules/` 是本地依赖，不进入 Git，但不作为日常垃圾目录随意删除。

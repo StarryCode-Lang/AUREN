@@ -159,7 +159,7 @@ AUREN 的语言比例：
 
 示例：
 
-> 让世界之间，成为可以抵达的日常。
+> 跨越边界，无远弗届。
 
 诗意内容必须简洁，不得掩盖具体含义。
 
@@ -519,3 +519,23 @@ Agent 在生成或更新内容时必须：
 8. 中英文信息保持一致。
 9. 事故内容提交人工复核。
 10. 归档前提交人工确认。
+
+---
+
+## 19. 当前公开内容清单
+
+结构化内容的唯一代码来源是 `src/lib/content.ts`。
+
+```text
+Exploration Archive
+├─ Apollo 11
+├─ Chang’e 4
+└─ Chandrayaan-3
+
+Mission Tracking
+├─ Lunar Reconnaissance Orbiter
+├─ Chang’e 7
+└─ LUMIO
+```
+
+Journal 当前包含三篇双语文章，页面位于 `src/app/journal/`。每次实质发布前，当前任务状态必须回查页面中链接的官方来源；估算时间继续标记 `ESTIMATED`。

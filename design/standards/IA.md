@@ -1,388 +1,170 @@
 # AUREN Information Architecture
 
-## 1. 信息架构原则
+Updated: 2026-08-08
 
-AUREN 不按照内部系统名称直接堆叠栏目。
+本文件是网站页面职责、内容边界、浏览顺序和路由关系的唯一文档来源。
 
-站点应按照用户认知路径组织：
-
-> 看懂品牌 → 探索场景 → 使用服务 → 理解系统 → 信任组织
-
-一级导航控制在少量、稳定和可理解的范围内。
-
----
-
-## 2. 一级导航
+## 1. 用户认知路径
 
 ```text
-Home
-Explore
-Services
-Network
-Company
-Journal
+进入首页
+→ 理解 AUREN 是公共基础设施原型
+→ 选择浏览方式
+   ├─ 场景与任务：Explore
+   ├─ 未来能力：Services
+   ├─ 系统连接：Network
+   ├─ 组织原则：Company
+   ├─ 观点研究：Journal
+   └─ 不知道栏目：AI Route
+→ 在详情页完成阅读，并沿当前栏目继续
+```
+
+一级导航保持为：
+
+```text
+Home / Explore / Services / Network / Company / Journal
 ```
 
 右侧功能区：
 
 ```text
-Book Transit
-My AUREN
-Language
+Book Transit / My AUREN / Theme / Language
 ```
 
-V1 中：
+Book Transit 和 My AUREN 当前只提供概念预览，不承载真实账户、预订、支付或用户数据操作。
 
-- `Book Transit` 为模拟体验。
-- `My AUREN` 可以暂时作为预留入口。
-- `Language` 支持中文和英文。
-- 未完成页面可以显示明确的 Concept / Coming Later 状态，但不能成为死链接。
+## 2. 栏目内容契约
 
----
+| 栏目 | 唯一问题 | 必须包含 | 不得包含 |
+|---|---|---|---|
+| Explore | 一个人会看到和经历什么？ | 场景、尺度、体验重点、记录入口 | 服务可用性、运营状态、假设施数据 |
+| Services | 系统如何支持具体需求？ | 用户需要、概念流程、边界、依赖 | 真实预订、支付、身份或医疗承诺 |
+| Network | 哪些系统必须连接？ | 节点、接口、交接、依赖、限制 | 重复服务销售或场景叙事 |
+| Company | 什么原则约束系统？ | 原则、机制、边界、验证方式 | 假规模、假合作、现实权力声明 |
+| Journal | 为什么形成这些判断？ | 编辑论证、研究背景、来源 | 实时任务跟踪或产品说明副本 |
 
-## 3. Home
+详情页优先提供本栏目内的单一下一步；“返回目录”与“下一步”分开。固定导航负责跨栏目切换。
 
-首页只负责完成四件事：
+## 3. 首页 `/`
 
-1. AUREN 是什么。
-2. AUREN 提供什么。
-3. AUREN 的地月系统如何连接。
-4. 用户下一步可以做什么。
+首页只建立整体认知，不承担完整目录职责。
 
-首页不是：
+| 顺序 | 区块 | 核心作用 | 主要出口 |
+|---|---|---|---|
+| 01 | Hero + AI Route | 品牌第一印象与需求入口 | AI 路线、向下滚动 |
+| 02 | Reveal | 建立地月空间尺度 | Definition |
+| 03 | Definition | 连接过去、现在、未来 | Archive、Missions |
+| 04 | Earth–Moon Path | 理解主要节点 | Journey、Network |
+| 05 | Human Journey | 理解人的五阶段过程 | Journey |
+| 06 | Service System | 理解四类未来能力 | 四个 Services |
+| 07 | Network | 理解 AUREN 的连接层角色 | Network |
+| 08 | Safety & Trust | 理解可信原则 | Company / Safety |
+| 09 | Final CTA | 选择下一步 | Journey、Network、Company |
 
-- 历史任务列表
-- 新闻页面
-- 技术资料库
-- 全部服务目录
-- 复杂仪表盘
-- 公司介绍全集
-
-首页内容采用连续滚动体验。
-
-首页核心内容：
+Hero 使用居中对称结构：
 
 ```text
-Hero
-AUREN Definition
-Earth–Moon Path
-Human Journey
-Service Overview
-Network Overview
-Safety & Trust
-Final CTA
+LUNAR SYSTEM / VERSION 1.0
+跨越边界，无远弗届
+Movement without boundaries
+品牌说明
+AI 输入 + 6 个快捷入口
+Scroll
 ```
 
----
+中英文标题是自然本地化关系，不在同一界面同时显示。
 
-## 4. Explore
-
-Explore 是品牌体验、场景探索和人类探索记录入口。
+## 4. Explore `/explore`
 
 ```text
 Explore
-├── Experience
-│   ├── Earth Gateway
-│   ├── Lunar Transit
-│   ├── Lunar Station Bravo
-│   ├── Habitat Life
-│   ├── Vehicles
-│   └── Future Destinations
-│
-└── Records
-    ├── Exploration Archive
-    └── Mission Tracking
+├─ Experience
+│  ├─ Earth Gateway
+│  ├─ Lunar Transit
+│  ├─ Lunar Station Bravo
+│  ├─ Habitat Life
+│  ├─ Vehicles
+│  └─ Future Destinations
+└─ Records
+   ├─ Exploration Archive
+   │  ├─ Apollo 11
+   │  ├─ Chang’e 4
+   │  └─ Chandrayaan-3
+   └─ Mission Tracking
+      ├─ Lunar Reconnaissance Orbiter
+      ├─ Chang’e 7
+      └─ LUMIO
 ```
 
-### Experience
+Archive 只放已结束并审核的历史记录。Mission Tracking 只放有官方来源的当前或计划任务。状态命名统一遵循 `CONTENT.md`。
 
-承担沉浸式空间体验。
+## 5. Services `/services`
 
-重点是：
+所有服务保持 `CONCEPTUAL` 或 `SIMULATED`。
 
-- 场景
-- 尺度
-- 旅程
-- 航天器
-- 基础设施
-- 月球生活
+| 顺序 | 页面 | 作用 | 下一步 |
+|---|---|---|---|
+| 01 | Transit | 地月运输路线预览 | Identity |
+| 02 | Identity | 用户可控的身份与通行设计 | Habitat |
+| 03 | Habitat | 居住、健康、食物、工作与导向研究 | Logistics |
+| 04 | Logistics | 货运、供应和月面分发概念 | Network |
 
-### Exploration Archive
+Services 解释“能力如何服务用户”；Explore 解释“场景看起来和体验起来是什么样”。
 
-记录具有代表性的地外空间与天体探索任务。
+## 6. Journey `/journey`
 
-V1 可以精选：
-
-- 重要月球任务
-- 重要火星任务
-- 外太阳系任务
-- 关键载人任务
-- 具有科学或工程意义的失败任务
-
-每个任务只需包含：
-
-- 名称
-- 所属机构
-- 目的地
-- 时间
-- 一句话目标
-- 一句话成果或影响
-- 关键节点
-- 来源
-
-不建立独立人物百科。
-
-### Mission Tracking
-
-跟进已经获得官方确认的任务。
-
-统一状态：
+顶层旅程模型只有一套：
 
 ```text
-PROPOSED
-APPROVED
-IN DEVELOPMENT
-SCHEDULED
-LAUNCHED
-IN TRANSIT
-OPERATIONAL
-EXTENDED
-COMPLETED
-FAILED
-CANCELLED
+Prepare → Depart → Transit → Arrive → Live
 ```
 
-过去和现在不是首页核心，只承担记录和跟进职责。
+身份、健康、文件、行李和通行属于阶段内子步骤，不建立另一套竞争模型。V1 页面只解释五阶段，不创建账户、支付、资格判断、预约或现实旅行记录。
 
----
-
-## 5. Services
-
-Services 是面向用户的核心业务区。
+## 7. Network `/network`
 
 ```text
-Services
-├── Transit
-│   ├── Routes
-│   ├── Schedule
-│   ├── Vehicles
-│   ├── Cabin Classes
-│   └── Booking
-│
-├── Habitat
-│   ├── Residential
-│   ├── Health
-│   ├── Education
-│   ├── Research
-│   ├── Food
-│   └── Recreation
-│
-├── Identity
-│   ├── AUREN ID
-│   ├── Passage
-│   ├── Access Levels
-│   └── Document Services
-│
-└── Logistics
-    ├── Cargo
-    ├── Supply Chain
-    └── Tracking
+Earth Gateway
+→ Transit Corridor
+→ Earth–Moon L1
+→ Lunar Orbit
+→ Lunar Station Bravo
+→ Network Roadmap
 ```
 
-V1 不需要完整实现这些服务。
+Infrastructure 是横向支撑层，包含导航、通信、能源、算力、AI、应急与医疗等未来接口研究。节点只表达概念关系，不代表现实设施、运力或实时状态。
 
-首页只按照用户旅程自然带出相关能力，不按照部门做大型卡片矩阵。
+## 8. Company 与 Journal
 
----
+Company 建立组织信任，包含 Mission、Philosophy、Governance、Safety、Sustainability、Standards、Careers 和 Brand。
 
-## 6. Network
+Journal 是观点与研究出版层。文章可以引用 Archive 和 Mission Tracking，但不能替代结构化记录。
 
-Network 解释整个地月系统如何连接。
+## 9. AI Route
+
+首页前端规则识别：
 
 ```text
-Network
-├── Overview
-├── Earth Gateway
-├── Transit Corridor
-├── L1 Station
-├── Lunar Orbit
-├── Lunar Station Bravo
-├── Infrastructure
-└── Roadmap
+travel / explore / research / cargo / habitat
+professional / archive / missions / unknown
 ```
 
-Infrastructure 下沉到 Network：
+系统先展示理解结果，再由用户确认。URL 只保存 `lang`、`intent` 和 `route`，不保存用户原始输入。单步骤路线不制造多个相同目的地的伪选择。
+
+## 10. 兼容地址
+
+`/about`、`/transit`、`/habitat`、`/identity`、`/infrastructure` 只迁移历史链接，不进入导航或 sitemap。
+
+## 11. 多世界扩展
+
+当前激活系统由 `src/lib/auren-config.ts` 管理：
 
 ```text
-Infrastructure
-├── Navigation
-├── Communication
-├── Energy
-├── Computing
-├── AI
-├── Emergency
-└── Medical
+systems
+└─ lunar
+   ├─ destination: moon
+   ├─ basePath: /
+   └─ enabled: true
 ```
 
-Network 不重复介绍每个产品。
-
-它负责解释：
-
-- 节点关系
-- 路径关系
-- 基础设施关系
-- 不同组织如何协作
-- 系统如何扩展
-
----
-
-## 7. Company
-
-Company 用于建立组织信任。
-
-```text
-Company
-├── Mission
-├── Philosophy
-├── Governance
-├── Safety
-├── Sustainability
-├── Standards
-├── Careers
-└── Brand
-```
-
-它回答：
-
-- AUREN 为什么存在
-- AUREN 如何保持中立
-- 谁参与治理
-- 如何保证安全
-- 如何避免成为垄断者
-- 如何处理用户权利和数据
-- 如何建立长期公共信任
-
-V1 首页只展示四项核心原则，不展开完整治理体系。
-
----
-
-## 8. Journal
-
-```text
-Journal
-├── Missions
-├── Engineering
-├── Habitat
-├── Research
-├── System Updates
-└── Stories
-```
-
-Journal 是内容发布体系。
-
-探索档案和任务跟进属于结构化记录，不应完全等同于 Journal 文章。
-
----
-
-## 9. My AUREN
-
-长期结构：
-
-```text
-My AUREN
-├── Dashboard
-├── Trips
-├── Documents
-├── Identity
-├── Habitat
-├── Health
-└── Settings
-```
-
-V1 可只保留入口，不实现真实账户系统。
-
-未来需要登录的内容：
-
-- 个性化模拟旅程
-- AUREN ID
-- 票证与文档
-- 保存进度
-- 专业权限
-- 讨论、提案和众包项目
-- 真实服务
-
-当前公开内容：
-
-- 探索档案
-- 任务跟进
-- 首页体验
-- 网络概览
-- 服务概念
-- 基础模拟流程
-
----
-
-## 10. AI 服务入口
-
-AI 不是单独的聊天页面，而是网站的服务调度入口。
-
-用户可以输入：
-
-- 我想体验一次月球旅行。
-- 我想了解月球长期居住。
-- 我需要执行科研任务。
-- 我想运输一批设备。
-- 我只是想看看地月网络。
-
-系统识别：
-
-- 用户目标
-- 用户类型
-- 当前知识水平
-- 需要的服务模块
-- 是否需要进一步确认
-
-然后推荐一条页面路线。
-
-V1 使用前端规则匹配即可，不需要真实大模型。
-
-AI 推荐路线后必须让用户选择：
-
-```text
-开始旅程
-调整路线
-直接查看结果
-```
-
-不得未经确认强制跳转。
-
----
-
-## 11. 首页与独立页面边界
-
-适合向下滚动：
-
-- 品牌核心表达
-- 地月路径
-- 主要旅程阶段
-- 核心服务概览
-- Network 概览
-- 安全与信任
-- 主要行动入口
-
-适合跳出首页：
-
-- 探索档案
-- 当前任务
-- 完整服务说明
-- 技术参数
-- 专业资料
-- Company
-- Journal
-- 完整 AI 流程
-- My AUREN
-- 复杂表单和业务操作
-
-原则：
-
-> 首页负责建立整体认知，导航负责进入专题深度。
+共享层包含品牌、Company、Journal、语言、主题、用户权利与安全原则；系统层包含 Explore、Services、Network、Journey、视觉资产和路线模板。新系统只有在拥有独立内容包且 `enabled` 后才能进入界面。

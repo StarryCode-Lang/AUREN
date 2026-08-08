@@ -791,6 +791,62 @@ html.motion-ready [data-fade].reveal-pending {
   width: min(100% - 96px, 1180px);
 }
 
+.home-hero-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-headline {
+  max-width: 1180px;
+  margin: 0;
+  font-size: clamp(52px, 7vw, 108px);
+  font-weight: 200;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.home-headline.is-en {
+  width: max-content;
+  max-width: calc(100vw - 96px);
+  white-space: nowrap;
+  font-size: clamp(54px, 5.8vw, 104px);
+  letter-spacing: -0.045em;
+}
+
+@media (max-width: 900px) {
+  .home-headline.is-en {
+    max-width: calc(100vw - 32px);
+    font-size: clamp(23px, 6.8vw, 54px);
+  }
+}
+
+.home-hero .eyebrow-top {
+  position: absolute;
+  top: 12%;
+  left: 8%;
+  margin: 0;
+  color: var(--system-gray);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.home-hero .scroll-cue {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  color: var(--system-gray);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  animation: breathe 3s ease-in-out infinite;
+}
+
 .home-lunar-sequence {
   position: relative;
 }
@@ -813,6 +869,7 @@ html.motion-ready [data-fade].reveal-pending {
   margin-top: 40px;
   width: 100%;
   max-width: 480px;
+  align-self: center;
 }
 
 .home-hero > * {

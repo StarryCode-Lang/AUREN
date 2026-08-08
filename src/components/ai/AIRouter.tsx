@@ -13,6 +13,9 @@ type Phase = "idle" | "processing" | "confirm";
 const QUICK_CHIP_KEYS = [
   "ai.quick1",
   "ai.quick2",
+  "ai.quick3",
+  "ai.quick4",
+  "ai.quick5",
   "ai.quick6",
 ] as const;
 

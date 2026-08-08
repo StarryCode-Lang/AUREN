@@ -15,7 +15,6 @@ npm run build
 
 ```text
 design/                 唯一设计与产品标准；原型和视觉参考仅供对照
-docs/                   当前架构、内容边界与工程说明
 public/assets/          网站运行时实际使用或保留的正式视觉素材
 scripts/                构建与托管准备脚本
 src/app/                Next.js 页面、路由与全局样式
@@ -31,7 +30,7 @@ src/lib/                路由、配置、内容模型、国际化与动效基�
 
 ## 内容入口
 
-完整页面职责、入口与出口见 [docs/site-architecture.md](docs/site-architecture.md)。内容和现实边界见 [docs/v1-content-and-release.md](docs/v1-content-and-release.md)。
+完整页面职责、入口与出口见 [design/standards/IA.md](design/standards/IA.md)。内容与现实边界见 [design/standards/CONTENT.md](design/standards/CONTENT.md)，动效与发布约束见 [design/standards/MOTION.md](design/standards/MOTION.md) 和 [design/standards/TECH.md](design/standards/TECH.md)。
 
 ## 扩展边界
 

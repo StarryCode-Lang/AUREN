@@ -356,3 +356,22 @@ AUREN 的沉浸感由构图、节奏、空间和交互产生。
 - 每个元素都单独飞入
 - 过度视差
 - 为动画制造等待
+
+---
+
+## 17. 当前工程分工
+
+- CSS / Tailwind：静态布局、响应式、Hover、Focus 和低动效安全过渡。
+- Motion：React 组件状态、Presence 和页面过渡。
+- GSAP + ScrollTrigger：协调时间线、滚动进度和月球 Reveal。
+
+同一交互中的同一属性只能由一个动效系统控制。主要入口：
+
+```text
+src/components/motion/motion-mode.tsx
+src/components/motion/page-transition.tsx
+src/components/motion/lunar-reveal.tsx
+src/components/motion/fade-reveal.tsx
+```
+
+GSAP 在 React 中使用带 Scope 的 `useGSAP()`，更新和卸载时必须回收 Timeline 与 ScrollTrigger。动效始终是增强层，失败时内容和操作保持可用。

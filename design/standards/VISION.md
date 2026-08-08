@@ -325,9 +325,15 @@ AUREN 尽量避免国家、民族和政治宣传语言。
 
 > Building a trusted human path between worlds.
 
-AUREN 1.0 主题表达：
+AUREN 1.0 首页品牌标题：
 
-> 让世界之间，成为可以抵达的日常。
+> 跨越边界，无远弗届。
+
+英文：
+
+> Movement without boundaries.
+
+“让世界之间，成为可以抵达的日常”保留为品牌愿景说明，不再承担首页 H1。
 
 用户离开 AUREN 时应当相信：
 

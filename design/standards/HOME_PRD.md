@@ -98,13 +98,13 @@ Language
 
 ### 文案
 
-主标题：
+主标题（居中、单一视觉轴线）：
 
-> 让世界之间，成为可以抵达的日常。
+> 跨越边界，无远弗届。
 
-英文方向：
+英文：
 
-> Making the space between worlds part of everyday life.
+> Movement without boundaries.
 
 说明：
 
@@ -133,6 +133,9 @@ INTERACTIVE CONCEPT
 体验月球旅行
 探索地月网络
 进入专业入口
+规划科研任务
+运输设备至月球
+了解月球居住
 ```
 
 ### 行为

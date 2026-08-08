@@ -33,7 +33,7 @@ export default function Home() {
           <p className="eyebrow-top">{t(lang, "home.hero.kicker")}</p>
           <div className="home-hero-inner">
             <h1 className={`home-headline${lang === "en" ? " is-en" : ""}`}>
-              {t(lang, "hero.headline")}
+              {t(lang, "brand.slogan")}
             </h1>
             <p className="home-sub">{t(lang, "hero.description")}</p>
             {aurenConfig.enableAIRouting ? <div className="home-ai-slot"><AIRouter /></div> : null}
