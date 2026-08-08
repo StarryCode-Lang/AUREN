@@ -13,7 +13,7 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
   const { lang } = useLang();
 
   return (
-    <main className="page service-detail">
+    <div className="page service-detail">
       <PageHeader eyebrow={localize(page.eyebrow, lang)} title={localize(page.title, lang)} />
       <div className="detail-intro" data-fade>
         <ConceptBadge variant={page.status === "SIMULATED" ? "simulated" : "conceptual"} />
@@ -26,7 +26,7 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
       </section>
 
       <figure className="editorial-detail-media" data-media-reveal>
-        <AssetImage src={page.image.src} nightSrc={page.image.nightSrc} alt={page.image.alt} fill sizes="(max-width: 900px) 100vw, 1120px" loading="eager" />
+        <AssetImage src={page.image.src} nightSrc={page.image.nightSrc} alt={localize(page.image.alt, lang)} fill sizes="(max-width: 900px) 100vw, 1120px" loading="eager" />
       </figure>
 
       <section className="editorial-points" aria-label={lang === "zh" ? "概念服务流程" : "Concept service flow"}>
@@ -54,6 +54,6 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
         </div>
       </section>
       <Link className="text-link content-back" href={SITE_ROUTES.services}>← {lang === "zh" ? "返回服务" : "Services"}</Link>
-    </main>
+    </div>
   );
 }

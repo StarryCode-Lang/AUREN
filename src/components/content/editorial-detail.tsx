@@ -39,7 +39,7 @@ export default function EditorialDetail({ page, backHref, backLabel, section }: 
       </section>
       {page.image ? (
         <figure className="editorial-detail-media" data-media-reveal>
-          <AssetImage src={page.image.src} nightSrc={page.image.nightSrc} alt={page.image.alt} fill sizes="(max-width: 900px) 100vw, 1120px" loading="eager" />
+          <AssetImage src={page.image.src} nightSrc={page.image.nightSrc} alt={localize(page.image.alt, lang)} fill sizes="(max-width: 900px) 100vw, 1120px" loading="eager" />
         </figure>
       ) : null}
       <div className="editorial-points">

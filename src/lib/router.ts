@@ -25,8 +25,8 @@ const KEYWORDS: Record<Exclude<Intent, "unknown">, string[]> = {
   cargo: ["cargo", "ship", "supply", "equipment", "logistics", "货运", "运输设备", "物流", "物资", "设备"],
   habitat: ["live", "stay", "residence", "home", "house", "apartment", "居住", "住", "长期", "家", "房子"],
   professional: ["pro", "professional", "work", "ops", "system", "infrastructure", "expert", "专业", "工作", "运营", "系统", "专业入口"],
-  archive: ["archive", "history", "past", "record", "explore archive", "档案", "历史", "过去", "记录"],
-  missions: ["mission", "apollo", "artemis", "luna", "history", "任务", "阿波罗", "阿尔忒弥斯"],
+  archive: ["archive", "history", "past", "record", "exploration archive", "apollo", "档案", "历史", "过去", "记录", "阿波罗"],
+  missions: ["mission", "active mission", "current mission", "latest mission", "launch", "artemis", "luna", "当前任务", "正在进行", "最新任务", "发射", "任务进度", "阿尔忒弥斯"],
 };
 
 const LOW_SIGNAL_KEYWORDS = new Set([
@@ -116,9 +116,12 @@ const ROUTE_MAP: Record<
   },
   unknown: {
     steps: [
-      { labelKey: "route.unknown.1", href: SITE_ROUTES.explore },
-      { labelKey: "route.unknown.2", href: SITE_ROUTES.services },
-      { labelKey: "route.unknown.3", href: SITE_ROUTES.journal },
+      { labelKey: "route.unknown.1", href: SITE_ROUTES.journey },
+      { labelKey: "route.unknown.2", href: SITE_ROUTES.explore },
+      { labelKey: "route.unknown.3", href: SITE_ROUTES.missions },
+      { labelKey: "route.unknown.4", href: SITE_ROUTES.logistics },
+      { labelKey: "route.unknown.5", href: SITE_ROUTES.habitat },
+      { labelKey: "route.unknown.6", href: SITE_ROUTES.networkInfrastructure },
     ],
     timeKey: "route.unknown.time",
   },

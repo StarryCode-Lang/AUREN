@@ -4,7 +4,7 @@ import Link from "@/components/ui/static-link";
 import StatusBadge from "@/components/sections/status-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
-import { localize, type RecordEntry } from "@/lib/content";
+import { localize, localizeStatus, type RecordEntry } from "@/lib/content";
 
 export default function RecordDetail({ record, backHref, backLabel }: {
   record: RecordEntry;
@@ -15,7 +15,7 @@ export default function RecordDetail({ record, backHref, backLabel }: {
 
   return (
     <article className="page content-detail">
-      <PageHeader eyebrow={record.status} title={localize(record.title, lang)} />
+      <PageHeader eyebrow={localizeStatus(record.status, lang)} title={localize(record.title, lang)} />
       <div className="content-status-row">
         <StatusBadge status={record.status} />
         {record.secondaryStatus ? <StatusBadge status={record.secondaryStatus} /> : null}
@@ -29,6 +29,18 @@ export default function RecordDetail({ record, backHref, backLabel }: {
         <div><dt>{lang === "zh" ? "类型" : "Type"}</dt><dd>{localize(record.type, lang)}</dd></div>
         <div><dt>{lang === "zh" ? "时间" : "Period"}</dt><dd>{localize(record.period, lang)}</dd></div>
       </dl>
+
+      {"latestUpdate" in record ? (
+        <section className="content-reading mission-current" data-fade>
+          <p className="eyebrow">{lang === "zh" ? "当前任务状态" : "CURRENT MISSION STATE"}</p>
+          <dl className="content-facts">
+            <div><dt>{lang === "zh" ? "最新进展" : "Latest update"}</dt><dd>{localize(record.latestUpdate, lang)}</dd></div>
+            <div><dt>{lang === "zh" ? "下一关键节点" : "Next milestone"}</dt><dd>{localize(record.nextMilestone, lang)}</dd></div>
+            <div><dt>{lang === "zh" ? "更新时间" : "Updated"}</dt><dd>{record.updatedAt}</dd></div>
+            <div><dt>{lang === "zh" ? "可信度" : "Confidence"}</dt><dd>{localizeStatus(record.confidenceStatus, lang)}</dd></div>
+          </dl>
+        </section>
+      ) : null}
 
       <section className="content-reading" data-fade>
         <p className="eyebrow">{lang === "zh" ? "目标与影响" : "OBJECTIVE & IMPACT"}</p>

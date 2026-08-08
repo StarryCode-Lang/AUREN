@@ -10,6 +10,9 @@ import SafetyTrust from "@/components/sections/safety-trust";
 import FinalCTA from "@/components/sections/final-cta";
 import LunarReveal from "@/components/motion/lunar-reveal";
 import AssetImage from "@/components/ui/asset-image";
+import { localize } from "@/lib/content";
+import { JOURNEY_STAGES } from "@/lib/journey";
+import { aurenConfig } from "@/lib/auren-config";
 
 const SERVICE_HREFS = [
   SITE_ROUTES.transit,
@@ -30,12 +33,10 @@ export default function Home() {
           <p className="eyebrow-top">{t(lang, "home.hero.kicker")}</p>
           <div className="home-hero-inner">
             <h1 className={`home-headline${lang === "en" ? " is-en" : ""}`}>
-              {t(lang, "brand.slogan")}
+              {t(lang, "hero.headline")}
             </h1>
             <p className="home-sub">{t(lang, "hero.description")}</p>
-            <div className="home-ai-slot">
-              <AIRouter />
-            </div>
+            {aurenConfig.enableAIRouting ? <div className="home-ai-slot"><AIRouter /></div> : null}
           </div>
           <span className="scroll-cue" data-motion-loop aria-hidden="true">
             ↓ {t(lang, "hero.scroll").replace(/↓\s*/, "")}
@@ -80,6 +81,10 @@ export default function Home() {
           ))}
           <div className="path-line" aria-hidden="true" />
         </div>
+        <div className="section-actions">
+          <Link href={SITE_ROUTES.journey} className="text-link">{t(lang, "final.primary")} →</Link>
+          <Link href={SITE_ROUTES.network} className="text-link">{t(lang, "final.secondary")} →</Link>
+        </div>
       </section>
 
       {/* ── 05 Human Journey — 5 phase strip ── */}
@@ -88,13 +93,17 @@ export default function Home() {
         <h2 className="section-title">{t(lang, "home.journey.title")}</h2>
         <p className="section-lead">{t(lang, "home.journey.body")}</p>
         <ol className="journey-strip">
-          {[1, 2, 3, 4, 5].map((i) => (
-            <li className="journey-step" key={i}>
-              <span className="journey-num">{`0${i}`}</span>
-              <span className="journey-label">{t(lang, `home.journey.0${i}`)}</span>
+          {JOURNEY_STAGES.map((stage, index) => (
+            <li className="journey-step" key={stage.id}>
+              <span className="journey-num">{String(index + 1).padStart(2, "0")}</span>
+              <span className="journey-label">{localize(stage.title, lang)}</span>
+              <p>{localize(stage.summary, lang)}</p>
             </li>
           ))}
         </ol>
+        <Link href={SITE_ROUTES.journey} className="text-link journey-overview-link">
+          {lang === "zh" ? "查看完整旅程" : "View the complete journey"} →
+        </Link>
       </section>
 
       {/* ── 06 Service System — 4 service cards ── */}
@@ -121,7 +130,7 @@ export default function Home() {
         <h2 className="section-title">{t(lang, "home.network.title")}</h2>
         <p className="section-lead">{t(lang, "home.network.body")}</p>
         <figure className="home-network-visual" data-media-reveal>
-          <AssetImage src="/assets/earth-moon-network-concept-day.webp" nightSrc="/assets/earth-moon-network-concept.png" alt="Conceptual Earth–Moon network relationship" fill sizes="(max-width: 900px) 100vw, 1200px" />
+          <AssetImage src="/assets/earth-moon-network-concept-day.webp" nightSrc="/assets/earth-moon-network-concept.webp" alt="Conceptual Earth–Moon network relationship" fill sizes="(max-width: 900px) 100vw, 1200px" />
         </figure>
         <Link href={SITE_ROUTES.network} className="text-link">
           {t(lang, "home.network.cta")} →

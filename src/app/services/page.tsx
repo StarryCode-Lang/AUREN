@@ -12,7 +12,7 @@ import { servicePages } from "@/lib/service-pages";
 export default function ServicesPage() {
   const { lang } = useLang();
   return (
-    <main className="page services-page">
+    <div className="page services-page">
       <PageHeader eyebrow={t(lang, "services.eyebrow")} title={t(lang, "services.title")} />
       <section className="services-intro" data-fade>
         <ConceptBadge variant="simulated" />
@@ -33,12 +33,12 @@ export default function ServicesPage() {
                 <span className="text-link">{lang === "zh" ? "查看服务概念" : "View service concept"}<span aria-hidden="true">→</span></span>
               </div>
               <div className="service-entry-media" data-media-reveal>
-                <AssetImage src={service.image.src} nightSrc={service.image.nightSrc} alt={service.image.alt} fill sizes="(max-width: 900px) 100vw, 40vw" loading={index === 0 ? "eager" : "lazy"} />
+                <AssetImage src={service.image.src} nightSrc={service.image.nightSrc} alt={localize(service.image.alt, lang)} fill sizes="(max-width: 900px) 100vw, 40vw" loading={index === 0 ? "eager" : "lazy"} />
               </div>
             </Link>
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

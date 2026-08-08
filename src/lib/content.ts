@@ -11,12 +11,27 @@ export type ContentStatus =
   | "SIMULATED"
   | "ESTIMATED";
 
+export type DisplayStatus = ContentStatus | "EDITORIAL" | "SOURCED RECORD";
+
+const STATUS_LABELS: Record<DisplayStatus, LocalizedText> = {
+  ARCHIVED: { en: "ARCHIVED", zh: "已归档" },
+  CONFIRMED: { en: "CONFIRMED", zh: "已确认" },
+  ONGOING: { en: "ONGOING", zh: "进行中" },
+  PLANNED: { en: "PLANNED", zh: "计划" },
+  PROPOSED: { en: "PROPOSED", zh: "提议" },
+  CONCEPTUAL: { en: "CONCEPTUAL", zh: "概念" },
+  SIMULATED: { en: "SIMULATED", zh: "模拟" },
+  ESTIMATED: { en: "ESTIMATED", zh: "估算" },
+  EDITORIAL: { en: "EDITORIAL", zh: "编辑内容" },
+  "SOURCED RECORD": { en: "SOURCED RECORD", zh: "有来源记录" },
+};
+
 export type ContentSource = {
   label: string;
   url: string;
 };
 
-export type RecordEntry = {
+export type BaseRecord = {
   slug: string;
   title: LocalizedText;
   status: ContentStatus;
@@ -32,6 +47,19 @@ export type RecordEntry = {
   reviewedAt: string;
 };
 
+export type ArchiveRecord = BaseRecord & {
+  status: "ARCHIVED";
+};
+
+export type MissionRecord = BaseRecord & {
+  latestUpdate: LocalizedText;
+  nextMilestone: LocalizedText;
+  updatedAt: string;
+  confidenceStatus: ContentStatus;
+};
+
+export type RecordEntry = ArchiveRecord | MissionRecord;
+
 export type JournalEntry = {
   slug: string;
   title: LocalizedText;
@@ -46,7 +74,11 @@ export function localize(value: LocalizedText, lang: Lang) {
   return value[lang];
 }
 
-export const archiveRecords: RecordEntry[] = [
+export function localizeStatus(status: DisplayStatus, lang: Lang) {
+  return STATUS_LABELS[status][lang];
+}
+
+export const archiveRecords: ArchiveRecord[] = [
   {
     slug: "apollo-11",
     title: { en: "Apollo 11", zh: "阿波罗 11 号" },
@@ -127,7 +159,7 @@ export const archiveRecords: RecordEntry[] = [
   },
 ];
 
-export const missionRecords: RecordEntry[] = [
+export const missionRecords: MissionRecord[] = [
   {
     slug: "lunar-reconnaissance-orbiter",
     title: { en: "Lunar Reconnaissance Orbiter", zh: "月球勘测轨道飞行器" },
@@ -149,8 +181,18 @@ export const missionRecords: RecordEntry[] = [
       { en: "Landing sites and surface changes documented", zh: "记录着陆区与月表变化" },
       { en: "South-pole illumination and resource data maintained", zh: "持续积累南极光照与资源数据" },
     ],
+    latestUpdate: {
+      en: "NASA continues to list LRO as an active mission and describes ongoing lunar mapping and environmental measurement.",
+      zh: "NASA 仍将 LRO 列为进行中任务，并说明其持续开展月面制图与环境测量。",
+    },
+    nextMilestone: {
+      en: "Continue orbital observations and publication of lunar science and landing-context data.",
+      zh: "继续开展轨道观测，并发布月球科学与着陆环境数据。",
+    },
+    updatedAt: "2026-08-08",
+    confidenceStatus: "CONFIRMED",
     sources: [{ label: "NASA Science — LRO", url: "https://science.nasa.gov/mission/lro/" }],
-    reviewedAt: "2026-07-29",
+    reviewedAt: "2026-08-08",
   },
   {
     slug: "change-7",
@@ -171,14 +213,25 @@ export const missionRecords: RecordEntry[] = [
     },
     milestones: [
       { en: "Spacecraft delivered to Wenchang launch site", zh: "探测器已运抵文昌航天发射场" },
-      { en: "Pre-launch testing in progress", zh: "正在开展发射前测试准备" },
+      { en: "Long March 5 Y14 launch vehicle delivered on 13 July 2026", zh: "长征五号遥十四运载火箭于 2026 年 7 月 13 日运抵文昌" },
+      { en: "Launch-site assembly and testing are in progress", zh: "正在开展发射场区总装和测试" },
       { en: "Launch remains subject to readiness confirmation", zh: "实际发射仍以官方准备状态确认为准" },
     ],
+    latestUpdate: {
+      en: "The launch vehicle and spacecraft are at Wenchang for launch-site assembly and testing.",
+      zh: "运载火箭与探测器已在文昌开展发射场区总装和测试。",
+    },
+    nextMilestone: {
+      en: "Complete launch-site testing and await an officially confirmed launch date.",
+      zh: "完成发射场区测试，并等待官方确认具体发射时间。",
+    },
+    updatedAt: "2026-07-13",
+    confidenceStatus: "CONFIRMED",
     sources: [{
-      label: "China Manned Space — Chang’e 7 preparation",
-      url: "https://www.cmse.gov.cn/xwzx/202604/t20260410_57385.html",
+      label: "CNSA — Chang’e 7 launch vehicle arrives at Wenchang",
+      url: "https://www.cnsa.gov.cn/n6758823/n6758838/c10762022/content.html",
     }],
-    reviewedAt: "2026-07-29",
+    reviewedAt: "2026-08-08",
   },
   {
     slug: "lumio",
@@ -202,6 +255,16 @@ export const missionRecords: RecordEntry[] = [
       { en: "Detailed design and implementation underway", zh: "正在开展详细设计与工程实现" },
       { en: "Launch timing remains estimated, not confirmed", zh: "发射时间仍属估算，尚未确认" },
     ],
+    latestUpdate: {
+      en: "ESA reports that Phase C began in March 2026, with detailed design and implementation underway.",
+      zh: "ESA 表示 LUMIO 于 2026 年 3 月进入 C 阶段，详细设计与工程实现正在进行。",
+    },
+    nextMilestone: {
+      en: "Complete Phase C design work; the potential 2028 launch remains estimated.",
+      zh: "完成 C 阶段设计工作；潜在的 2028 年发射时间仍属估算。",
+    },
+    updatedAt: "2026-03-27",
+    confidenceStatus: "CONFIRMED",
     sources: [{
       label: "ESA — LUMIO Phase C",
       url: "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Shaping_the_Future/A_leap_forward_for_Lumio_Phase_C_officially_launched",

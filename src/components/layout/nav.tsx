@@ -17,6 +17,7 @@ export default function Nav() {
   const pathname = usePathname();
   const { lang } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const motionMode = useMotionMode();
   const animateMenu = motionMode === "full";
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -25,8 +26,15 @@ export default function Nav() {
     setMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
-    <nav className="site-nav" data-lang={lang} aria-label={t(lang, "nav.primary")}>
+    <nav className={`site-nav${scrolled ? " is-scrolled" : ""}`} data-lang={lang} aria-label={t(lang, "nav.primary")}>
       <Link href={SITE_ROUTES.home} className="brand" aria-label={t(lang, "nav.homeAria")} aria-current={pathname === SITE_ROUTES.home ? "page" : undefined}>
         <BrandMark kind="wordmark" language={lang} />
       </Link>

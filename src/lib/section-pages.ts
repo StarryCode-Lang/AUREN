@@ -6,7 +6,7 @@ export type SectionPage = {
   title: LocalizedText;
   summary: LocalizedText;
   status: ContentStatus;
-  image?: { src: string; nightSrc?: string; alt: string };
+  image?: { src: string; nightSrc?: string; alt: LocalizedText };
   points: { title: LocalizedText; body: LocalizedText }[];
 };
 
@@ -17,7 +17,7 @@ export const explorePages: SectionPage[] = [
     title: { en: "Earth Gateway", zh: "地球门户" },
     summary: { en: "A conceptual public departure environment where route, identity, baggage, and boarding information become one understandable sequence.", zh: "一个概念性的公共出发空间，让路线、身份、行李与登乘信息形成一段可理解的连续流程。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/terminal-ert.png", alt: "AUREN Earth Gateway terminal concept" },
+    image: { src: "/assets/terminal-ert.webp", alt: { en: "AUREN Earth Gateway terminal concept", zh: "AUREN 地球门户概念场景" } },
     points: [
       { title: { en: "Orientation", zh: "方向感" }, body: { en: "Every transition explains where the visitor is and what happens next.", zh: "每一次转换都说明用户身处何处、下一步是什么。" } },
       { title: { en: "Public access", zh: "公共可达" }, body: { en: "Wayfinding and service information remain usable without an AI interface.", zh: "即使不使用 AI，导视与服务信息仍然完整可用。" } },
@@ -30,7 +30,7 @@ export const explorePages: SectionPage[] = [
     title: { en: "Lunar Transit", zh: "地月运输体验" },
     summary: { en: "A simulated journey from preparation and departure through transit and lunar arrival.", zh: "从准备、出发、地月航行到月球抵达的模拟旅程。" },
     status: "SIMULATED",
-    image: { src: "/assets/moon-detail.png", alt: "Conceptual passenger cabin during lunar transit" },
+    image: { src: "/assets/transit-spacecraft-day.webp", nightSrc: "/assets/transit-spacecraft.webp", alt: { en: "Conceptual Earth–Moon transit spacecraft", zh: "概念地月运输飞行器" } },
     points: [
       { title: { en: "Continuous context", zh: "连续背景" }, body: { en: "Route, cabin, status, and arrival information share one calm visual language.", zh: "路线、舱内、状态与抵达信息使用同一套克制语言。" } },
       { title: { en: "No real booking", zh: "非真实预订" }, body: { en: "The experience demonstrates service logic and does not sell or reserve transport.", zh: "该体验仅演示服务逻辑，不出售或预留真实运输。" } },
@@ -43,7 +43,7 @@ export const explorePages: SectionPage[] = [
     title: { en: "Lunar Station Bravo", zh: "月球站 Bravo" },
     summary: { en: "A conceptual arrival node connecting orientation, local mobility, habitat access, research, and logistics.", zh: "连接抵达导向、本地移动、居住入口、科研与物流的概念节点。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/lunar-arrival-orientation.png", alt: "Conceptual lunar arrival hall" },
+    image: { src: "/assets/lunar-arrival-orientation.webp", alt: { en: "Conceptual lunar arrival hall", zh: "概念月球抵达大厅" } },
     points: [
       { title: { en: "Arrival is a handover", zh: "抵达即交接" }, body: { en: "Transit status gives way to local access, orientation, and support services.", zh: "运输状态在此交接为本地通行、方向引导与支持服务。" } },
       { title: { en: "Scale through people", zh: "以人为尺度" }, body: { en: "People appear as scale references, not heroic symbols.", zh: "人物只作为尺度参照，而非英雄化视觉中心。" } },
@@ -56,7 +56,7 @@ export const explorePages: SectionPage[] = [
     title: { en: "Habitat Life", zh: "月球居住生活" },
     summary: { en: "A restrained look at daily living systems for long-duration lunar work and residence.", zh: "以克制视角呈现长期月球工作与居住所需的日常系统。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/lunar-habitat-residential-module-v2.png", alt: "Conceptual lunar residential habitat" },
+    image: { src: "/assets/lunar-habitat-residential-module-v2.webp", alt: { en: "Conceptual lunar residential habitat", zh: "概念月球居住模块" } },
     points: [
       { title: { en: "Designed for continuity", zh: "为持续运行设计" }, body: { en: "Health, food, rest, communications, and maintenance are treated as connected systems.", zh: "健康、食物、休息、通信与维护被视为相互连接的系统。" } },
       { title: { en: "Not hospitality", zh: "不是酒店想象" }, body: { en: "The concept prioritizes clarity, repairability, and daily reliability over luxury.", zh: "概念优先考虑清晰、可维护与日常可靠，而不是奢华。" } },
@@ -69,7 +69,7 @@ export const explorePages: SectionPage[] = [
     title: { en: "Vehicles", zh: "运载与移动设备" },
     summary: { en: "Conceptual local mobility equipment for moving people, instruments, and cargo between lunar nodes.", zh: "用于在月面节点之间运送人员、仪器与货物的概念本地移动设备。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/transit-spacecraft-day.webp", nightSrc: "/assets/transit-spacecraft.png", alt: "Conceptual Earth–Moon transport vehicle" },
+    image: { src: "/assets/transit-spacecraft-day.webp", nightSrc: "/assets/transit-spacecraft.webp", alt: { en: "Conceptual Earth–Moon transport vehicle", zh: "概念地月运输飞行器" } },
     points: [
       { title: { en: "Interface before brand", zh: "接口先于品牌" }, body: { en: "AUREN coordinates route and service information without claiming ownership of every vehicle.", zh: "AUREN 协调路线与服务信息，但不声称拥有所有运载器。" } },
       { title: { en: "Physical credibility", zh: "物理可信" }, body: { en: "Imagery follows aerospace structure, material, lighting, and human-scale references.", zh: "图像遵循航天结构、材料、光照与人体尺度逻辑。" } },
@@ -97,7 +97,7 @@ export const networkPages: SectionPage[] = [
     title: { en: "Earth Gateway", zh: "地球门户" },
     summary: { en: "The conceptual coordination point between terrestrial transport, preparation, identity, and departure systems.", zh: "连接地面运输、出发准备、身份与离境系统的概念协调节点。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/terminal-ert.png", alt: "Earth Gateway terminal concept" },
+    image: { src: "/assets/terminal-ert.webp", alt: { en: "Earth Gateway terminal concept", zh: "地球门户概念场景" } },
     points: [
       { title: { en: "Role", zh: "作用" }, body: { en: "Translate multiple operators into one understandable departure sequence.", zh: "将多个运营主体的信息转换为一段可理解的出发流程。" } },
       { title: { en: "Boundary", zh: "边界" }, body: { en: "AUREN does not claim to own or operate a real terminal.", zh: "AUREN 不声称拥有或运营真实终端。" } },
@@ -110,7 +110,7 @@ export const networkPages: SectionPage[] = [
     title: { en: "Transit Corridor", zh: "地月运输走廊" },
     summary: { en: "A conceptual information corridor connecting departure, trajectory, communications, contingency, and arrival states.", zh: "连接出发、轨迹、通信、应急与抵达状态的概念信息走廊。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/earth-moon-network-concept-day.webp", nightSrc: "/assets/earth-moon-network-concept.png", alt: "Earth to Moon corridor concept" },
+    image: { src: "/assets/earth-moon-network-concept-day.webp", nightSrc: "/assets/earth-moon-network-concept.webp", alt: { en: "Earth to Moon corridor concept", zh: "地月走廊概念关系图" } },
     points: [
       { title: { en: "Shared state", zh: "共享状态" }, body: { en: "Essential route meaning remains consistent across organizations.", zh: "关键路线含义在不同组织之间保持一致。" } },
       { title: { en: "No fake telemetry", zh: "不使用假遥测" }, body: { en: "V1 shows relationships, not invented live operational data.", zh: "V1 展示系统关系，不展示编造的实时运营数据。" } },
@@ -135,7 +135,7 @@ export const networkPages: SectionPage[] = [
     title: { en: "Lunar Orbit", zh: "月球轨道" },
     summary: { en: "The handover layer between cislunar navigation, orbital observation, descent planning, and surface access.", zh: "连接地月导航、轨道观测、下降规划与月面进入的交接层。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/lunar-orbit-handover-day.webp", nightSrc: "/assets/lunar-orbit-handover-night.webp", alt: "Conceptual lunar orbital handover paths" },
+    image: { src: "/assets/lunar-orbit-handover-day.webp", nightSrc: "/assets/lunar-orbit-handover-night.webp", alt: { en: "Conceptual lunar orbital handover paths", zh: "概念月球轨道交接路径" } },
     points: [
       { title: { en: "Observation", zh: "观测" }, body: { en: "Confirmed orbital missions remain separate from AUREN service concepts.", zh: "已确认的在轨任务与 AUREN 服务概念保持明确区分。" } },
       { title: { en: "Handover", zh: "交接" }, body: { en: "Route context must persist when control and service responsibility changes.", zh: "当控制权与服务责任变化时，路线背景必须保持连续。" } },
@@ -148,7 +148,7 @@ export const networkPages: SectionPage[] = [
     title: { en: "Lunar Station Bravo", zh: "月球站 Bravo" },
     summary: { en: "AUREN’s conceptual lunar arrival node for studying service coordination on the surface.", zh: "AUREN 用于研究月面服务协同的概念抵达节点。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/lunar-station.png", alt: "Conceptual lunar station exterior" },
+    image: { src: "/assets/lunar-station.webp", alt: { en: "Conceptual lunar station exterior", zh: "概念月球站外部场景" } },
     points: [
       { title: { en: "Service connection", zh: "服务连接" }, body: { en: "Arrival, access, habitat, research, health, and logistics meet here.", zh: "抵达、通行、居住、科研、健康与物流在此连接。" } },
       { title: { en: "Prototype only", zh: "仅限原型" }, body: { en: "Bravo is a design reference and not a real lunar base.", zh: "Bravo 是设计参照，不是真实月球基地。" } },
@@ -254,7 +254,7 @@ export const companyPages: SectionPage[] = [
     title: { en: "Movement without boundaries.", zh: "跨越边界，无远弗届。" },
     summary: { en: "Moon White, graphite, titanium, restrained orbit blue, industrial geometry, and editorial precision form the AUREN visual system.", zh: "Moon White、石墨黑、钛灰、克制的轨道蓝、工业几何与编辑式精密共同构成 AUREN 视觉系统。" },
     status: "CONCEPTUAL",
-    image: { src: "/assets/brand-book-cover.png", nightSrc: "/assets/brand-book-cover-night.png", alt: "AUREN brand book cover" },
+    image: { src: "/assets/brand-book-cover.webp", nightSrc: "/assets/brand-book-cover-night.webp", alt: { en: "AUREN brand book cover", zh: "AUREN 品牌手册封面" } },
     points: [
       { title: { en: "Wordmark first", zh: "字标优先" }, body: { en: "The AUREN wordmark remains the primary brand mark across public surfaces.", zh: "AUREN 字标始终是公共界面的主要品牌标识。" } },
       { title: { en: "System before decoration", zh: "系统先于装饰" }, body: { en: "Typography, spacing, material, imagery, and motion must clarify hierarchy and continuity before expressing style.", zh: "字体、间距、材料、图像与动效必须先澄清层级与连续性，再表达风格。" } },

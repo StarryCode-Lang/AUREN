@@ -34,7 +34,7 @@ export default function MyAurenPage() {
   const { lang } = useLang();
   const content = copy[lang];
   return (
-    <main className="page my-auren-page">
+    <div className="page my-auren-page">
       <PageHeader eyebrow={lang === "zh" ? "我的 AUREN / 预留" : "MY AUREN / RESERVED"} title={content.title} />
       <div className="detail-intro" data-fade><ConceptBadge variant="conceptual" /><p className="section-lead">{content.lead}</p></div>
       <section className="editorial-points" aria-label={lang === "zh" ? "未来个人空间范围" : "Future personal space scope"}>
@@ -49,6 +49,6 @@ export default function MyAurenPage() {
         </div>
       </section>
       <Link className="text-link content-back" href="/">← {lang === "zh" ? "返回首页" : "Home"}</Link>
-    </main>
+    </div>
   );
 }

@@ -11,6 +11,7 @@ import LunarBackdrop from "@/components/motion/lunar-backdrop";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import RouteGuide from "@/components/ai/route-guide";
 import "./globals.css";
+import { activeSystem, aurenConfig } from "@/lib/auren-config";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -36,6 +37,9 @@ const languageBootstrap = `
   } catch {
     root.dataset.lang = "zh";
   }
+  window.setTimeout(() => {
+    if (root.dataset.langReady === "false") root.dataset.langReady = "true";
+  }, 1500);
 })();
 `;
 const themeBootstrap = `
@@ -56,7 +60,7 @@ const themeBootstrap = `
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "AUREN — Lunar System 1.0",
+  title: `AUREN — ${activeSystem.name}`,
   description:
     "AUREN connects exploration history, current missions, and future Earth–Moon service concepts through an immersive lunar experience.",
   openGraph: {
@@ -103,6 +107,7 @@ export default function RootLayout({
       data-motion-mode="static"
       data-theme="day"
       data-theme-mode="system"
+      data-concept-mode={aurenConfig.conceptMode ? "true" : "false"}
       suppressHydrationWarning
     >
       <head>

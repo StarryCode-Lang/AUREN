@@ -29,7 +29,7 @@ export default function RouteGuide() {
   const current = route.steps.findIndex((step) => step.href === pathname);
   const nextIndex = current >= 0 ? current + 1 : 0;
   const next = route.steps[nextIndex];
-  const complete = current === route.steps.length - 1;
+  const currentStep = current >= 0 ? route.steps[current] : null;
 
   const dismiss = () => {
     const url = new URL(window.location.href);
@@ -43,9 +43,9 @@ export default function RouteGuide() {
     <aside className="route-guide" aria-label={lang === "zh" ? "推荐浏览路线" : "Recommended browsing route"}>
       <div>
         <span className="eyebrow">{lang === "zh" ? "推荐浏览路线" : "RECOMMENDED ROUTE"}</span>
-        <strong>{complete ? (lang === "zh" ? "路线完成" : "Route complete") : `${Math.max(current + 1, 0)} / ${route.steps.length}`}</strong>
+        <strong>{`${Math.max(current + 1, 0)} / ${route.steps.length}`}</strong>
       </div>
-      {next ? <Link href={routeHref(next.href, lang, intent)}>{lang === "zh" ? "下一步" : "Next"} · {next.label} <span aria-hidden="true">→</span></Link> : <Link href={`/?lang=${lang === "zh" ? "zh-CN" : "en"}`}>{lang === "zh" ? "返回首页并调整" : "Return home and adjust"} <span aria-hidden="true">→</span></Link>}
+      {next ? <Link href={routeHref(next.href, lang, intent)}>{lang === "zh" ? "下一步" : "Next"} · {next.label} <span aria-hidden="true">→</span></Link> : currentStep ? <span>{lang === "zh" ? "当前" : "Current"} · {currentStep.label}</span> : <Link href={`/?lang=${lang === "zh" ? "zh-CN" : "en"}`}>{lang === "zh" ? "返回首页并调整" : "Return home and adjust"} <span aria-hidden="true">→</span></Link>}
       <button type="button" onClick={dismiss} aria-label={lang === "zh" ? "关闭推荐路线" : "Dismiss recommended route"}>×</button>
     </aside>
   );

@@ -21,13 +21,13 @@ export default function LegacyRedirect({ href }: { href: string }) {
   }, [href, lang]);
 
   return (
-    <main className="page legacy-redirect">
+    <div className="page legacy-redirect">
       <p className="eyebrow">{t(lang, "legacy.eyebrow")}</p>
       <h1 className="page-h1">{t(lang, "legacy.title")}</h1>
       <p className="section-lead">{t(lang, "legacy.body")}</p>
       <Link href={target} className="text-link">
         {t(lang, "legacy.continue")} →
       </Link>
-    </main>
+    </div>
   );
 }

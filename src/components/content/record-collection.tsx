@@ -4,7 +4,7 @@ import Link from "@/components/ui/static-link";
 import StatusBadge from "@/components/sections/status-badge";
 import PageHeader from "@/components/sections/page-header";
 import { useLang } from "@/hooks/use-lang";
-import { localize, type RecordEntry } from "@/lib/content";
+import { localize, localizeStatus, type RecordEntry } from "@/lib/content";
 
 export default function RecordCollection({ records, kind }: { records: RecordEntry[]; kind: "archive" | "missions" }) {
   const { lang } = useLang();
@@ -12,7 +12,7 @@ export default function RecordCollection({ records, kind }: { records: RecordEnt
   const base = archive ? "/explore/archive" : "/explore/missions";
 
   return (
-    <main className="page content-collection">
+    <div className="page content-collection">
       <PageHeader
         eyebrow={archive ? "ARCHIVED RECORDS" : "MISSION TRACKING"}
         title={lang === "zh" ? (archive ? "探索档案" : "任务跟进") : (archive ? "Exploration Archive" : "Mission Tracking")}
@@ -29,7 +29,7 @@ export default function RecordCollection({ records, kind }: { records: RecordEnt
             <span className="content-record-index">{String(index + 1).padStart(2, "0")}</span>
             <span>
               <strong>{localize(record.title, lang)}</strong>
-              <small>{record.status}{record.secondaryStatus ? ` / ${record.secondaryStatus}` : ""}</small>
+              <small>{localizeStatus(record.status, lang)}{record.secondaryStatus ? ` / ${localizeStatus(record.secondaryStatus, lang)}` : ""}</small>
               <small>{localize(record.organization, lang)} · {localize(record.period, lang)} · {lang === "zh" ? "审核" : "Reviewed"} {record.reviewedAt}</small>
               <span>{localize(record.summary, lang)}</span>
             </span>
@@ -37,6 +37,6 @@ export default function RecordCollection({ records, kind }: { records: RecordEnt
           </Link>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

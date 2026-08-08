@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
     "build": "next build && node scripts/prepare-static.mjs",
-    "start": "next start -H 127.0.0.1"
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run build"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

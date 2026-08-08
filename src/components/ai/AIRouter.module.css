@@ -27,7 +27,7 @@
 .input {
   display: block;
   width: 100%;
-  padding: 12px 0 8px;
+  padding: 12px 92px 8px 0;
   border: none;
   border-bottom: 1px solid var(--hairline, #c8c8c8);
   background: transparent;
@@ -37,6 +37,27 @@
   color: var(--graphite, #1c1c1e);
   outline: none;
   transition: border-color 0.2s;
+}
+
+.submit {
+  position: absolute;
+  right: 0;
+  bottom: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--orbit-blue, #1a3a5c);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.submit:hover,
+.submit:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .input::placeholder {

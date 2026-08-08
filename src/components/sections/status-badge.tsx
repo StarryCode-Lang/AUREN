@@ -1,5 +1,9 @@
-import type { ContentStatus } from "@/lib/content";
+"use client";
 
-export default function StatusBadge({ status }: { status: ContentStatus | "EDITORIAL" | "SOURCED RECORD" }) {
-  return <span className="status-badge"><span aria-hidden="true" />{status}</span>;
+import { useLang } from "@/hooks/use-lang";
+import { localizeStatus, type DisplayStatus } from "@/lib/content";
+
+export default function StatusBadge({ status }: { status: DisplayStatus }) {
+  const { lang } = useLang();
+  return <span className="status-badge"><span aria-hidden="true" />{localizeStatus(status, lang)}</span>;
 }

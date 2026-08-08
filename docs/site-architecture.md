@@ -1,6 +1,6 @@
 # AUREN 网站内容与行为结构
 
-Updated: 2026-08-01
+Updated: 2026-08-08
 
 ## 1. 用户心智路径
 
@@ -97,9 +97,9 @@ Services 负责“未来能力概念”的轻量目录，全部保持 `CONCEPTUA
 
 | 页面 | 内容 | 下一步 |
 |---|---|---|
-| Transit | 地月运输路线预览，不是实际班次或预订 | Habitat |
-| Habitat | 居住、健康、食物、工作和导向的公共服务研究 | Identity |
-| Identity | 用户可控的身份与通行设计，不签发证件 | Logistics |
+| Transit | 地月运输路线预览，不是实际班次或预订 | Identity |
+| Identity | 用户可控的身份与通行设计，不签发证件 | Habitat |
+| Habitat | 居住、健康、食物、工作和导向的公共服务研究 | Logistics |
 | Logistics | 货运、供应和月面分发概念 | Network 概览 |
 
 Services 与 Explore 的区别：前者解释“能力如何服务用户”，后者解释“场景看起来和体验起来是什么样”。
@@ -137,7 +137,7 @@ Journal 文章可以引用 Archive 和 Mission Tracking，但不能替代结构�
 
 ### Book Transit `/journey`（V2）
 
-未来用于五阶段旅程与预订操作。V1 只保留不涉及账户、支付或现实预订的概念预览，不继续开发操作流程、CRUD 或用户状态。
+未来用于五阶段旅程与预订操作。顶层模型固定为 `Prepare → Depart → Transit → Arrive → Live`；身份、健康、行李和通行属于阶段内子步骤，不另建相互冲突的旅程。V1 只保留不涉及账户、支付或现实预订的概念预览，不继续开发操作流程、CRUD 或用户状态。
 
 ### My AUREN `/my-auren`（V2）
 

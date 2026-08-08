@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useCallback, useEffect, useMemo, useRef, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { useLang } from "@/hooks/use-lang";
 import { t } from "@/lib/i18n";
 import { matchIntent, buildRoute, type Intent } from "@/lib/router";
@@ -14,9 +13,6 @@ type Phase = "idle" | "processing" | "confirm";
 const QUICK_CHIP_KEYS = [
   "ai.quick1",
   "ai.quick2",
-  "ai.quick3",
-  "ai.quick4",
-  "ai.quick5",
   "ai.quick6",
 ] as const;
 
@@ -33,8 +29,8 @@ function withRouteState(href: string, lang: "en" | "zh", intent: Intent) {
 export default function AIRouter() {
   const { lang } = useLang();
   const motionMode = useMotionMode();
-  const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const processingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [phase, setPhase] = useState<Phase>("idle");
   const [inputValue, setInputValue] = useState("");
@@ -51,6 +47,10 @@ export default function AIRouter() {
     }
   }, []);
 
+  useEffect(() => () => {
+    if (processingTimerRef.current) clearTimeout(processingTimerRef.current);
+  }, []);
+
   // Persist only the intent and destination. The user's original text never
   // leaves component state or enters browser history.
   useEffect(() => {
@@ -59,7 +59,7 @@ export default function AIRouter() {
       url.searchParams.set("lang", lang === "zh" ? "zh-CN" : "en");
       url.searchParams.set("intent", intent);
       url.searchParams.set("route", route.steps[0]?.href ?? SITE_ROUTES.explore);
-      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
     }
   }, [intent, lang, phase, route.steps]);
 
@@ -70,13 +70,13 @@ export default function AIRouter() {
       setInputValue(trimmed);
       setPhase("processing");
 
-      // 300-800ms simulated processing
-      const delay = 300 + Math.random() * 500;
-      setTimeout(() => {
+      if (processingTimerRef.current) clearTimeout(processingTimerRef.current);
+      processingTimerRef.current = setTimeout(() => {
         const matched = matchIntent(trimmed);
         setIntent(matched);
         setPhase("confirm");
-      }, delay);
+        processingTimerRef.current = null;
+      }, 420);
     },
     [],
   );
@@ -107,21 +107,21 @@ export default function AIRouter() {
 
   const handleStart = useCallback(() => {
     if (route.steps.length > 0) {
-      router.push(withRouteState(route.steps[0].href, lang, intent));
+      window.location.assign(withRouteState(route.steps[0].href, lang, intent));
     }
-  }, [intent, lang, route.steps, router]);
+  }, [intent, lang, route.steps]);
 
   const handleSkipTo = useCallback(
     (href: string) => {
-      router.push(withRouteState(href, lang, intent));
+      window.location.assign(withRouteState(href, lang, intent));
     },
-    [intent, lang, router],
+    [intent, lang],
   );
 
   const handleViewResult = useCallback(() => {
     const destination = route.steps[route.steps.length - 1]?.href;
-    if (destination) router.push(withRouteState(destination, lang, intent));
-  }, [intent, lang, route.steps, router]);
+    if (destination) window.location.assign(withRouteState(destination, lang, intent));
+  }, [intent, lang, route.steps]);
 
   const intentKeys: Record<Intent, string> = {
     travel: "ai.intent.travel",
@@ -151,6 +151,9 @@ export default function AIRouter() {
               autoComplete="off"
               spellCheck={false}
             />
+            <button className={styles.submit} type="submit">
+              {t(lang, "ai.submit")} <span aria-hidden="true">→</span>
+            </button>
           </form>
           <div className={styles.chipSet}>
             {QUICK_CHIP_KEYS.map((key) => (
@@ -191,14 +194,9 @@ export default function AIRouter() {
                   <li key={step.href} className={styles.stepItem}>
                     <span className={styles.stepNum}>{i + 1}</span>
                     <span className={styles.stepLabel}>{step.label}</span>
-                    <button
-                      className={styles.actionBtn}
-                      onClick={() => handleSkipTo(step.href)}
-                      type="button"
-                    >
-                      {t(lang, "ai.openStep")}
-                      <span className={styles.actionArrow}>→</span>
-                    </button>
+                    {route.steps.length > 1 ? <button className={styles.actionBtn} onClick={() => handleSkipTo(step.href)} type="button">
+                      {t(lang, "ai.openStep")}<span className={styles.actionArrow}>→</span>
+                    </button> : null}
                   </li>
                 ))}
               </ol>
@@ -212,10 +210,10 @@ export default function AIRouter() {
                   {t(lang, "ai.start")}
                   <span className={styles.actionArrow}>→</span>
                 </button>
-                <button className={styles.actionBtn} onClick={handleViewResult} type="button">
+                {route.steps.length > 1 ? <button className={styles.actionBtn} onClick={handleViewResult} type="button">
                   {t(lang, "ai.viewResult")}
                   <span className={styles.actionArrow}>→</span>
-                </button>
+                </button> : null}
                 <button className={styles.actionBtn} onClick={handleAdjust} type="button">
                   {t(lang, "ai.adjust")}
                 </button>

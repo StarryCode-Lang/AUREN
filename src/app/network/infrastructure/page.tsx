@@ -40,7 +40,7 @@ export default function NetworkInfrastructurePage() {
   const { lang } = useLang();
   const content = copy[lang];
   return (
-    <main className="page infrastructure-page">
+    <div className="page infrastructure-page">
       <PageHeader eyebrow={lang === "zh" ? "网络 / 横向支撑层" : "NETWORK / HORIZONTAL LAYER"} title={content.title} />
       <div className="detail-intro" data-fade><ConceptBadge variant="conceptual" /><p className="section-lead">{content.lead}</p></div>
       <section className="infrastructure-layers" aria-label={lang === "zh" ? "基础设施层" : "Infrastructure layers"}>
@@ -58,6 +58,6 @@ export default function NetworkInfrastructurePage() {
         </div>
       </section>
       <Link className="text-link content-back" href="/network">← {lang === "zh" ? "返回网络" : "Network"}</Link>
-    </main>
+    </div>
   );
 }

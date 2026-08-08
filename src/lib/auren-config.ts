@@ -47,3 +47,13 @@ export const aurenConfig: AurenConfig = {
     },
   ],
 };
+
+const resolvedActiveSystem = aurenConfig.systems.find(
+  (system) => system.id === aurenConfig.activeSystem && system.enabled,
+);
+
+if (!resolvedActiveSystem) {
+  throw new Error(`AUREN active system is not enabled: ${aurenConfig.activeSystem}`);
+}
+
+export const activeSystem = resolvedActiveSystem;

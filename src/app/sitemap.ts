@@ -6,21 +6,20 @@ import { SITE_ROUTES } from "@/lib/site-map";
 export const dynamic = "force-static";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://auren-foundation-demo.roberfan.chatgpt.site";
+const releaseDate = "2026-08-08";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = new Set<string>([
-    ...Object.values(SITE_ROUTES),
-    ...archiveRecords.map((record) => `${SITE_ROUTES.archive}/${record.slug}`),
-    ...missionRecords.map((record) => `${SITE_ROUTES.missions}/${record.slug}`),
-    ...journalEntries.map((entry) => `${SITE_ROUTES.journal}/${entry.slug}`),
-    ...explorePages.map((page) => `${SITE_ROUTES.explore}/${page.slug}`),
-    ...networkPages.map((page) => `${SITE_ROUTES.network}/${page.slug}`),
-    ...companyPages.map((page) => `${SITE_ROUTES.company}/${page.slug}`),
-  ]);
+  const datedPaths = new Map<string, string>(Object.values(SITE_ROUTES).map((path) => [path, releaseDate]));
+  archiveRecords.forEach((record) => datedPaths.set(`${SITE_ROUTES.archive}/${record.slug}`, record.reviewedAt));
+  missionRecords.forEach((record) => datedPaths.set(`${SITE_ROUTES.missions}/${record.slug}`, record.reviewedAt));
+  journalEntries.forEach((entry) => datedPaths.set(`${SITE_ROUTES.journal}/${entry.slug}`, entry.reviewedAt));
+  explorePages.forEach((page) => datedPaths.set(`${SITE_ROUTES.explore}/${page.slug}`, releaseDate));
+  networkPages.forEach((page) => datedPaths.set(`${SITE_ROUTES.network}/${page.slug}`, releaseDate));
+  companyPages.forEach((page) => datedPaths.set(`${SITE_ROUTES.company}/${page.slug}`, releaseDate));
 
-  return [...paths].map((path) => ({
+  return [...datedPaths].map(([path, lastModified]) => ({
     url: new URL(path, siteUrl).toString(),
-    lastModified: new Date(),
+    lastModified: new Date(lastModified),
     alternates: {
       languages: {
         "zh-CN": new URL(`${path}?lang=zh-CN`, siteUrl).toString(),

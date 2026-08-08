@@ -9,6 +9,7 @@ import { t } from "@/lib/i18n";
 import { localize } from "@/lib/content";
 import { explorePages } from "@/lib/section-pages";
 import { SITE_ROUTES } from "@/lib/site-map";
+import { aurenConfig } from "@/lib/auren-config";
 
 export default function ExplorePage() {
   const { lang } = useLang();
@@ -16,7 +17,7 @@ export default function ExplorePage() {
   const experiences = explorePages.filter((item) => item.slug !== "future-destinations");
 
   return (
-    <main className="page explore-page">
+    <div className="page explore-page">
       <PageHeader eyebrow={t(lang, "explore.eyebrow")} title={t(lang, "explore.title")} />
 
       <section className="explore-intro" data-fade>
@@ -26,7 +27,7 @@ export default function ExplorePage() {
           <p className="section-boundary-note">{lang === "zh" ? "这里回答“一个人会看到和经历什么”。服务能力请进入服务，接口与节点关系请进入网络。" : "This section answers what a person would see and experience. For service capabilities use Services; for interfaces and node relationships use Network."}</p>
         </div>
         <div className="explore-intro-media" data-media-reveal>
-          <AssetImage src="/assets/lunar-arrival-orientation.png" alt="A human-scale conceptual lunar arrival hall" fill sizes="(max-width: 800px) 100vw, 48vw" loading="eager" />
+          <AssetImage src="/assets/lunar-arrival-orientation.webp" alt="A human-scale conceptual lunar arrival hall" fill sizes="(max-width: 800px) 100vw, 48vw" loading="eager" />
         </div>
       </section>
 
@@ -42,7 +43,7 @@ export default function ExplorePage() {
                 <span className="text-link">{lang === "zh" ? "进入体验" : "Enter experience"} <span aria-hidden="true">→</span></span>
               </div>
               <div className="explore-row-media" data-media-reveal>
-                <AssetImage src={item.image!.src} nightSrc={item.image!.nightSrc} alt={item.image!.alt} fill sizes="(max-width: 800px) 100vw, 42vw" />
+                <AssetImage src={item.image!.src} nightSrc={item.image!.nightSrc} alt={localize(item.image!.alt, lang)} fill sizes="(max-width: 800px) 100vw, 42vw" />
               </div>
             </Link>
           ))}
@@ -68,10 +69,10 @@ export default function ExplorePage() {
           <h2>{lang === "zh" ? "将过去与进行中的探索，放在清楚的时间层中" : "Keep past and ongoing exploration in clear time layers"}</h2>
         </div>
         <div className="explore-record-links">
-          <Link href={SITE_ROUTES.archive} prefetch={false}><strong>{t(lang, "explore.archive.title")}</strong><span>{t(lang, "explore.archive.body")}</span><b aria-hidden="true">→</b></Link>
-          <Link href={SITE_ROUTES.missions} prefetch={false}><strong>{t(lang, "explore.missions.title")}</strong><span>{t(lang, "explore.missions.body")}</span><b aria-hidden="true">→</b></Link>
+          {aurenConfig.enableArchive ? <Link href={SITE_ROUTES.archive} prefetch={false}><strong>{t(lang, "explore.archive.title")}</strong><span>{t(lang, "explore.archive.body")}</span><b aria-hidden="true">→</b></Link> : null}
+          {aurenConfig.enableMissionTracking ? <Link href={SITE_ROUTES.missions} prefetch={false}><strong>{t(lang, "explore.missions.title")}</strong><span>{t(lang, "explore.missions.body")}</span><b aria-hidden="true">→</b></Link> : null}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

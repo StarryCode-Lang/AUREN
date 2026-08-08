@@ -21,7 +21,7 @@ export default function CompanyOverview() {
   ];
 
   return (
-    <main className="page">
+    <div className="page">
       <div className="company-brand-intro" data-fade>
         <BrandMark kind="symbol" label={lang === "zh" ? "AUREN 图形标识" : "AUREN symbol mark"} />
       </div>
@@ -73,8 +73,8 @@ export default function CompanyOverview() {
         <div style={{ display: "flex", gap: 48, alignItems: "flex-start", flexWrap: "wrap" }}>
           <div style={{ flex: "0 0 320px", maxWidth: 400 }}>
             <AssetImage
-              src="/assets/brand-book-cover.png"
-              nightSrc="/assets/brand-book-cover-night.png"
+              src="/assets/brand-book-cover.webp"
+              nightSrc="/assets/brand-book-cover-night.webp"
               alt="AUREN Brand Book cover — visual identity system documentation"
               width={400}
               height={560}
@@ -107,6 +107,6 @@ export default function CompanyOverview() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
