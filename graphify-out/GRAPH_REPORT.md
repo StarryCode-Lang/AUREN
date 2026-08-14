@@ -5,12 +5,12 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 759 nodes · 1389 edges · 65 communities (55 shown, 10 thin omitted)
+- 764 nodes · 1393 edges · 63 communities (53 shown, 10 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b85c3049`
+- Built from commit: `968a0910`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,7 +24,7 @@
 - compilerOptions
 - useLang
 - 第 08 批：产品界面、响应式与可访问性精修
-- sections.ts
+- records.ts
 - domain-contracts.test.ts
 - 第 02 批：Journey 状态引擎
 - 第 05 批：First Lunar Visit 首条完整纵切
@@ -38,13 +38,13 @@
 - reducer.ts
 - AUREN Next Major Version Proposal
 - scripts
-- records.ts
+- Q: How is PLAN 02 deterministic Journey state implemented and handed to Batch 03?
 - devDependencies
 - 11. Epics
 - 14. Route / Component / Data Impact
 - 15. Development Order
 - 16. Acceptance Criteria
-- services.ts
+- service-detail.tsx
 - 5. Candidate Futures
 - 10. Scope
 - 2. Current Baseline
@@ -69,9 +69,7 @@
 - react-dom
 - typescript
 - postcss.config.mjs
-- editorial-detail.tsx
 - AUREN Lunar System 2.0 — Continuity 分批执行总索引
-- network/page.tsx
 - 范围
 
 ## God Nodes (most connected - your core abstractions)
@@ -82,9 +80,9 @@
 5. `StaticLink()` - 22 edges
 6. `compilerOptions` - 18 edges
 7. `SITE_ROUTES` - 17 edges
-8. `useMotionMode()` - 15 edges
-9. `PageHeader()` - 15 edges
-10. `reduceJourneyEvent()` - 15 edges
+8. `reduceJourneyEvent()` - 15 edges
+9. `useMotionMode()` - 15 edges
+10. `PageHeader()` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `applyCommand()` --calls--> `dispatchJourneyCommand()`  [EXTRACTED]
@@ -104,7 +102,7 @@
 ## Hyperedges (group relationships)
 - **Continuity Nine-batch Delivery Chain** — docs_plan_01_foundation_contracts_baseline_and_domain_contracts, docs_plan_02_journey_engine_deterministic_journey_state_engine, docs_plan_03_service_composition_deterministic_service_composition, docs_plan_04_local_continuity_versioned_local_continuity, docs_plan_05_vertical_slice_first_lunar_visit_vertical_slice, docs_plan_06_my_auren_my_auren_local_journey_center, docs_plan_07_unified_entry_context_unified_entry_and_context_projections, docs_plan_08_experience_refinement_continuity_interface_refinement, docs_plan_09_release_system_hardening_research_and_release [EXTRACTED 1.00]
 
-## Communities (65 total, 10 thin omitted)
+## Communities (63 total, 10 thin omitted)
 
 ### Community 0 - "AIRouter.tsx"
 Cohesion: 0.10
@@ -112,7 +110,7 @@ Nodes (20): AIRouter(), INTENTS, Phase, QUICK_CHIP_KEYS, withRouteState(), inten
 
 ### Community 1 - "layout.tsx"
 Cohesion: 0.08
-Nodes (26): inter, metadata, viewport, FadeReveal(), clamp(), LunarBackdrop(), orientToScreen(), getInitialLang() (+18 more)
+Nodes (24): inter, metadata, viewport, FadeReveal(), clamp(), LunarBackdrop(), orientToScreen(), getInitialLang() (+16 more)
 
 ### Community 2 - "第 01 批：基础基线与领域契约"
 Cohesion: 0.14
@@ -135,20 +133,20 @@ Cohesion: 0.08
 Nodes (24): DOM, DOM.Iterable, ES2020, src, compilerOptions, allowJs, allowSyntheticDefaultImports, baseUrl (+16 more)
 
 ### Community 7 - "useLang"
-Cohesion: 0.09
-Nodes (55): ExplorePage(), JournalPage(), copy, JourneyPage(), copy, MyAurenPage(), copy, NetworkInfrastructurePage() (+47 more)
+Cohesion: 0.08
+Nodes (63): ExplorePage(), JournalPage(), copy, JourneyPage(), copy, MyAurenPage(), copy, NetworkInfrastructurePage() (+55 more)
 
 ### Community 8 - "第 08 批：产品界面、响应式与可访问性精修"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (17): 1024, 1440, 390, 交接给第 09 批, 前置条件, 可访问性重点, 响应式重点, 必须完成 (+9 more)
 
-### Community 9 - "sections.ts"
-Cohesion: 0.15
-Nodes (14): CompanyDetailPage(), dynamicParams, generateMetadata(), dynamicParams, ExploreDetailPage(), generateMetadata(), dynamicParams, generateMetadata() (+6 more)
+### Community 9 - "records.ts"
+Cohesion: 0.07
+Nodes (30): CompanyDetailPage(), dynamicParams, generateMetadata(), dynamicParams, generateMetadata(), MissionDetailPage(), dynamicParams, ExploreDetailPage() (+22 more)
 
 ### Community 10 - "domain-contracts.test.ts"
-Cohesion: 0.14
-Nodes (20): CERTAINTY_VALUES, EXPERIENCE_VALUES, LIFECYCLE_VALUES, OPERATIONAL_STATUS_VALUES, OperationalStatus, projectPrimaryTruthStatus(), PROVENANCE_VALUES, SIMULATED_NON_OPERATIONAL_TRUTH (+12 more)
+Cohesion: 0.07
+Nodes (43): JOURNEY_STAGES, JourneyStage, DetailNext, detailPerspective, DetailSection, nextByDetail, SERVICE_NETWORK_DEPENDENCIES, ServiceNetworkDependency (+35 more)
 
 ### Community 11 - "第 02 批：Journey 状态引擎"
 Cohesion: 0.13
@@ -167,7 +165,7 @@ Cohesion: 0.17
 Nodes (10): allowedStatuses, catalog, catalogPath, [command = "check", ...args], gitCommit(), graphStats(), registeredRoutes(), root (+2 more)
 
 ### Community 15 - "第 07 批：统一入口与 Journey 上下文投影"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (14): AI 边界, 上下文投影边界, 交接给第 08 / 09 批, 前置条件, 必须完成, 推荐提交边界, 推荐文件边界, 明确不做 (+6 more)
 
 ### Community 16 - "Q: Complete PLAN-01-FOUNDATION-CONTRACTS.md"
@@ -183,8 +181,8 @@ Cohesion: 0.14
 Nodes (14): 交接给第 08 / 09 批, 信息架构, 前置条件, 必须完成, 推荐提交边界, 推荐文件边界, 文案边界, 明确不做 (+6 more)
 
 ### Community 20 - "reducer.ts"
-Cohesion: 0.06
-Nodes (64): JOURNEY_STAGES, JourneyStage, JOURNEY_ROUTE_IDS, JOURNEY_STAGE_IDS, JourneyRouteId, JourneyStageId, NETWORK_NODE_IDS, SCENARIO_IDS (+56 more)
+Cohesion: 0.07
+Nodes (53): createJourneyEvent(), dispatchJourneyCommand(), eventEnvelope(), DISCLOSURE_PREFERENCES, DisclosurePreference, FirstLunarVisitParameters, HANDOFF_PREFERENCES, HandoffPreference (+45 more)
 
 ### Community 21 - "AUREN Next Major Version Proposal"
 Cohesion: 0.17
@@ -194,9 +192,9 @@ Nodes (12): 12. First Vertical Slice, 17. Risks, 18. What We Deliberately Do Not
 Cohesion: 0.18
 Nodes (11): scripts, atlas:check, atlas:update, build, dev, knowledge:check, knowledge:update, test:unit (+3 more)
 
-### Community 23 - "records.ts"
-Cohesion: 0.11
-Nodes (17): dynamicParams, generateMetadata(), MissionDetailPage(), dynamic, ArchiveRecord, archiveRecords, BaseRecord, ContentSource (+9 more)
+### Community 23 - "Q: How is PLAN 02 deterministic Journey state implemented and handed to Batch 03?"
+Cohesion: 0.40
+Nodes (4): Answer, Outcome, Q: How is PLAN 02 deterministic Journey state implemented and handed to Batch 03?, Source Nodes
 
 ### Community 24 - "devDependencies"
 Cohesion: 0.22
@@ -218,9 +216,9 @@ Nodes (7): 15. Development Order, Phase 0 — Baseline and Contract, Phase 1 —
 Cohesion: 0.29
 Nodes (7): 16. Acceptance Criteria, 产品能力, 体验质量, 假设验证, 工程质量, 真实性与隐私, 连续性
 
-### Community 29 - "services.ts"
-Cohesion: 0.29
-Nodes (8): HabitatServicePage(), IdentityServicePage(), LogisticsPage(), TransitServicePage(), ServiceDetail(), getServicePage(), ServicePage, servicePages
+### Community 29 - "service-detail.tsx"
+Cohesion: 0.37
+Nodes (7): HabitatServicePage(), IdentityServicePage(), LogisticsPage(), TransitServicePage(), ServiceDetail(), getServicePage(), ServicePage
 
 ### Community 30 - "5. Candidate Futures"
 Cohesion: 0.33
@@ -282,49 +280,41 @@ Nodes (3): 19. Version After This, Following Version：Lunar System 2.x — Hand
 Cohesion: 0.17
 Nodes (12): 交接给第 04 批, 前置条件, 场景锁定, 推荐提交边界, 推荐文件边界, 有序任务, 本批结果, 演示方式 (+4 more)
 
-### Community 60 - "editorial-detail.tsx"
-Cohesion: 0.23
-Nodes (10): EditorialDetail(), DetailNext, detailPerspective, DetailSection, getDetailNext(), nextByDetail, ServiceNetworkDependency, ServiceNetworkDependencyMap (+2 more)
-
 ### Community 61 - "AUREN Lunar System 2.0 — Continuity 分批执行总索引"
 Cohesion: 0.18
 Nodes (11): 10. 完成定义, 1. 拆分结论, 2. 九批总览, 3. 依赖图, 4. 跨批次不可变约束, 5. 每批统一启动协议, 6. 每批统一收尾协议, 7. 完整需求追踪 (+3 more)
-
-### Community 62 - "network/page.tsx"
-Cohesion: 0.32
-Nodes (6): copy, NetworkPage(), SERVICE_NETWORK_DEPENDENCIES, networkPages, localize(), LocalizedText
 
 ### Community 64 - "范围"
 Cohesion: 0.67
 Nodes (3): 必须完成, 明确不做, 范围
 
 ## Knowledge Gaps
-- **369 isolated node(s):** `1. 当前项目`, `2. 当前事实来源`, `3. 当前产品范围`, `4. 工程原则`, `5. 视觉边界` (+364 more)
+- **372 isolated node(s):** `Answer`, `Outcome`, `Source Nodes`, `Answer`, `Outcome` (+367 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
 
 **Preferred sources** — corroborated by past sessions; start here.
-- `JOURNEY_STAGES` (3× useful, score=2.952212811)
-- `ContentStatus` (3× useful, score=2.952212811)
-- `servicePages` (2× useful, score=1.969514817)
-- `SITE_ROUTES` (2× useful, score=1.96391017)
+- `JOURNEY_STAGES` (4× useful, score=3.951683941)
+- `ContentStatus` (3× useful, score=2.951704982)
+- `servicePages` (2× useful, score=1.969176028)
+- `SITE_ROUTES` (2× useful, score=1.963572346)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `AUREN Next Major Version Proposal` connect `AUREN Next Major Version Proposal` to `2. Current Baseline`, `Continuity Nine-batch Execution Index`, `4. Current Product Bottleneck`, `9. User Experience`, `13. Architecture Changes`, `19. Version After This`, `11. Epics`, `14. Route / Component / Data Impact`, `15. Development Order`, `16. Acceptance Criteria`, `PLAN-EXECUTION-INDEX.md`, `5. Candidate Futures`, `10. Scope`?**
   _High betweenness centrality (0.068) - this node is a cross-community bridge._
-- **Why does `useLang()` connect `useLang` to `AIRouter.tsx`, `editorial-detail.tsx`, `services.ts`, `network/page.tsx`?**
+- **Why does `useLang()` connect `useLang` to `AIRouter.tsx`, `service-detail.tsx`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Why does `Continuity Nine-batch Execution Index` connect `Continuity Nine-batch Execution Index` to `AUREN Next Major Version Proposal`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
-- **What connects `1. 当前项目`, `2. 当前事实来源`, `3. 当前产品范围` to the rest of the system?**
-  _369 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **What connects `Answer`, `Outcome`, `Source Nodes` to the rest of the system?**
+  _372 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AIRouter.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.10420168067226891 - nodes in this community are weakly interconnected._
 - **Should `layout.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.07957957957957958 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08377896613190731 - nodes in this community are weakly interconnected._
 - **Should `第 01 批：基础基线与领域契约` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._

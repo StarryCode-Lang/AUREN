@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-14T01:55:11.303155+00:00",
+  "generated_at": "2026-08-14T01:55:36.688831+00:00",
   "nodes": {
     "docs_plan_01_foundation_contracts_baseline_and_domain_contracts": {
       "code_fingerprint": "f4d09ceced6dcc854cca3ff5a7feaa6356e780865a3b3ee8dd776cd9e6910035",
@@ -12,7 +12,7 @@
           "q": "Complete PLAN-01-FOUNDATION-CONTRACTS.md"
         }
       ],
-      "score": 0.988132636,
+      "score": 0.988125928,
       "source_file": "docs/PLAN-01-FOUNDATION-CONTRACTS.md",
       "status": "tentative",
       "uses": 1
@@ -28,7 +28,7 @@
           "q": "How is PLAN 02 deterministic Journey state implemented and handed to Batch 03?"
         }
       ],
-      "score": 0.999978959,
+      "score": 0.99997217,
       "source_file": "docs/PLAN-02-JOURNEY-ENGINE.md",
       "status": "tentative",
       "uses": 1
@@ -44,7 +44,7 @@
           "q": "How should AUREN Lunar System 2.0 Continuity be split into roughly equal single-Agent implementation batches?"
         }
       ],
-      "score": 0.987234887,
+      "score": 0.987228185,
       "source_file": "docs/PLAN.md",
       "status": "tentative",
       "uses": 1
@@ -60,7 +60,7 @@
           "q": "How should AUREN Lunar System 2.0 Continuity be split into roughly equal single-Agent implementation batches?"
         }
       ],
-      "score": 0.987234887,
+      "score": 0.987228185,
       "source_file": "docs/PLAN.md",
       "status": "tentative",
       "uses": 1
@@ -76,7 +76,7 @@
           "q": "How should AUREN Lunar System 2.0 Continuity be split into roughly equal single-Agent implementation batches?"
         }
       ],
-      "score": 0.987234887,
+      "score": 0.987228185,
       "source_file": "docs/PLAN.md",
       "status": "tentative",
       "uses": 1
@@ -107,7 +107,7 @@
           "q": "What should AUREN build as its next major version after Lunar System 1.0?"
         }
       ],
-      "score": 3.951683941,
+      "score": 3.951657114,
       "source_file": "src/content/journey.ts",
       "status": "preferred",
       "uses": 4
@@ -133,7 +133,7 @@
           "q": "What should AUREN build as its next major version after Lunar System 1.0?"
         }
       ],
-      "score": 2.951704982,
+      "score": 2.951684944,
       "source_file": "src/content/records.ts",
       "status": "preferred",
       "uses": 3
@@ -154,7 +154,7 @@
           "q": "What should AUREN build as its next major version after Lunar System 1.0?"
         }
       ],
-      "score": 1.969176028,
+      "score": 1.96916266,
       "source_file": "src/content/services.ts",
       "status": "preferred",
       "uses": 2
@@ -175,7 +175,7 @@
           "q": "What should AUREN build as its next major version after Lunar System 1.0?"
         }
       ],
-      "score": 1.963572346,
+      "score": 1.963559016,
       "source_file": "src/lib/site-map.ts",
       "status": "preferred",
       "uses": 2
