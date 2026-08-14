@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "@/components/ui/static-link";
 import { usePathname } from "next/navigation";
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { buildRoute, type Intent } from "@/lib/router";
 
 const intents: Intent[] = ["travel", "explore", "research", "cargo", "habitat", "professional", "archive", "missions"];

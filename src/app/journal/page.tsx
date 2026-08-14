@@ -1,11 +1,11 @@
 "use client";
 
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
-import PageHeader from "@/components/sections/page-header";
-import StatusBadge from "@/components/sections/status-badge";
+import PageHeader from "@/components/ui/page-header";
+import StatusBadge from "@/components/ui/status-badge";
 import Link from "@/components/ui/static-link";
-import { journalEntries, localize } from "@/lib/content";
+import { journalEntries, localize } from "@/content/records";
 
 export default function JournalPage() {
   const { lang } = useLang();

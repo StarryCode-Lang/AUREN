@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import RecordDetail from "@/components/content/record-detail";
-import { archiveRecords, getArchiveRecord } from "@/lib/content";
+import { archiveRecords, getArchiveRecord } from "@/content/records";
 
 export const dynamicParams = false;
 

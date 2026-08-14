@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useCallback, useEffect, useMemo, useRef, type FormEvent } from "react";
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 import { matchIntent, buildRoute, type Intent } from "@/lib/router";
 import { SITE_ROUTES } from "@/lib/site-map";
-import { useMotionMode } from "@/components/motion/motion-mode";
+import { useMotionMode } from "@/components/providers/motion-provider";
 import styles from "./AIRouter.module.css";
 
 type Phase = "idle" | "processing" | "confirm";

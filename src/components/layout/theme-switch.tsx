@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
-import { useMotionMode } from "@/components/motion/motion-mode";
-import { type ThemeMode, useTheme } from "@/components/theme/theme-provider";
+import { useMotionMode } from "@/components/providers/motion-provider";
+import { type ThemeMode, useTheme } from "@/components/providers/theme-provider";
 
 const MODES: ThemeMode[] = ["day", "night", "system"];
 

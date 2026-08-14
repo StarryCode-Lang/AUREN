@@ -2,16 +2,16 @@
 
 import Link from "@/components/ui/static-link";
 import { useRef } from "react";
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 import { SITE_ROUTES } from "@/lib/site-map";
 import AIRouter from "@/components/ai/AIRouter";
-import SafetyTrust from "@/components/sections/safety-trust";
-import FinalCTA from "@/components/sections/final-cta";
+import SafetyTrust from "@/components/home/safety-trust";
+import FinalCTA from "@/components/home/final-cta";
 import LunarReveal from "@/components/motion/lunar-reveal";
 import AssetImage from "@/components/ui/asset-image";
-import { localize } from "@/lib/content";
-import { JOURNEY_STAGES } from "@/lib/journey";
+import { localize } from "@/content/records";
+import { JOURNEY_STAGES } from "@/content/journey";
 import { aurenConfig } from "@/lib/auren-config";
 
 const SERVICE_HREFS = [

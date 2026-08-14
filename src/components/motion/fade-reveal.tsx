@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useMotionMode } from "@/components/motion/motion-mode";
+import { useMotionMode } from "@/components/providers/motion-provider";
 
 // Content and media reveal once when they scroll into view.
 // Uses IntersectionObserver + MutationObserver so new elements

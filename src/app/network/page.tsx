@@ -2,14 +2,15 @@
 
 import Link from "@/components/ui/static-link";
 import AssetImage from "@/components/ui/asset-image";
-import ConceptBadge from "@/components/sections/concept-badge";
-import PageHeader from "@/components/sections/page-header";
-import { useLang } from "@/hooks/use-lang";
+import ConceptBadge from "@/components/ui/concept-badge";
+import PageHeader from "@/components/ui/page-header";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 import { SITE_ROUTES } from "@/lib/site-map";
-import { localize } from "@/lib/content";
-import { networkPages } from "@/lib/section-pages";
-import { servicePages } from "@/lib/service-pages";
+import { localize } from "@/lib/domain/localized";
+import { SERVICE_NETWORK_DEPENDENCIES } from "@/content/relations";
+import { networkPages } from "@/content/sections";
+import { servicePages } from "@/content/services";
 
 const copy = {
   en: {
@@ -31,12 +32,6 @@ const copy = {
     serviceTitle: "Services depend on the network; they do not replace it",
     serviceBody: "This compact index shows where each user-facing service relies on shared nodes without repeating the service catalogue.",
     dependencyLabel: "Network dependency",
-    serviceDependencies: [
-      "Earth Gateway → Transit Corridor → Lunar Orbit",
-      "Every access and responsibility handover",
-      "Lunar Station Bravo + shared infrastructure",
-      "Transit Corridor → Lunar Station Bravo",
-    ],
   },
   zh: {
     mapTitle: "一张地月系统的概念关系图。",
@@ -57,12 +52,6 @@ const copy = {
     serviceTitle: "服务依赖网络，但不能取代网络",
     serviceBody: "这个轻量索引只说明面向用户的服务依赖哪些共享节点，不再重复服务目录。",
     dependencyLabel: "网络依赖",
-    serviceDependencies: [
-      "地球门户 → 地月运输走廊 → 月球轨道",
-      "贯穿每一次通行与责任交接",
-      "月球 Bravo 站 + 共享基础设施",
-      "地月运输走廊 → 月球 Bravo 站",
-    ],
   },
 } as const;
 
@@ -138,7 +127,7 @@ export default function NetworkPage() {
             <li key={service.slug}>
               <span>{String(index + 1).padStart(2, "0")}</span>
               <h3>{localize(service.title, lang)}</h3>
-              <p><strong>{content.dependencyLabel}</strong><br />{content.serviceDependencies[index]}</p>
+              <p><strong>{content.dependencyLabel}</strong><br />{localize(SERVICE_NETWORK_DEPENDENCIES[service.slug].description, lang)}</p>
             </li>
           ))}
         </ol>

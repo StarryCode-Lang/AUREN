@@ -1,6 +1,6 @@
 "use client";
 
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 import BrandMark from "@/components/ui/brand-mark";
 

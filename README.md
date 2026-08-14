@@ -1,37 +1,80 @@
 # AUREN
 
-AUREN 是一个连接探索档案、当前任务与未来跨世界服务的公共基础设施原型。当前产品范围是 `Lunar System 1.0`：以地月系统为核心的双语、响应式、概念型前端体验。
+AUREN 是一个连接探索档案、当前任务与未来跨世界服务概念的公共基础设施原型。当前产品为 `Lunar System 1.0`：以地月系统为主题的双语、响应式、概念型前端体验。
+
+## 当前能力
+
+- Moon White / Orbital Night 主题
+- 中文与英文界面
+- 首页 AI 规则路由入口
+- Explore、Services、Network、Company、Journal、Journey 和 My AUREN
+- 探索档案与当前任务记录
+- 桌面、平板和移动端适配
+- Reduced Motion 与静态降级
+- OpenAI Sites 静态发布
+
+网站不提供真实预订、支付、账户、身份认证、健康数据处理、地月运输、月球居住或物流服务。未来服务页面均属于概念或模拟体验。
 
 ## 开发
 
 ```text
 npm run dev
+npm run typecheck
 npm run build
+npm run verify
 ```
 
-生产构建由 `scripts/prepare-static.mjs` 整理为 Sites 所需的 `dist/` 包装。`.openai/hosting.json` 绑定现有 AUREN Foundation Demo，不要创建新的 Sites 项目。
+生产构建由 `scripts/prepare-static.mjs` 整理为 Sites 使用的 `dist/` 包装。`.openai/hosting.json` 已绑定现有 AUREN Foundation Demo。
 
 ## 目录职责
 
 ```text
-design/                 唯一设计与产品标准；原型和视觉参考仅供对照
-public/assets/          网站运行时实际使用或保留的正式视觉素材
-scripts/                构建与托管准备脚本
-src/app/                Next.js 页面、路由与全局样式
-src/components/         按内容、布局、动效、主题和 UI 分类的共享组件
-src/content/            未来内容包的扩展约定
-src/hooks/              跨页面 React hooks
-src/lib/                路由、配置、内容模型、国际化与动效基础设施
-.agents/                项目本地 GSAP 开发规范，不进入生产包
-.openai/                Sites 托管配置
+design/visual-references/  保留的视觉语言参考，不是产品需求文档
+docs/project-atlas/        项目语义、功能状态与开发进度索引
+graphify-out/              自动生成的代码关系图与查询记忆
+public/assets/             网站运行时视觉素材
+scripts/                   构建与托管准备脚本
+src/app/                   Next.js 页面、路由与全局样式
+src/components/            页面组件、布局、全局 Provider、动效和 UI 原语
+src/content/               记录、栏目、服务、Journey 与页面关系内容
+src/lib/                   系统配置、国际化、路由和动效基础设施
+.agents/                   项目本地 GSAP 开发规范
+.codex/                    项目本地 Graphify Skill 与 Hook
+.openai/                   Sites 托管配置
 ```
 
-`.next/`、`out/` 和 `dist/` 都是可重新生成的构建目录，不属于源代码。`node_modules/` 是本地依赖，不纳入 Git。
+`.next/`、`out/` 和 `dist/` 是可重新生成的构建目录，不属于源代码。`node_modules/` 是本地依赖，不纳入 Git。
 
-## 内容入口
+## 当前事实来源
 
-完整页面职责、入口与出口见 [design/standards/IA.md](design/standards/IA.md)。内容与现实边界见 [design/standards/CONTENT.md](design/standards/CONTENT.md)，动效与发布约束见 [design/standards/MOTION.md](design/standards/MOTION.md) 和 [design/standards/TECH.md](design/standards/TECH.md)。
+- 项目范围与开发约束：[AGENTS.md](AGENTS.md)
+- 系统配置：`src/lib/auren-config.ts`
+- 页面路由：`src/lib/site-map.ts`
+- 探索与任务内容：`src/content/records.ts`
+- 双语界面文案：`src/lib/i18n.ts`
+- 服务内容：`src/content/services.ts`
+- 页面关系：`src/content/relations.ts`
 
-## 扩展边界
+`design/` 不再保存产品标准或 HTML 原型，只保留视觉参考图片。新增需求以用户最新明确指令和当前实现为准。
 
-当前系统注册在 `src/lib/auren-config.ts` 的 `systems` 列表中。未来增加其他天体系统时，应先注册系统与独立 `basePath`，再提供该系统自己的 Explore、Services 与 Network 内容；Company、Journal、语言、主题和信任原则继续作为共享层。未启用系统不得出现在导航中。
+## 项目知识索引
+
+Project Atlas 位于 `docs/project-atlas/`，记录功能语义、状态、事实入口和任务进度；Graphify 位于 `graphify-out/`，自动生成导入、调用和影响关系。开始与结束每个任务时遵循 [Atlas 协议](docs/project-atlas/README.md)。
+
+```text
+npm run atlas:update
+npm run knowledge:update
+npm run knowledge:check
+```
+
+## 发布
+
+发布前运行 `npm run verify`，确认静态页面生成成功，并检查：
+
+```text
+dist/client
+dist/server/index.js
+dist/.openai/hosting.json
+```
+
+Sites 版本必须使用已经推送到项目源仓库的完整 commit SHA。

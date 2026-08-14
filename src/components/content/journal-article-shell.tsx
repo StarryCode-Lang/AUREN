@@ -2,10 +2,10 @@
 
 import type { ReactNode } from "react";
 import Link from "@/components/ui/static-link";
-import PageHeader from "@/components/sections/page-header";
-import StatusBadge from "@/components/sections/status-badge";
-import { useLang } from "@/hooks/use-lang";
-import { getJournalEntry, localize } from "@/lib/content";
+import PageHeader from "@/components/ui/page-header";
+import StatusBadge from "@/components/ui/status-badge";
+import { useLang } from "@/components/providers/language-provider";
+import { getJournalEntry, localize } from "@/content/records";
 
 export default function JournalArticleShell({ slug, children }: { slug: string; children: ReactNode }) {
   const { lang } = useLang();

@@ -2,11 +2,11 @@
 
 import Link from "@/components/ui/static-link";
 import AssetImage from "@/components/ui/asset-image";
-import ConceptBadge from "@/components/sections/concept-badge";
-import PageHeader from "@/components/sections/page-header";
-import { useLang } from "@/hooks/use-lang";
-import { localize } from "@/lib/content";
-import { JOURNEY_STAGES } from "@/lib/journey";
+import ConceptBadge from "@/components/ui/concept-badge";
+import PageHeader from "@/components/ui/page-header";
+import { useLang } from "@/components/providers/language-provider";
+import { localize } from "@/content/records";
+import { JOURNEY_STAGES } from "@/content/journey";
 
 const copy = {
   en: {

@@ -2,7 +2,7 @@
 
 import Image, { type ImageProps } from "next/image";
 import { useEffect, useState } from "react";
-import { useTheme } from "@/components/theme/theme-provider";
+import { useTheme } from "@/components/providers/theme-provider";
 
 type AssetImageProps = ImageProps & {
   nightSrc?: ImageProps["src"];

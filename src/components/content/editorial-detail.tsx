@@ -2,12 +2,12 @@
 
 import Link from "@/components/ui/static-link";
 import AssetImage from "@/components/ui/asset-image";
-import StatusBadge from "@/components/sections/status-badge";
-import PageHeader from "@/components/sections/page-header";
-import { useLang } from "@/hooks/use-lang";
-import { localize } from "@/lib/content";
-import type { SectionPage } from "@/lib/section-pages";
-import { detailPerspective, getDetailNext, type DetailSection } from "@/lib/site-relations";
+import StatusBadge from "@/components/ui/status-badge";
+import PageHeader from "@/components/ui/page-header";
+import { useLang } from "@/components/providers/language-provider";
+import { localize } from "@/content/records";
+import type { SectionPage } from "@/content/sections";
+import { detailPerspective, getDetailNext, type DetailSection } from "@/content/relations";
 import BrandMark from "@/components/ui/brand-mark";
 
 export default function EditorialDetail({ page, backHref, backLabel, section }: {

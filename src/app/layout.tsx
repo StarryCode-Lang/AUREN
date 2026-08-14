@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { LangProvider } from "@/hooks/use-lang";
+import { LangProvider } from "@/components/providers/language-provider";
 import Nav from "@/components/layout/nav";
 import Footer from "@/components/layout/footer";
 import SkipLink from "@/components/layout/skip-link";
 import FadeReveal from "@/components/motion/fade-reveal";
 import PageTransition from "@/components/motion/page-transition";
-import { MotionModeProvider } from "@/components/motion/motion-mode";
+import { MotionModeProvider } from "@/components/providers/motion-provider";
 import LunarBackdrop from "@/components/motion/lunar-backdrop";
-import { ThemeProvider } from "@/components/theme/theme-provider";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import RouteGuide from "@/components/ai/route-guide";
 import "./globals.css";
 import { activeSystem, aurenConfig } from "@/lib/auren-config";

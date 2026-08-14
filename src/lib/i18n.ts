@@ -199,7 +199,7 @@ export const DICT: Record<string, Record<Lang, string>> = {
   "final.secondary":        { en: "Explore the Network",                  zh: "探索网络" },
   "final.tertiary":         { en: "Discover AUREN",                       zh: "了解 AUREN" },
 
-  // ── Homepage rewrite (HOME_PRD §3) ──
+  // ── Homepage content ──
   "home.hero.kicker":        { en: "LUNAR SYSTEM / VERSION 1.0",              zh: "月球系统 / 版本 1.0" },
   "home.definition.eyebrow": { en: "AUREN DEFINITION",                        zh: "AUREN 定义" },
   "home.definition.title":  { en: "From the record of exploration to the service of what comes next",

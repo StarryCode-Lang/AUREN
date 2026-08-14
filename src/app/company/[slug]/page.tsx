@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import EditorialDetail from "@/components/content/editorial-detail";
-import { companyPages, getSectionPage } from "@/lib/section-pages";
+import { companyPages, getSectionPage } from "@/content/sections";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return companyPages.map(({ slug }) => ({ slug })); }

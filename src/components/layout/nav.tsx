@@ -4,13 +4,13 @@ import Link from "@/components/ui/static-link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 import { PRIMARY_NAV, SITE_ROUTES } from "@/lib/site-map";
 import LangSwitch from "@/components/layout/lang-switch";
 import ThemeSwitch from "@/components/layout/theme-switch";
 import SpatialMotionSwitch from "@/components/motion/spatial-motion-switch";
-import { useMotionMode } from "@/components/motion/motion-mode";
+import { useMotionMode } from "@/components/providers/motion-provider";
 import BrandMark from "@/components/ui/brand-mark";
 
 export default function Nav() {

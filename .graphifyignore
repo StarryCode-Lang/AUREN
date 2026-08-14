@@ -1,0 +1,18 @@
+# Generated dependencies and build outputs
+node_modules/
+.next/
+out/
+dist/
+output/
+graphify-out/
+
+# Runtime media and visual inspiration are not product requirements
+public/assets/
+design/visual-references/
+
+# Tooling, local skills and repository internals
+.git/
+.codex/
+.agents/
+.openai/
+archive/

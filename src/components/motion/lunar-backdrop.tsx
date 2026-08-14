@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { useMotionMode } from "@/components/motion/motion-mode";
+import { useMotionMode } from "@/components/providers/motion-provider";
 import { ensureGsap } from "@/lib/motion/gsap";
 import {
   SPATIAL_MOTION_EVENT,

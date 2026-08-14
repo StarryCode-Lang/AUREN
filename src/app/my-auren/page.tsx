@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "@/components/ui/static-link";
-import ConceptBadge from "@/components/sections/concept-badge";
-import PageHeader from "@/components/sections/page-header";
-import { useLang } from "@/hooks/use-lang";
+import ConceptBadge from "@/components/ui/concept-badge";
+import PageHeader from "@/components/ui/page-header";
+import { useLang } from "@/components/providers/language-provider";
 
 const copy = {
   en: {

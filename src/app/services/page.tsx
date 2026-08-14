@@ -2,12 +2,12 @@
 
 import Link from "@/components/ui/static-link";
 import AssetImage from "@/components/ui/asset-image";
-import ConceptBadge from "@/components/sections/concept-badge";
-import PageHeader from "@/components/sections/page-header";
-import { useLang } from "@/hooks/use-lang";
+import ConceptBadge from "@/components/ui/concept-badge";
+import PageHeader from "@/components/ui/page-header";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
-import { localize } from "@/lib/content";
-import { servicePages } from "@/lib/service-pages";
+import { localize } from "@/content/records";
+import { servicePages } from "@/content/services";
 
 export default function ServicesPage() {
   const { lang } = useLang();

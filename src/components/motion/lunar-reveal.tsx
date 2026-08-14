@@ -3,9 +3,9 @@
 import { useRef, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import { ensureGsap } from "@/lib/motion/gsap";
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
-import { useMotionMode } from "@/components/motion/motion-mode";
+import { useMotionMode } from "@/components/providers/motion-provider";
 
 export default function LunarReveal({ scopeRef }: { scopeRef: RefObject<HTMLDivElement | null> }) {
   const root = useRef<HTMLElement>(null);

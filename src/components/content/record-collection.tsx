@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "@/components/ui/static-link";
-import StatusBadge from "@/components/sections/status-badge";
-import PageHeader from "@/components/sections/page-header";
-import { useLang } from "@/hooks/use-lang";
-import { localize, localizeStatus, type RecordEntry } from "@/lib/content";
+import StatusBadge from "@/components/ui/status-badge";
+import PageHeader from "@/components/ui/page-header";
+import { useLang } from "@/components/providers/language-provider";
+import { localize, localizeStatus, type RecordEntry } from "@/content/records";
 
 export default function RecordCollection({ records, kind }: { records: RecordEntry[]; kind: "archive" | "missions" }) {
   const { lang } = useLang();

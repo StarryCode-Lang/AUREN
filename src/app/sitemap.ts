@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { archiveRecords, journalEntries, missionRecords } from "@/lib/content";
-import { companyPages, explorePages, networkPages } from "@/lib/section-pages";
+import { archiveRecords, journalEntries, missionRecords } from "@/content/records";
+import { companyPages, explorePages, networkPages } from "@/content/sections";
 import { SITE_ROUTES } from "@/lib/site-map";
 
 export const dynamic = "force-static";

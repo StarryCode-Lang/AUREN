@@ -1,4 +1,4 @@
-import CompanyOverview from "@/components/sections/company-overview";
+import CompanyOverview from "@/components/content/company-overview";
 
 export default function CompanyPage() {
   return <CompanyOverview />;

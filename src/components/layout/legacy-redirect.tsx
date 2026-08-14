@@ -2,7 +2,7 @@
 
 import Link from "@/components/ui/static-link";
 import { useEffect, useRef } from "react";
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
 export default function LegacyRedirect({ href }: { href: string }) {

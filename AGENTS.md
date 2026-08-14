@@ -1,266 +1,134 @@
 # AUREN Agent Instructions
 
-## 1. 项目目标
+## 1. 当前项目
 
-AUREN 是一个连接人类地外探索历史、当前探测进程与未来跨世界服务的长期品牌原型。
+AUREN 是一个连接探索档案、当前任务与未来跨世界服务概念的长期品牌原型。
 
-当前开发目标不是实现完整航天服务平台，而是完成一个具有明确表达、沉浸感和高级视觉品质的 AUREN 1.0 首页 Demo。
+当前版本为 `Lunar System 1.0`，是一套基于 Next.js 的双语、响应式、概念型前端体验。它不是已经投入运营的地月运输、居住、身份、物流或基础设施平台。
 
-V1 的主题为：
+## 2. 当前事实来源
 
-- Lunar System 1.0
-- Moon White
-- 地球至月球
-- 未来服务体验原型
+开始开发前按以下顺序检查：
 
-当前版本必须明确属于概念与模拟体验，不能伪装成已经投入运营的真实地月服务。
+1. 本文件。
+2. 当前页面、组件、配置、内容模型和样式代码。
+3. `public/assets/` 中的网站运行时素材。
+4. `design/visual-references/` 中保留的视觉参考图。
+5. 现有路由、链接、响应式规则和动效实现。
 
----
+`design/visual-references/` 只提供视觉语言参考，不是产品需求、页面清单或必须逐项实现的规范。项目不再维护独立的 design 标准文档或 HTML 原型；不要从已删除文件、旧提交或历史讨论中恢复需求。
 
-## 2. 文档读取顺序
+## 3. 当前产品范围
 
-开始任何设计或开发任务前，按以下顺序读取：
+当前网站已经包含：
 
-1. `AGENTS.md`（本文件，项目根目录）
-2. `design/standards/VISION.md`
-3. `design/standards/IA.md`
-4. `design/standards/DESIGN.md`
-5. `design/standards/MOTION.md`
-6. `design/standards/HOME_PRD.md`
-7. `design/standards/CONTENT.md`
-8. `design/standards/AI_ROUTING.md`
-9. `design/standards/TECH.md`
-10. 检查 `design/visual-references/`（唯一视觉审美 UI 标准）、`design/prototypes/`（HTML 设计原型）、现有 HTML、CSS、JavaScript 和 `public/assets/` 图片素材
-11. 根据文档制定修改计划
-12. 开始实现
-13. 启动本地服务并进行浏览器验收
+- Moon White 与 Orbital Night 主题状态。
+- 中英文界面和可分享语言参数。
+- 首页品牌表达、AI 规则路由入口和主要内容区块。
+- Explore、Services、Network、Company、Journal、Journey 与 My AUREN 页面。
+- 探索档案、当前任务和未来服务概念的明确区分。
+- 桌面端、平板端和移动端布局。
+- Reduced Motion 与静态降级。
+- Sites 静态发布结构。
 
-不要跳过设计文档直接编码。
+当前版本不提供：
 
----
+- 真实地月预订、支付或运输。
+- 真实账户、身份认证或健康数据处理。
+- 真实居住、物流、医疗或救援服务。
+- 后端 AI Agent。
+- 实时任务自动更新。
+- 现实机构接入或合作声明。
 
-## 3. 文档优先级
+所有未来服务继续使用 `INTERACTIVE CONCEPT`、`SIMULATED SERVICE` 或 `CONCEPTUAL` 等明确标记。不得编造运营状态、遥测数据、合作关系或现实能力。
 
-发生冲突时按照以下优先级处理：
+## 4. 工程原则
 
-1. `design/standards/VISION.md`：品牌本体、价值与边界
-2. `design/standards/HOME_PRD.md`：当前首页的具体产品要求
-3. `design/standards/IA.md`：页面与内容之间的结构关系
-4. `design/standards/CONTENT.md`：内容、语气、真实性与命名规则
-5. `design/standards/DESIGN.md`：视觉和组件规则
-6. `design/standards/MOTION.md`：动效与性能规则
-7. `design/standards/AI_ROUTING.md`：自然语言入口与路线调度
-8. `design/standards/TECH.md`：技术实现、配置与验收
-9. 现有代码
-10. Agent 自行推断
+- 先理解现有代码和素材，再制定最小修改方案。
+- 只修改任务需要的内容，保留现有架构与视觉语言。
+- 不为展示技术能力增加复杂框架、后端或超出当前范围的功能。
+- 配置、路由、双语内容和共享组件优先集中维护。
+- 不删除视觉参考或运行素材，除非已经确认具体文件没有用途且用户明确授权。
+- 现有代码是当前实现事实；新增需求以用户最新明确指令为准。
 
-现有代码不代表正确设计。代码与文档冲突时，应修改代码，而不是忽略文档。
+## 5. 视觉边界
 
-如页面级要求与通用设计规则冲突，以页面级要求为准，但不得违反品牌使命、安全原则和真实性边界。
-
----
-
-## 4. 当前版本范围
-
-### 必须实现
-
-- Moon White 月球首屏
-- 月球局部主视觉
-- 极缓慢、可长期停留的微动态
-- 滚动时逐渐揭示月球尺度
-- 地球作为远方的小型尺度参照
-- 极简固定导航
-- 中英文结构
-- AI 自然语言服务入口原型
-- AUREN 品牌定义
-- 地月旅程概览
-- 主要服务概览
-- Network 概览
-- 安全与信任模块
-- 最终行动入口
-- 桌面端与移动端适配
-- 深浅空间状态
-- 无障碍与低性能降级
-
-### 暂不实现
-
-- 真实地月预订
-- 支付
-- 完整用户账户系统
-- 真实身份认证
-- 真实健康数据处理
-- 后端 AI Agent
-- 复杂三维仿真
-- 实时任务自动更新
-- 完整探索档案
-- 完整专业工作台
-- 物流、医疗、居住等完整业务系统
-- 真实企业或机构接入
-
-可以制作前端交互原型，但必须明确标记：
-
-- `INTERACTIVE CONCEPT`
-- `SIMULATED SERVICE`
-- `CONCEPTUAL`
-
----
-
-## 5. 开发原则
-
-### 5.1 先理解现有资产
-
-开始修改前：
-
-1. 列出现有 HTML 文件。
-2. 检查每个页面当前承担的职责。
-3. 检查现有图片的画面、比例和用途。
-4. 优先复用与 AUREN 设计语言一致的素材。
-5. 不要因为实现方便而用随机图库或无关占位图替换。
-6. 不要删除原始素材，除非确认没有任何用途。
-
-现有参考图需要被当作设计哲学来源，而不只是装饰素材。
-
-### 5.2 不要过度开发
-
-V1 的目标是验证：
-
-- 品牌表达是否成立
-- 首页视觉是否成立
-- 沉浸式滚动是否自然
-- 用户是否能快速理解 AUREN
-- AI 入口是否能降低操作门槛
-
-不要为了展示技术能力加入复杂功能。
-
-优先级：
-
-1. 表达
-2. 信息结构
-3. 视觉质量
-4. 交互连续性
-5. 性能
-6. 功能数量
-
-### 5.3 不得编造现实能力
-
-不能暗示 AUREN 已经：
-
-- 运营地月航班
-- 拥有真实月球基地
-- 与现实机构签署合作
-- 处理真实健康数据
-- 颁发有效身份文件
-- 提供真实救援保障
-
-所有未来内容必须区分：
-
-- 已确认事实
-- 当前任务
-- 计划
-- 提议
-- 概念
-- 模拟体验
-
----
-
-## 6. Agent 工作流程
-
-### 阶段 A：检查
-
-- 阅读全部文档。
-- 检查现有项目结构。
-- 检查现有页面和素材。
-- 说明当前实现与文档之间的主要偏差。
-- 制定最小可行修改计划。
-
-### 阶段 B：实现
-
-- 先完成整体布局和内容结构。
-- 再完成视觉样式。
-- 再完成滚动和微动效。
-- 最后实现 AI 路由原型。
-- 不得先堆叠动画，再补内容。
-
-### 阶段 C：浏览器验收
-
-必须运行本地服务，并检查：
-
-- 1440px 桌面端
-- 1024px 平板端
-- 390px 移动端
-- 浅色章节
-- 深色章节
-- 首屏静止状态
-- 完整滚动流程
-- AI 输入交互
-- 导航与返回逻辑
-- 低性能或关闭动画情况下的页面
-
-### 阶段 D：迭代
-
-先列出最明显的问题，再修改。
-
-优先检查：
-
-1. 首屏是否具有明确表达。
-2. 月球是否为绝对视觉主体。
-3. 是否出现模板化 SaaS 感。
-4. 字体层级是否足够清晰。
-5. 内容是否过密。
-6. 动画是否阻碍操作。
-7. 移动端是否溢出。
-8. 图片是否像占位素材。
-9. 深浅章节过渡是否自然。
-10. 页面是否诚实地区分概念与现实。
-
----
-
-## 7. 禁止事项
-
-不得出现：
-
-- 紫蓝 AI 渐变
-- 高饱和霓虹
-- 赛博朋克视觉
-- 游戏 HUD
-- 满屏跳动数据
-- 无意义粒子特效
-- 强制播放的长动画
-- 滚动锁死
-- 环境音或背景音乐
-- 模板化三栏功能卡
-- 大量悬浮玻璃卡片
-- 所有按钮均为大胶囊
-- 无意义标签和版本号
-- 假遥测数据
-- 随机技术术语
-- “征服宇宙”“占领月球”“殖民火星”等表达
-- 将某个国家、企业或创始人塑造成唯一中心
-- 直接复制参考品牌的布局、文案、Logo 或视觉资产
-
----
-
-## 8. 完成标准
-
-V1 完成时，用户应能够：
-
-- 在首屏安静停留并欣赏画面。
-- 向下滚动理解 AUREN 的总体系统。
-- 在两分钟内理解从地球到月球的主要流程。
-- 使用导航直接进入独立栏目。
-- 使用自然语言入口表达自己的需求。
-- 获得一条简单的模拟服务路线。
-- 在移动端完成相同核心操作。
-- 清楚知道当前内容属于未来概念体验。
-
-最终页面应给人的印象：
+整体体验保持：
 
 - 克制
 - 可信
 - 向前
+- 月球尺度
+- 公共基础设施感
+- 航天工业几何
+- 清晰的中英文排版
 
-绝不能给人的印象：
+避免紫蓝 AI 渐变、高饱和霓虹、赛博朋克、游戏 HUD、假遥测、滚动劫持、强制长动画、大量玻璃卡片、模板化 SaaS 卡片和无意义粒子。
 
-- 浮夸
-- 空洞
-- 模板化
+视觉修改应参考 `design/visual-references/`，但不得直接复制其他品牌的 Logo、页面或视觉资产。
+
+## 6. 内容与真实性
+
+- 历史记录必须有可靠来源。
+- 当前任务只使用可确认的信息并保留更新时间。
+- 未来服务始终以概念或模拟语气表达。
+- 中英文事实保持一致，品牌文案允许自然本地化。
+- 不宣称绝对安全、零风险、真实运力或未确认合作。
+
+结构化探索内容以 `src/content/records.ts` 为准；界面文案以 `src/lib/i18n.ts` 及当前页面内容为准。
+
+## 7. 验收
+
+主要修改后至少执行：
+
+```text
+npm run typecheck
+npm run build
+```
+
+并检查：
+
+- 1440px 桌面端
+- 1024px 平板端
+- 390px 移动端
+- 中英文
+- Moon White 与 Orbital Night
+- Reduced Motion
+- 导航、返回和刷新
+- AI 输入与路线结果
+- 横向溢出、图片失败和控制台错误
+
+静态 Sites 发布还需要确认 `dist/client`、`dist/server/index.js` 和 `dist/.openai/hosting.json` 完整，并使用已推送的完整 commit SHA。
+
+## 8. 发布与清理
+
+`.openai/hosting.json` 绑定现有 AUREN Foundation Demo，不要创建新的 Sites 项目。
+
+`.next/`、`out/` 和 `dist/` 是可重新生成目录，完成发布验证后可以清理。不要把 `node_modules/`、`public/assets/`、`design/visual-references/`、`.git/` 或托管配置当作垃圾文件删除。
+
+## 9. Project Atlas 与 Graphify
+
+Project Atlas 位于 `docs/project-atlas/`，负责产品语义、功能状态、事实入口和任务进度；Graphify 位于 `graphify-out/`，负责自动代码/文档关系和查询记忆。两者都必须随项目任务维护。
+
+每次 AUREN 对话或任务：
+
+1. 开始前阅读 `docs/project-atlas/README.md` 与 `catalog.json`，运行 `graphify reflect --if-stale`。
+2. 代码库问题优先用 `graphify query/path/explain` 定位，再核对源码；不得只凭 Atlas 或图谱断言功能存在。
+3. 结束前用 `node scripts/project-atlas.mjs log ...` 记录结果。
+4. 源码、配置、文档或素材引用有变化时运行 `graphify update .`。
+5. 用 `graphify save-result` 保存可复用结论，并运行 `npm run knowledge:check`。
+
+完整命令、参数与冲突优先级见 `docs/project-atlas/README.md`。除非用户明确禁止写入，否则分析型任务也应留下简洁 activity 与 Graphify memory；不把完整对话、敏感信息或大段输出写入索引。
+
+### Graphify 工具规则
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+
+Rules:
+- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).

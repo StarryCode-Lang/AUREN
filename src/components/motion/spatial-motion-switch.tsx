@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLang } from "@/hooks/use-lang";
+import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 import { aurenConfig } from "@/lib/auren-config";
 import { setSpatialMotion } from "@/lib/motion/spatial-motion";
-import { useMotionMode } from "@/components/motion/motion-mode";
+import { useMotionMode } from "@/components/providers/motion-provider";
 
 type PermissionState = "idle" | "enabled" | "denied";
 type OrientationEventConstructor = typeof DeviceOrientationEvent & {
