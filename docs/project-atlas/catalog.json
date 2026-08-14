@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "auren",
+    "name": "AUREN",
+    "release": "Lunar System 1.0",
+    "kind": "bilingual conceptual static frontend",
+    "realityBoundary": "No real booking, payment, account, identity, health, transport, habitat, logistics, rescue, live telemetry, or institutional integration."
+  },
+  "sources": {
+    "productRules": "AGENTS.md",
+    "configuration": "src/lib/auren-config.ts",
+    "routes": "src/lib/site-map.ts",
+    "relations": "src/content/relations.ts",
+    "structuredContent": "src/content/records.ts",
+    "interfaceCopy": "src/lib/i18n.ts",
+    "serviceContent": "src/content/services.ts",
+    "generatedGraph": "graphify-out/graph.json"
+  },
+  "observed": {
+    "updatedAt": "2026-08-14T01:55:22.946Z",
+    "commit": "b85c304997bacd9e3f4a74c3063c74e3b551e288",
+    "sourceFiles": 84,
+    "pageEntries": 28,
+    "publicAssets": 23,
+    "registeredRoutes": [
+      "/",
+      "/explore",
+      "/explore/archive",
+      "/explore/missions",
+      "/services",
+      "/services/transit",
+      "/services/habitat",
+      "/services/identity",
+      "/services/logistics",
+      "/network",
+      "/network/infrastructure",
+      "/company",
+      "/journal",
+      "/journey",
+      "/my-auren"
+    ],
+    "graph": {
+      "version": "0.9.39",
+      "nodes": 759,
+      "edges": 1389
+    }
+  },
+  "features": [
+    {
+      "id": "system.lunar",
+      "name": "Lunar System 1.0",
+      "status": "implemented",
+      "scope": "current",
+      "implementation": [
+        "src/lib/auren-config.ts"
+      ]
+    },
+    {
+      "id": "experience.home",
+      "name": "Homepage and brand narrative",
+      "status": "implemented",
+      "scope": "current",
+      "routes": [
+        "/"
+      ],
+      "implementation": [
+        "src/app/page.tsx"
+      ]
+    },
+    {
+      "id": "capability.ai-routing",
+      "name": "Rule-based AI routing prototype",
+      "status": "simulated",
+      "scope": "current-concept",
+      "implementation": [
+        "src/components/ai/AIRouter.tsx",
+        "src/lib/router.ts"
+      ]
+    },
+    {
+      "id": "capability.i18n",
+      "name": "Chinese and English interface",
+      "status": "implemented",
+      "scope": "shared",
+      "implementation": [
+        "src/lib/i18n.ts"
+      ]
+    },
+    {
+      "id": "capability.theme",
+      "name": "Moon White and Orbital Night states",
+      "status": "implemented",
+      "scope": "shared",
+      "implementation": [
+        "src/components/providers/theme-provider.tsx",
+        "src/components/layout/theme-switch.tsx",
+        "src/app/globals.css"
+      ]
+    },
+    {
+      "id": "capability.motion",
+      "name": "Full, reduced and static motion",
+      "status": "implemented",
+      "scope": "shared",
+      "implementation": [
+        "src/lib/motion/gsap.ts",
+        "src/components/providers/motion-provider.tsx"
+      ]
+    },
+    {
+      "id": "domain.explore",
+      "name": "Explore archive and current missions",
+      "status": "implemented",
+      "scope": "current",
+      "routes": [
+        "/explore",
+        "/explore/archive",
+        "/explore/missions"
+      ],
+      "implementation": [
+        "src/content/records.ts",
+        "src/app/explore/page.tsx"
+      ]
+    },
+    {
+      "id": "domain.services",
+      "name": "Future cross-world services",
+      "status": "conceptual",
+      "scope": "future-concept",
+      "routes": [
+        "/services"
+      ],
+      "implementation": [
+        "src/content/services.ts",
+        "src/app/services/page.tsx"
+      ]
+    },
+    {
+      "id": "domain.network",
+      "name": "Future network infrastructure",
+      "status": "conceptual",
+      "scope": "future-concept",
+      "routes": [
+        "/network"
+      ],
+      "implementation": [
+        "src/app/network/page.tsx"
+      ]
+    },
+    {
+      "id": "domain.content",
+      "name": "Company, Journal and Journey content",
+      "status": "implemented",
+      "scope": "current",
+      "routes": [
+        "/company",
+        "/journal",
+        "/journey"
+      ],
+      "implementation": [
+        "src/content/sections.ts"
+      ]
+    },
+    {
+      "id": "experience.my-auren",
+      "name": "My AUREN account-like experience",
+      "status": "simulated",
+      "scope": "current-concept",
+      "routes": [
+        "/my-auren"
+      ],
+      "implementation": [
+        "src/app/my-auren/page.tsx"
+      ]
+    },
+    {
+      "id": "domain.continuity-contracts",
+      "name": "Continuity stable IDs and truth contracts",
+      "status": "implemented",
+      "scope": "next-major-foundation",
+      "implementation": [
+        "src/lib/domain/ids.ts",
+        "src/lib/domain/localized.ts",
+        "src/lib/domain/truth.ts",
+        "src/lib/domain/validators.ts",
+        "src/content/relations.ts",
+        "tests/unit/domain-contracts.test.ts"
+      ]
+    },
+    {
+      "id": "domain.journey-engine",
+      "name": "Deterministic Journey session engine",
+      "status": "implemented",
+      "scope": "next-major-foundation",
+      "implementation": [
+        "src/lib/journey/model.ts",
+        "src/lib/journey/commands.ts",
+        "src/lib/journey/reducer.ts",
+        "src/lib/journey/selectors.ts",
+        "tests/unit/journey-reducer.test.ts"
+      ]
+    },
+    {
+      "id": "delivery.sites",
+      "name": "Static export and OpenAI Sites package",
+      "status": "implemented",
+      "scope": "delivery",
+      "implementation": [
+        "next.config.ts",
+        "scripts/prepare-static.mjs",
+        ".openai/hosting.json"
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-08-11T07:05:55.049Z",
+      "type": "architecture",
+      "summary": "建立极简 Project Atlas，并配置 Graphify 代码图谱、Codex Skill、项目 Hook 与持续同步协议",
+      "status": "completed",
+      "files": [
+        "docs/project-atlas/README.md",
+        "docs/project-atlas/catalog.json",
+        "scripts/project-atlas.mjs",
+        ".graphifyignore",
+        ".codex/hooks.json",
+        "AGENTS.md",
+        "README.md",
+        "package.json"
+      ],
+      "verification": [
+        "npm run knowledge:check",
+        "npm run verify",
+        "graphify explain AIRouter",
+        "graphify hook status",
+        "dist Sites artifacts"
+      ]
+    },
+    {
+      "at": "2026-08-11T08:53:44.597Z",
+      "type": "maintenance",
+      "summary": "清理可重建构建产物与 Graphify 缓存；核验正式源码、素材和兼容路由未发现可安全删除的重复文件",
+      "status": "completed",
+      "files": [
+        ".next",
+        "out",
+        "dist",
+        "graphify-out/cache"
+      ]
+    },
+    {
+      "at": "2026-08-13T05:17:21.498Z",
+      "type": "maintenance",
+      "summary": "审查主目录零散文件；确认根级配置均有独立职责，删除 Graphify 临时缓存并保留必要入口",
+      "status": "completed",
+      "files": [
+        "graphify-out/cache",
+        "package.json",
+        "next.config.ts",
+        "postcss.config.mjs",
+        "tsconfig.json",
+        "mdx-components.tsx",
+        "skills-lock.json"
+      ]
+    },
+    {
+      "at": "2026-08-13T06:02:13.538Z",
+      "type": "research",
+      "summary": "Completed AUREN next-major-version evidence audit; recommend Lunar System 2.0 Continuity: one deterministic, recoverable, explicitly simulated journey with local-only state, before backend, auth, LLM, or multi-world expansion.",
+      "status": "completed",
+      "files": [
+        "AGENTS.md",
+        "README.md",
+        "docs/project-atlas/catalog.json",
+        "graphify-out/graph.json",
+        "src/content/journey.ts",
+        "src/lib/router.ts",
+        "src/content/services.ts",
+        "src/content/records.ts",
+        "src/app/journey/page.tsx",
+        "src/app/my-auren/page.tsx",
+        "src/app/network/page.tsx",
+        "src/components/ai/AIRouter.tsx",
+        "src/components/ai/route-guide.tsx",
+        "next.config.ts"
+      ]
+    },
+    {
+      "at": "2026-08-13T07:36:32.196Z",
+      "type": "maintenance",
+      "summary": "Reorganized AUREN without visual or route changes: centralized content models, providers, shared UI and home components; grouped legacy routes; removed placeholder one-use files and rebuildable artifacts; verified 53-page build, 88 public language-route checks, 5 legacy routes, responsive states, AI flow, and pixel-identical representative screenshots.",
+      "status": "completed",
+      "files": [
+        "README.md",
+        "AGENTS.md",
+        "docs/PLAN.md",
+        "docs/project-atlas/catalog.json",
+        "src/app/(legacy)",
+        "src/components/providers",
+        "src/components/home",
+        "src/components/ui",
+        "src/components/content",
+        "src/content",
+        "src/lib",
+        ".gitignore",
+        "graphify-out"
+      ]
+    },
+    {
+      "at": "2026-08-13T12:34:03.071Z",
+      "type": "planning",
+      "summary": "Split Lunar System 2.0 Continuity into nine dependency-ordered, roughly equal, single-Agent execution batches covering contracts, engine, composition, persistence, vertical slice, My AUREN, unified entry, experience refinement, and release.",
+      "status": "completed",
+      "files": [
+        "docs/PLAN-EXECUTION-INDEX.md",
+        "docs/PLAN-01-FOUNDATION-CONTRACTS.md",
+        "docs/PLAN-02-JOURNEY-ENGINE.md",
+        "docs/PLAN-03-SERVICE-COMPOSITION.md",
+        "docs/PLAN-04-LOCAL-CONTINUITY.md",
+        "docs/PLAN-05-VERTICAL-SLICE.md",
+        "docs/PLAN-06-MY-AUREN.md",
+        "docs/PLAN-07-UNIFIED-ENTRY-CONTEXT.md",
+        "docs/PLAN-08-EXPERIENCE-REFINEMENT.md",
+        "docs/PLAN-09-RELEASE.md"
+      ]
+    },
+    {
+      "at": "2026-08-13T13:19:50.347Z",
+      "type": "implementation",
+      "summary": "Completed Batch 01 Continuity foundation: canonical stable IDs, localized seam, orthogonal truth presets and projection, keyed Service-to-Network dependencies, pure validators, Vitest contract tests, and bilingual static runtime regression.",
+      "status": "completed",
+      "files": [
+        "src/lib/domain/ids.ts",
+        "src/lib/domain/localized.ts",
+        "src/lib/domain/truth.ts",
+        "src/lib/domain/validators.ts",
+        "src/content/records.ts",
+        "src/content/journey.ts",
+        "src/content/services.ts",
+        "src/content/sections.ts",
+        "src/content/relations.ts",
+        "src/app/network/page.tsx",
+        "tests/unit/domain-contracts.test.ts",
+        "vitest.config.ts",
+        "package.json",
+        "package-lock.json",
+        "docs/PLAN-01-FOUNDATION-CONTRACTS.md"
+      ]
+    },
+    {
+      "at": "2026-08-14T01:53:24.651Z",
+      "type": "implementation",
+      "summary": "Completed Batch 02 deterministic Journey engine with versioned sessions, injected event factories, explicit status and stage graphs, typed failures, selectors, idempotent replay, and reopen policy.",
+      "status": "completed",
+      "files": [
+        "docs/PLAN-02-JOURNEY-ENGINE.md",
+        "src/lib/journey/model.ts",
+        "src/lib/journey/commands.ts",
+        "src/lib/journey/reducer.ts",
+        "src/lib/journey/selectors.ts",
+        "src/lib/journey/index.ts",
+        "tests/unit/journey-reducer.test.ts",
+        "docs/project-atlas/catalog.json"
+      ]
+    }
+  ]
+}
