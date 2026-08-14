@@ -566,7 +566,7 @@
   },
   "skills-lock.json": {
     "mtime": 1785047343.969218,
-    "ast_hash": "",
+    "ast_hash": "b3428ee194392d34930cb3c7c295993f",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260814_015352_how_is_plan_02_deterministic_journey_state_impleme.md": {
@@ -602,6 +602,11 @@
   "tests/unit/journey-composer.test.ts": {
     "mtime": 1786673552.471956,
     "ast_hash": "35a3e491c46b63ef2f5074556ccaaee3",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260814_021509_how_does_plan_03_deterministically_compose_first_l.md": {
+    "mtime": 1786673709.626806,
+    "ast_hash": "26c8c9b981dffa7f7c831e44e06d874a",
     "semantic_hash": ""
   }
 }
