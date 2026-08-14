@@ -5,6 +5,8 @@ title: Deterministic service composition and handovers
 executionFit: fits-one-run
 relativeEffort: 1.0
 blockedBy: [S1, S2]
+status: completed
+completedAt: 2026-08-14
 demoBoundary: Two allowed First Lunar Visit profiles produce structurally different, explainable plans, handover ledgers, and Journey Brief data with no random or generated facts.
 ---
 
@@ -110,14 +112,14 @@ JourneyPlan
 
 ## 验收
 
-- [ ] 两组参数生成不同的 steps / handovers / serviceIds 中至少一类结构。
-- [ ] Change Summary 能指出具体选择及其结构影响。
-- [ ] 相同输入始终生成深度相等的 plan/result。
-- [ ] 输出不包含自由文本输入、当前时间、随机 ID 或现实运营字段。
-- [ ] 每个 service/network/stage 引用都通过第 01 批 validator。
-- [ ] 无效 option 与不兼容组合返回 typed failure。
-- [ ] Plan 可通过 reducer 进入 `planned`，但 composer 不直接改 session。
-- [ ] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
+- [x] 两组参数生成不同的 steps / handovers / serviceIds 中至少一类结构。
+- [x] Change Summary 能指出具体选择及其结构影响。
+- [x] 相同输入始终生成深度相等的 plan/result。
+- [x] 输出不包含自由文本输入、当前时间、随机 ID 或现实运营字段。
+- [x] 每个 service/network/stage 引用都通过第 01 批 validator。
+- [x] 无效 option 与不兼容组合返回 typed failure。
+- [x] Plan 可通过 reducer 进入 `planned`，但 composer 不直接改 session。
+- [x] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
 
 ## 演示方式
 
@@ -139,3 +141,36 @@ JourneyPlan
 ```text
 feat(journey-composition): compose service handovers and brief data
 ```
+
+## 完成记录（2026-08-14）
+
+### 稳定接口
+
+- First Lunar Visit 场景、双语 option 定义与四类 service requirements：`src/lib/journey/scenarios.ts`。
+- 版本化输入补齐 `purposeCategory`；plan reference 现在同时携带 `profileId`、枚举参数与 truth：`src/lib/journey/model.ts`。
+- 纯组合入口与 typed failure：`composeJourneyPlan(parameters)`，位于 `src/lib/journey/composer.ts`。
+- Handover Ledger contract 与 deterministic handover 规则：`src/lib/journey/handover.ts`。
+- Journey Brief / result 结构投影：`src/lib/journey/result.ts`。
+- 第 04 批可以持久化上述 stable IDs、枚举、truth 与结构数组；不得持久化 `scenarios.ts` 中的双语 label/effect，也不得把未知字段整体透传。
+
+### 已证明的结构差异
+
+- `minimal-handoff` fixture：5 个 plan steps、3 条 handover ledger entries。
+- `guided-handoff` fixture：8 个 plan steps、5 条 handover ledger entries；新增 prepare、transit、arrive 三处概念导向步骤，以及 L1 与 lunar-orbit 两个责任转移点。
+- `rotation-stay` 新增 `live-rotation-orientation` 结构步骤；purpose 与 disclosure 分别投影为责任集合和 data-policy change。
+- 每个 change summary 记录原始 option ID、impact 类型和 affected stable IDs，不依赖本地化长文。
+
+### 真实性与失败策略
+
+- plan、result、handover record 与 brief 全部绑定 `SIMULATED_NON_OPERATIONAL_TRUTH`。
+- 输出不接受自由文本，不访问时间、随机数、React、Next、window 或 storage，不包含现实价格、班次、座位、资格、运营方、可用性或运力字段。
+- unknown option 返回 `UNKNOWN_OPTION`；`stewardship + short-stay` 返回 `INCOMPATIBLE_PARAMETERS`，不推断现实资格。
+- reducer 会拒绝 unknown profile、参数不匹配、truth 越界与非 canonical plan；composer 只生成 plan，不直接写 session。
+
+### 验证证据
+
+- 48 个 unit/contract tests 通过：17 个 composer tests、17 个 reducer tests、14 个 domain contract tests。
+- fixture 与 inline structural snapshot 覆盖 minimal/guided 差异、change trace、determinism、canonical references、truth、隐私字段与 typed failures。
+- `npm run typecheck` 通过。
+- `npm run build` 通过并生成 53 个静态页面；本批未修改 React 页面、视觉、localStorage 或路由。
+- `dist/client`、`dist/server/index.js` 与 `dist/.openai/hosting.json` 进入发布前验收。

@@ -445,9 +445,9 @@
     "semantic_hash": ""
   },
   "docs/PLAN-03-SERVICE-COMPOSITION.md": {
-    "mtime": 1786624153.7332351,
-    "ast_hash": "05ecec7c1b15bce56e63a4accecfe600",
-    "semantic_hash": "05ecec7c1b15bce56e63a4accecfe600"
+    "mtime": 1786673671.4969206,
+    "ast_hash": "282ff805c1fd322ca70c060314ec8935",
+    "semantic_hash": ""
   },
   "docs/PLAN-04-LOCAL-CONTINUITY.md": {
     "mtime": 1786624255.5236633,
@@ -535,18 +535,18 @@
     "semantic_hash": ""
   },
   "src/lib/journey/index.ts": {
-    "mtime": 1786672059.5598464,
-    "ast_hash": "7a00ac8d06ba03fef74ddb8b90067c4c",
+    "mtime": 1786673392.653642,
+    "ast_hash": "616e52eaa999bcf8c1fec08d104e450e",
     "semantic_hash": ""
   },
   "src/lib/journey/model.ts": {
-    "mtime": 1786672131.6407316,
-    "ast_hash": "ad4b965af7c1dc7c9c066495ecefd684",
+    "mtime": 1786673222.8398097,
+    "ast_hash": "6a31ed7a4bad337aba59a7cdfc43295c",
     "semantic_hash": ""
   },
   "src/lib/journey/reducer.ts": {
-    "mtime": 1786672221.2099352,
-    "ast_hash": "ec6b5f0f0bff1b773032f3615ce9598d",
+    "mtime": 1786673645.4261186,
+    "ast_hash": "334e92fcde244449cb155040d9d9efbb",
     "semantic_hash": ""
   },
   "src/lib/journey/selectors.ts": {
@@ -555,8 +555,8 @@
     "semantic_hash": ""
   },
   "tests/unit/journey-reducer.test.ts": {
-    "mtime": 1786672221.2099352,
-    "ast_hash": "af76815ef7bce02fbc2fbb62def4667f",
+    "mtime": 1786673612.851313,
+    "ast_hash": "2a75122a79c33634ca9e8e5b6589fce9",
     "semantic_hash": ""
   },
   "docs/project-atlas/catalog.json": {
@@ -566,12 +566,42 @@
   },
   "skills-lock.json": {
     "mtime": 1785047343.969218,
-    "ast_hash": "b3428ee194392d34930cb3c7c295993f",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260814_015352_how_is_plan_02_deterministic_journey_state_impleme.md": {
     "mtime": 1786672432.6193717,
     "ast_hash": "730a07543f6b0855c4844087a049d5fb",
+    "semantic_hash": ""
+  },
+  "src/lib/journey/composer.ts": {
+    "mtime": 1786673392.653642,
+    "ast_hash": "771bf3ad8eca46a21cf0c001db9e52f8",
+    "semantic_hash": ""
+  },
+  "src/lib/journey/handover.ts": {
+    "mtime": 1786673297.7204275,
+    "ast_hash": "a64e09ca423d61d772b61d7ba9c7bf19",
+    "semantic_hash": ""
+  },
+  "src/lib/journey/result.ts": {
+    "mtime": 1786673392.653642,
+    "ast_hash": "b289b41aaab12b6e1c2c8abf7fc36eda",
+    "semantic_hash": ""
+  },
+  "src/lib/journey/scenarios.ts": {
+    "mtime": 1786673297.7204275,
+    "ast_hash": "ffd4859311ad878ffa9b89d81300ba07",
+    "semantic_hash": ""
+  },
+  "tests/fixtures/journey-profiles.ts": {
+    "mtime": 1786673514.372879,
+    "ast_hash": "1b149805f59ed5288a890a5d0f6be536",
+    "semantic_hash": ""
+  },
+  "tests/unit/journey-composer.test.ts": {
+    "mtime": 1786673552.471956,
+    "ast_hash": "35a3e491c46b63ef2f5074556ccaaee3",
     "semantic_hash": ""
   }
 }

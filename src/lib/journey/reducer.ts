@@ -8,7 +8,9 @@ import {
 import {
   DISCLOSURE_PREFERENCES,
   HANDOFF_PREFERENCES,
+  JOURNEY_PROFILE_IDS,
   JOURNEY_SESSION_SCHEMA_VERSION,
+  PURPOSE_CATEGORIES,
   STAY_RANGES,
   type FirstLunarVisitParameters,
   type JourneyEvent,
@@ -19,6 +21,7 @@ import {
   type JourneyTransitionError,
   type JourneyTransitionResult,
 } from "@/lib/journey/model";
+import { SIMULATED_NON_OPERATIONAL_TRUTH } from "@/lib/domain/truth";
 
 export const LEGAL_JOURNEY_STATUS_TRANSITIONS = {
   SESSION_CREATED: [null, "draft"],
@@ -124,9 +127,28 @@ function duplicateResult(session: JourneySessionV1, event: JourneyEvent): Journe
 }
 
 function isValidParameters(parameters: FirstLunarVisitParameters): boolean {
-  return isKnown(STAY_RANGES, parameters?.stayRange)
+  return isKnown(PURPOSE_CATEGORIES, parameters?.purposeCategory)
+    && isKnown(STAY_RANGES, parameters?.stayRange)
     && isKnown(HANDOFF_PREFERENCES, parameters?.handoffPreference)
     && isKnown(DISCLOSURE_PREFERENCES, parameters?.disclosurePreference);
+}
+
+function hasSameParameters(
+  left: FirstLunarVisitParameters | null,
+  right: FirstLunarVisitParameters | null,
+): boolean {
+  return left?.purposeCategory === right?.purposeCategory
+    && left?.stayRange === right?.stayRange
+    && left?.handoffPreference === right?.handoffPreference
+    && left?.disclosurePreference === right?.disclosurePreference;
+}
+
+function hasSimulatedTruth(plan: JourneyPlanReference): boolean {
+  return plan.truth.provenance === SIMULATED_NON_OPERATIONAL_TRUTH.provenance
+    && plan.truth.lifecycle === SIMULATED_NON_OPERATIONAL_TRUTH.lifecycle
+    && plan.truth.certainty === SIMULATED_NON_OPERATIONAL_TRUTH.certainty
+    && plan.truth.experience === SIMULATED_NON_OPERATIONAL_TRUTH.experience
+    && plan.truth.operationalStatus === SIMULATED_NON_OPERATIONAL_TRUTH.operationalStatus;
 }
 
 function validatePlan(plan: JourneyPlanReference, session: JourneySessionV1): JourneyTransitionResult | null {
@@ -136,11 +158,26 @@ function validatePlan(plan: JourneyPlanReference, session: JourneySessionV1): Jo
   if (!isKnown(SCENARIO_IDS, plan.scenarioId) || !isKnown(JOURNEY_ROUTE_IDS, plan.routeId)) {
     return failure({ code: "UNKNOWN_ID", message: "Plan uses an unknown scenario or route ID.", eventType: "PLAN_ATTACHED", status: session.status });
   }
+  if (!isKnown(JOURNEY_PROFILE_IDS, plan.profileId) || !isValidParameters(plan.parameters)) {
+    return failure({ code: "UNKNOWN_ID", message: "Plan uses an unknown profile or parameter option ID.", eventType: "PLAN_ATTACHED", status: session.status });
+  }
   if (plan.serviceIds.length === 0 || plan.serviceIds.some((id) => !isKnown(SERVICE_IDS, id)) || new Set(plan.serviceIds).size !== plan.serviceIds.length) {
     return failure({ code: "UNKNOWN_ID", message: "Plan service IDs must be known and unique.", eventType: "PLAN_ATTACHED", status: session.status });
   }
   if (plan.scenarioId !== session.scenarioId) {
     return failure({ code: "PLAN_MISMATCH", message: "Plan scenario does not match the session scenario.", eventType: "PLAN_ATTACHED", status: session.status });
+  }
+  if (!hasSameParameters(plan.parameters, session.parameters)) {
+    return failure({ code: "PLAN_MISMATCH", message: "Plan parameters do not match the configured session parameters.", eventType: "PLAN_ATTACHED", status: session.status });
+  }
+  const expectedProfile = plan.parameters.handoffPreference === "guided-handoff"
+    ? "guided-handoff-profile"
+    : "minimal-handoff-profile";
+  if (plan.profileId !== expectedProfile) {
+    return failure({ code: "PLAN_MISMATCH", message: "Plan profile does not match its handoff preference.", eventType: "PLAN_ATTACHED", status: session.status });
+  }
+  if (!hasSimulatedTruth(plan)) {
+    return failure({ code: "PLAN_MISMATCH", message: "Journey plans must remain simulated and non-operational.", eventType: "PLAN_ATTACHED", status: session.status });
   }
   if (plan.stageIds.length !== JOURNEY_STAGE_IDS.length || plan.stageIds.some((id, index) => id !== JOURNEY_STAGE_IDS[index])) {
     return failure({ code: "PLAN_MISMATCH", message: "Plan stages must match the canonical Journey stage order.", eventType: "PLAN_ATTACHED", status: session.status });
@@ -218,7 +255,7 @@ export function reduceJourneyEvent(
       if (!isValidParameters(event.parameters)) {
         return failure({ code: "INVALID_EVENT", message: "Journey parameters must use canonical enum values.", eventType: event.type, status: session.status });
       }
-      if (JSON.stringify(session.parameters) === JSON.stringify(event.parameters)) {
+      if (hasSameParameters(session.parameters, event.parameters)) {
         return failure({ code: "DUPLICATE_EVENT", message: "Parameters already have these values.", eventType: event.type, status: session.status });
       }
       return append(session, event, { parameters: event.parameters });

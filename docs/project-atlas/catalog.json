@@ -18,9 +18,9 @@
     "generatedGraph": "graphify-out/graph.json"
   },
   "observed": {
-    "updatedAt": "2026-08-14T01:55:22.946Z",
-    "commit": "b85c304997bacd9e3f4a74c3063c74e3b551e288",
-    "sourceFiles": 84,
+    "updatedAt": "2026-08-14T02:14:54.450Z",
+    "commit": "824e2dcb45254fcf10cd182a34cf2622198de840",
+    "sourceFiles": 88,
     "pageEntries": 28,
     "publicAssets": 23,
     "registeredRoutes": [
@@ -42,8 +42,8 @@
     ],
     "graph": {
       "version": "0.9.39",
-      "nodes": 759,
-      "edges": 1389
+      "nodes": 764,
+      "edges": 1393
     }
   },
   "features": [
@@ -199,6 +199,20 @@
         "src/lib/journey/reducer.ts",
         "src/lib/journey/selectors.ts",
         "tests/unit/journey-reducer.test.ts"
+      ]
+    },
+    {
+      "id": "domain.journey-composition",
+      "name": "Deterministic service composition and handovers",
+      "status": "implemented",
+      "scope": "next-major-foundation",
+      "implementation": [
+        "src/lib/journey/scenarios.ts",
+        "src/lib/journey/composer.ts",
+        "src/lib/journey/handover.ts",
+        "src/lib/journey/result.ts",
+        "tests/fixtures/journey-profiles.ts",
+        "tests/unit/journey-composer.test.ts"
       ]
     },
     {
@@ -360,6 +374,26 @@
         "src/lib/journey/reducer.ts",
         "src/lib/journey/selectors.ts",
         "src/lib/journey/index.ts",
+        "tests/unit/journey-reducer.test.ts",
+        "docs/project-atlas/catalog.json"
+      ]
+    },
+    {
+      "at": "2026-08-14T02:14:54.449Z",
+      "type": "implementation",
+      "summary": "Completed Batch 03 deterministic service composition: bounded First Lunar Visit options, structural minimal/guided profiles, service requirements, handover ledger, change trace, Journey Brief/result projection, truth boundaries, and reducer attachment.",
+      "status": "completed",
+      "files": [
+        "docs/PLAN-03-SERVICE-COMPOSITION.md",
+        "src/lib/journey/model.ts",
+        "src/lib/journey/reducer.ts",
+        "src/lib/journey/scenarios.ts",
+        "src/lib/journey/composer.ts",
+        "src/lib/journey/handover.ts",
+        "src/lib/journey/result.ts",
+        "src/lib/journey/index.ts",
+        "tests/fixtures/journey-profiles.ts",
+        "tests/unit/journey-composer.test.ts",
         "tests/unit/journey-reducer.test.ts",
         "docs/project-atlas/catalog.json"
       ]

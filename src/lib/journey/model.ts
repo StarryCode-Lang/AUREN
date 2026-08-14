@@ -4,6 +4,7 @@ import type {
   ScenarioId,
   ServiceId,
 } from "@/lib/domain/ids";
+import type { TruthDescriptor } from "@/lib/domain/truth";
 
 export const JOURNEY_SESSION_SCHEMA_VERSION = 1 as const;
 
@@ -17,17 +18,24 @@ export const JOURNEY_SESSION_STATUSES = [
 ] as const;
 export type JourneySessionStatus = (typeof JOURNEY_SESSION_STATUSES)[number];
 
-export const STAY_RANGES = ["short-stay", "extended-stay"] as const;
+export const PURPOSE_CATEGORIES = ["orientation", "research", "stewardship"] as const;
+export type PurposeCategory = (typeof PURPOSE_CATEGORIES)[number];
+
+export const STAY_RANGES = ["short-stay", "rotation-stay"] as const;
 export type StayRange = (typeof STAY_RANGES)[number];
 
-export const HANDOFF_PREFERENCES = ["guided", "self-directed"] as const;
+export const HANDOFF_PREFERENCES = ["minimal-handoff", "guided-handoff"] as const;
 export type HandoffPreference = (typeof HANDOFF_PREFERENCES)[number];
 
-export const DISCLOSURE_PREFERENCES = ["essential", "detailed"] as const;
+export const DISCLOSURE_PREFERENCES = ["minimum", "contextual"] as const;
 export type DisclosurePreference = (typeof DISCLOSURE_PREFERENCES)[number];
+
+export const JOURNEY_PROFILE_IDS = ["minimal-handoff-profile", "guided-handoff-profile"] as const;
+export type JourneyProfileId = (typeof JOURNEY_PROFILE_IDS)[number];
 
 /** Minimum non-sensitive inputs for the First Lunar Visit simulation. */
 export type FirstLunarVisitParameters = Readonly<{
+  purposeCategory: PurposeCategory;
   stayRange: StayRange;
   handoffPreference: HandoffPreference;
   disclosurePreference: DisclosurePreference;
@@ -48,9 +56,12 @@ export type JourneyStepState = Readonly<{
 export type JourneyPlanReference = Readonly<{
   planId: string;
   scenarioId: ScenarioId;
+  profileId: JourneyProfileId;
   routeId: JourneyRouteId;
+  parameters: FirstLunarVisitParameters;
   serviceIds: readonly ServiceId[];
   stageIds: readonly JourneyStageId[];
+  truth: TruthDescriptor;
 }>;
 
 export type JourneyResultReference = Readonly<{

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { JOURNEY_STAGE_IDS, SERVICE_IDS } from "@/lib/domain/ids";
+import { SIMULATED_NON_OPERATIONAL_TRUTH } from "@/lib/domain/truth";
 import {
   LEGAL_JOURNEY_STATUS_TRANSITIONS,
   NEXT_JOURNEY_STAGE_ID,
@@ -20,17 +21,21 @@ import {
 } from "@/lib/journey";
 
 const PARAMETERS: FirstLunarVisitParameters = {
+  purposeCategory: "orientation",
   stayRange: "short-stay",
-  handoffPreference: "guided",
-  disclosurePreference: "detailed",
+  handoffPreference: "guided-handoff",
+  disclosurePreference: "contextual",
 };
 
 const FIXTURE_PLAN: JourneyPlanReference = {
   planId: "plan-first-visit",
   scenarioId: "first-lunar-visit",
+  profileId: "guided-handoff-profile",
   routeId: "earth-gateway-to-lunar-station-bravo",
+  parameters: PARAMETERS,
   serviceIds: SERVICE_IDS,
   stageIds: JOURNEY_STAGE_IDS,
+  truth: SIMULATED_NON_OPERATIONAL_TRUTH,
 };
 
 function dependencies(prefix = "event"): JourneyEventDependencies {
@@ -170,9 +175,12 @@ describe("Journey canonical IDs and plan boundary", () => {
 
   it.each([
     ["scenario", { ...FIXTURE_PLAN, scenarioId: "missing-scenario" }, "UNKNOWN_ID"],
+    ["profile", { ...FIXTURE_PLAN, profileId: "missing-profile" }, "UNKNOWN_ID"],
     ["service", { ...FIXTURE_PLAN, serviceIds: ["missing-service"] }, "UNKNOWN_ID"],
     ["stage", { ...FIXTURE_PLAN, stageIds: ["prepare", "transit", "depart", "arrive", "live"] }, "PLAN_MISMATCH"],
-  ] as const)("rejects an unknown or invalid %s ID", (_name, plan, code) => {
+    ["parameters", { ...FIXTURE_PLAN, parameters: { ...PARAMETERS, purposeCategory: "research" } }, "PLAN_MISMATCH"],
+    ["truth", { ...FIXTURE_PLAN, truth: { ...SIMULATED_NON_OPERATIONAL_TRUTH, experience: "conceptual" } }, "PLAN_MISMATCH"],
+  ] as const)("rejects invalid %s plan data", (_name, plan, code) => {
     const deps = dependencies();
     const session = readySession(deps);
     const result = dispatchJourneyCommand(session, { type: "ATTACH_PLAN", plan: plan as JourneyPlanReference }, deps);
