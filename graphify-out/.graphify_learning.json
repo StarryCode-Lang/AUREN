@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-14T02:16:25.798488+00:00",
+  "generated_at": "2026-09-08T07:21:34.414680+00:00",
   "nodes": {
     "docs_plan_01_foundation_contracts_baseline_and_domain_contracts": {
       "code_fingerprint": "f4d09ceced6dcc854cca3ff5a7feaa6356e780865a3b3ee8dd776cd9e6910035",
@@ -12,7 +12,7 @@
           "q": "Complete PLAN-01-FOUNDATION-CONTRACTS.md"
         }
       ],
-      "score": 0.987795915,
+      "score": 0.551674066,
       "source_file": "docs/PLAN-01-FOUNDATION-CONTRACTS.md",
       "status": "tentative",
       "uses": 1
@@ -28,7 +28,7 @@
           "q": "How is PLAN 02 deterministic Journey state implemented and handed to Batch 03?"
         }
       ],
-      "score": 0.999638201,
+      "score": 0.558287863,
       "source_file": "docs/PLAN-02-JOURNEY-ENGINE.md",
       "status": "tentative",
       "uses": 1
@@ -44,8 +44,130 @@
           "q": "How does PLAN 03 deterministically compose First Lunar Visit plans and hand them to local continuity?"
         }
       ],
-      "score": 0.999979631,
+      "score": 0.558478548,
       "source_file": "docs/PLAN-03-SERVICE-COMPOSITION.md",
+      "status": "tentative",
+      "uses": 1
+    },
+    "docs_plan_04_local_continuity_versioned_local_continuity": {
+      "code_fingerprint": "5482cb28285484ada7926e91889a0e16259376e28fedc68d1ab111c520fa262f",
+      "label": "Versioned Local Continuity",
+      "last": "2026-08-24T02:02:57.774311+00:00",
+      "provenance": [
+        {
+          "date": "2026-08-24T02:02:57.774311+00:00",
+          "outcome": "useful",
+          "q": "下一步的工作是什么，你根据整个项目所有文件列一下"
+        }
+      ],
+      "score": 0.703501182,
+      "source_file": "docs/PLAN-04-LOCAL-CONTINUITY.md",
+      "status": "tentative",
+      "uses": 1
+    },
+    "docs_plan_05_vertical_slice_first_lunar_visit_vertical_slice": {
+      "code_fingerprint": "1960356affdf5dcef84f5ddaf132c9c3622cc77a6f774d7d2579eeacf376b9e2",
+      "label": "First Lunar Visit Vertical Slice",
+      "last": "2026-08-24T02:46:33.833888+00:00",
+      "provenance": [
+        {
+          "date": "2026-08-24T02:46:33.833888+00:00",
+          "outcome": "useful",
+          "q": "How does PLAN 05 connect the First Lunar Visit vertical slice without bypassing deterministic state?"
+        },
+        {
+          "date": "2026-08-24T02:02:57.774311+00:00",
+          "outcome": "useful",
+          "q": "下一步的工作是什么，你根据整个项目所有文件列一下"
+        }
+      ],
+      "score": 1.407494693,
+      "source_file": "docs/PLAN-05-VERTICAL-SLICE.md",
+      "status": "preferred",
+      "uses": 2
+    },
+    "docs_plan_05_vertical_slice_journey_brief": {
+      "code_fingerprint": "1960356affdf5dcef84f5ddaf132c9c3622cc77a6f774d7d2579eeacf376b9e2",
+      "label": "Journey Brief",
+      "last": "2026-08-24T02:46:33.833888+00:00",
+      "provenance": [
+        {
+          "date": "2026-08-24T02:46:33.833888+00:00",
+          "outcome": "useful",
+          "q": "How does PLAN 05 connect the First Lunar Visit vertical slice without bypassing deterministic state?"
+        }
+      ],
+      "score": 0.703993511,
+      "source_file": "docs/PLAN-05-VERTICAL-SLICE.md",
+      "status": "tentative",
+      "uses": 1
+    },
+    "docs_plan_06_my_auren_my_auren_local_journey_center": {
+      "code_fingerprint": "93b10fa58496119c7893fc3b93c6b153ac310c590679cc7244a8f7132183e26d",
+      "label": "My AUREN Local Journey Center",
+      "last": "2026-08-24T03:02:32.705744+00:00",
+      "provenance": [
+        {
+          "date": "2026-08-24T03:02:32.705744+00:00",
+          "outcome": "useful",
+          "q": "How does PLAN 06 provide My AUREN controls without creating an account boundary?"
+        },
+        {
+          "date": "2026-08-24T02:02:57.774311+00:00",
+          "outcome": "useful",
+          "q": "下一步的工作是什么，你根据整个项目所有文件列一下"
+        }
+      ],
+      "score": 1.407675234,
+      "source_file": "docs/PLAN-06-MY-AUREN.md",
+      "status": "preferred",
+      "uses": 2
+    },
+    "docs_plan_07_unified_entry_context_unified_entry_and_context_projections": {
+      "code_fingerprint": "6ab063899ac2cea2da28b64cc451e5e5aeeedd0d6afde43a5c2b676a5fb5e0e7",
+      "label": "Unified AI and Manual Entry with Context Projections",
+      "last": "2026-08-24T02:02:57.774311+00:00",
+      "provenance": [
+        {
+          "date": "2026-08-24T02:02:57.774311+00:00",
+          "outcome": "useful",
+          "q": "下一步的工作是什么，你根据整个项目所有文件列一下"
+        }
+      ],
+      "score": 0.703501182,
+      "source_file": "docs/PLAN-07-UNIFIED-ENTRY-CONTEXT.md",
+      "status": "tentative",
+      "uses": 1
+    },
+    "docs_plan_08_experience_refinement_continuity_interface_refinement": {
+      "code_fingerprint": "87234b8fdd5b22cc75de364360beeadf62d3fb25b306befa190041a090046c13",
+      "label": "Continuity Product Interface Refinement",
+      "last": "2026-08-24T02:02:57.774311+00:00",
+      "provenance": [
+        {
+          "date": "2026-08-24T02:02:57.774311+00:00",
+          "outcome": "useful",
+          "q": "下一步的工作是什么，你根据整个项目所有文件列一下"
+        }
+      ],
+      "score": 0.703501182,
+      "source_file": "docs/PLAN-08-EXPERIENCE-REFINEMENT.md",
+      "status": "tentative",
+      "uses": 1
+    },
+    "docs_plan_09_release_system_hardening_research_and_release": {
+      "code_fingerprint": "73bc8d370b3f6ab615a5aa2be9f7fe921b41ee03bf4ecd766da54dc1a5d9d5b9",
+      "label": "System Hardening Research Gate and Sites Release",
+      "last": "2026-08-24T02:02:57.774311+00:00",
+      "provenance": [
+        {
+          "date": "2026-08-24T02:02:57.774311+00:00",
+          "outcome": "useful",
+          "q": "下一步的工作是什么，你根据整个项目所有文件列一下"
+        }
+      ],
+      "score": 0.703501182,
+      "source_file": "docs/PLAN-09-RELEASE.md",
       "status": "tentative",
       "uses": 1
     },
@@ -60,7 +182,7 @@
           "q": "How should AUREN Lunar System 2.0 Continuity be split into roughly equal single-Agent implementation batches?"
         }
       ],
-      "score": 0.986898472,
+      "score": 0.551172853,
       "source_file": "docs/PLAN.md",
       "status": "tentative",
       "uses": 1
@@ -76,7 +198,7 @@
           "q": "How should AUREN Lunar System 2.0 Continuity be split into roughly equal single-Agent implementation batches?"
         }
       ],
-      "score": 0.986898472,
+      "score": 0.551172853,
       "source_file": "docs/PLAN.md",
       "status": "tentative",
       "uses": 1
@@ -92,8 +214,56 @@
           "q": "How should AUREN Lunar System 2.0 Continuity be split into roughly equal single-Agent implementation batches?"
         }
       ],
-      "score": 0.986898472,
+      "score": 0.551172853,
       "source_file": "docs/PLAN.md",
+      "status": "tentative",
+      "uses": 1
+    },
+    "package_scripts": {
+      "code_fingerprint": "b88ab58953293515ccbac26acb7268d50742568f881ff947f464b8329a2309e2",
+      "label": "scripts",
+      "last": "2026-09-08T07:16:45.771889+00:00",
+      "provenance": [
+        {
+          "date": "2026-09-08T07:16:45.771889+00:00",
+          "outcome": "useful",
+          "q": "如何在 OpenAI Sites 删除后让 AUREN 在 Windows 本地独立启动并完整浏览？"
+        }
+      ],
+      "score": 0.999922815,
+      "source_file": "package.json",
+      "status": "tentative",
+      "uses": 1
+    },
+    "package_scripts_build": {
+      "code_fingerprint": "b88ab58953293515ccbac26acb7268d50742568f881ff947f464b8329a2309e2",
+      "label": "build",
+      "last": "2026-09-08T07:16:45.771889+00:00",
+      "provenance": [
+        {
+          "date": "2026-09-08T07:16:45.771889+00:00",
+          "outcome": "useful",
+          "q": "如何在 OpenAI Sites 删除后让 AUREN 在 Windows 本地独立启动并完整浏览？"
+        }
+      ],
+      "score": 0.999922815,
+      "source_file": "package.json",
+      "status": "tentative",
+      "uses": 1
+    },
+    "scripts_serve_local_startlocalserver": {
+      "code_fingerprint": "fbd3e79a0065c8bd27c29c6e77743b91ad9ad3503b5498d8bd976ab6502b20c3",
+      "label": "startLocalServer()",
+      "last": "2026-09-08T07:16:45.771889+00:00",
+      "provenance": [
+        {
+          "date": "2026-09-08T07:16:45.771889+00:00",
+          "outcome": "useful",
+          "q": "如何在 OpenAI Sites 删除后让 AUREN 在 Windows 本地独立启动并完整浏览？"
+        }
+      ],
+      "score": 0.999922815,
+      "source_file": "scripts/serve-local.mjs",
       "status": "tentative",
       "uses": 1
     },
@@ -123,7 +293,7 @@
           "q": "What should AUREN build as its next major version after Lunar System 1.0?"
         }
       ],
-      "score": 3.950337346,
+      "score": 2.206223604,
       "source_file": "src/content/journey.ts",
       "status": "preferred",
       "uses": 4
@@ -149,7 +319,7 @@
           "q": "What should AUREN build as its next major version after Lunar System 1.0?"
         }
       ],
-      "score": 2.950699145,
+      "score": 1.647935741,
       "source_file": "src/content/records.ts",
       "status": "preferred",
       "uses": 3
@@ -170,13 +340,13 @@
           "q": "What should AUREN build as its next major version after Lunar System 1.0?"
         }
       ],
-      "score": 1.968505002,
+      "score": 1.099390209,
       "source_file": "src/content/services.ts",
       "status": "preferred",
       "uses": 2
     },
     "src_lib_journey_model_journeyplanreference": {
-      "code_fingerprint": "0bf2373429afbd7465c7065a4dc509006fd83aa51a6d21220c7644a98fdb1fd5",
+      "code_fingerprint": "d1e0e7582b14c7955f0ec16b0bb5b355c95ae7f28594223ebabea20d95adb22f",
       "label": "JourneyPlanReference",
       "last": "2026-08-14T02:15:09.626806+00:00",
       "provenance": [
@@ -186,10 +356,31 @@
           "q": "How does PLAN 03 deterministically compose First Lunar Visit plans and hand them to local continuity?"
         }
       ],
-      "score": 0.999979631,
+      "score": 0.558478548,
       "source_file": "src/lib/journey/model.ts",
       "status": "tentative",
       "uses": 1
+    },
+    "src_lib_journey_storage_journeystore": {
+      "code_fingerprint": "3af98335fb1fc1849c0f1e8c2edc91c0c7c245dee1ff033e6f08e9b52318cf55",
+      "label": "JourneyStore",
+      "last": "2026-08-24T03:02:32.705744+00:00",
+      "provenance": [
+        {
+          "date": "2026-08-24T03:02:32.705744+00:00",
+          "outcome": "useful",
+          "q": "How does PLAN 06 provide My AUREN controls without creating an account boundary?"
+        },
+        {
+          "date": "2026-08-24T02:46:33.833888+00:00",
+          "outcome": "useful",
+          "q": "How does PLAN 05 connect the First Lunar Visit vertical slice without bypassing deterministic state?"
+        }
+      ],
+      "score": 1.408167562,
+      "source_file": "src/lib/journey/storage.ts",
+      "status": "preferred",
+      "uses": 2
     },
     "src_lib_site_map_site_routes": {
       "code_fingerprint": "f1493a838b159c08f35d5372662fe51b471a82192c6330a2e89e2a3f423f647f",
@@ -207,10 +398,26 @@
           "q": "What should AUREN build as its next major version after Lunar System 1.0?"
         }
       ],
-      "score": 1.962903229,
+      "score": 1.096261675,
       "source_file": "src/lib/site-map.ts",
       "status": "preferred",
       "uses": 2
+    },
+    "tests_browser_static_site_server": {
+      "code_fingerprint": "cbb34c8276478bbaa27f2703327a6e9ea59699e4cae24d24286520770fe53481",
+      "label": "static-site-server.mjs",
+      "last": "2026-09-08T07:16:45.771889+00:00",
+      "provenance": [
+        {
+          "date": "2026-09-08T07:16:45.771889+00:00",
+          "outcome": "useful",
+          "q": "如何在 OpenAI Sites 删除后让 AUREN 在 Windows 本地独立启动并完整浏览？"
+        }
+      ],
+      "score": 0.999922815,
+      "source_file": "tests/browser/static-site-server.mjs",
+      "status": "tentative",
+      "uses": 1
     }
   },
   "version": 1
