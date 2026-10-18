@@ -44,6 +44,8 @@ export function createJourneyEvent(
       };
     case "CONFIRM_BOUNDARY":
       return eventEnvelope("BOUNDARY_CONFIRMED", session.sessionId, dependencies);
+    case "RETURN_TO_CONFIGURATION":
+      return eventEnvelope("RETURNED_TO_CONFIGURATION", session.sessionId, dependencies);
     case "ATTACH_PLAN":
       return {
         ...eventEnvelope("PLAN_ATTACHED", session.sessionId, dependencies),

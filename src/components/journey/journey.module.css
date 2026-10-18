@@ -1,0 +1,633 @@
+.experience,
+.localCenter,
+.contextCard {
+  --journey-line: var(--hairline);
+  --journey-soft: var(--surface-soft);
+  --journey-reading: var(--surface-reading);
+  color: var(--graphite);
+}
+
+.interactiveShell {
+  display: grid;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:global(html:not([data-lang-ready="true"])) .interactiveShell {
+  visibility: hidden;
+}
+
+.statePanel,
+.boundary,
+.brief,
+.contextCard,
+.dataControls,
+.resumeCard {
+  border: 1px solid var(--journey-line);
+  background: var(--journey-reading);
+}
+
+.statePanel,
+.brief,
+.contextCard,
+.dataControls {
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.stateHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--journey-line);
+}
+
+.stateHeader h2,
+.brief h2,
+.contextCard h2,
+.dataControls h2,
+.sectionHeading {
+  margin: 8px 0 0;
+  max-width: 20ch;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.stateHeader p,
+.intro,
+.body,
+.resumeCard p,
+.contextCard p,
+.dataControls p {
+  color: var(--body-copy);
+  line-height: 1.75;
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 28px;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+  color: var(--orbit-blue);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--journey-line);
+  border-bottom: 1px solid var(--journey-line);
+  list-style: none;
+}
+
+.railItem {
+  position: relative;
+  min-width: 0;
+  padding: 22px 18px 24px;
+  border-right: 1px solid var(--journey-line);
+}
+
+.railItem:last-child {
+  border-right: 0;
+}
+
+.railItem small,
+.eyebrow,
+.fieldDescription,
+.meta,
+.ledgerLabel {
+  color: var(--system-gray);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.railItem strong {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.railItem[data-status="active"] {
+  box-shadow: inset 0 3px 0 var(--orbit-blue);
+  background: var(--journey-soft);
+}
+
+.railItem[data-status="completed"]::after {
+  content: "✓";
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  color: var(--orbit-blue);
+  font-size: 12px;
+}
+
+.form {
+  display: grid;
+  gap: 44px;
+  margin-top: 36px;
+}
+
+.decision {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.decision legend {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 3vw, 30px);
+  font-weight: 300;
+}
+
+.optionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 18px;
+  background: var(--journey-line);
+  border: 1px solid var(--journey-line);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 132px;
+  padding: 22px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  background: var(--journey-soft);
+  box-shadow: inset 0 0 0 1px var(--orbit-blue);
+}
+
+.option input {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--orbit-blue);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--orbit-blue);
+  outline-offset: 3px;
+}
+
+.option strong {
+  padding-right: 34px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.option span {
+  align-self: end;
+  margin-top: 20px;
+  color: var(--body-copy);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.boundary {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(24px, 4vw, 42px);
+  border-left: 3px solid var(--orbit-blue);
+}
+
+.boundary h3 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 300;
+}
+
+.boundary p {
+  margin: 0;
+  color: var(--body-copy);
+  line-height: 1.7;
+}
+
+.confirmation {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--journey-line);
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.confirmation input {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  accent-color: var(--orbit-blue);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.primary,
+.secondary,
+.danger,
+.textButton {
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid var(--graphite);
+  border-radius: 0;
+  background: var(--graphite);
+  color: var(--paper);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.secondary,
+.textButton {
+  background: transparent;
+  color: var(--graphite);
+}
+
+.danger {
+  border-color: #9d392f;
+  background: #9d392f;
+  color: #fff;
+}
+
+.primary:disabled,
+.secondary:disabled,
+.danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.error,
+.notice,
+.fieldError {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border-left: 2px solid #9d392f;
+  background: color-mix(in srgb, #9d392f 8%, transparent);
+  color: var(--body-copy);
+  line-height: 1.6;
+}
+
+.notice {
+  border-left-color: var(--orbit-blue);
+  background: var(--journey-soft);
+}
+
+.fieldError {
+  margin-top: 16px;
+}
+
+.documentSection {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--journey-line);
+}
+
+.changeList,
+.ledger,
+.briefStages,
+.recordList {
+  display: grid;
+  gap: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--journey-line);
+  list-style: none;
+}
+
+.changeItem {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.6fr) minmax(0, 1.4fr);
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--journey-line);
+}
+
+.changeItem strong,
+.ledgerEntry h4,
+.briefStage h4 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.changeItem p {
+  margin: 0;
+  color: var(--body-copy);
+  line-height: 1.65;
+}
+
+.ledgerEntry {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.7fr) minmax(0, 1.3fr);
+  gap: 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--journey-line);
+}
+
+.ledgerEntry h4,
+.briefStage h4 {
+  margin: 7px 0 0;
+}
+
+.ledgerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ledgerGrid p {
+  margin: 7px 0 0;
+  color: var(--body-copy);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.briefMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.briefStage {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(180px, 0.8fr);
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--journey-line);
+}
+
+.briefStage p {
+  margin: 6px 0 0;
+  color: var(--body-copy);
+  line-height: 1.55;
+}
+
+.resumeCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  padding: 24px;
+  border-top: 0;
+}
+
+.resumeCard:first-child {
+  border-top: 1px solid var(--journey-line);
+}
+
+.resumeCard h3 {
+  margin: 8px 0 0;
+  font-size: clamp(21px, 3vw, 30px);
+  font-weight: 300;
+}
+
+.resumeCard p {
+  margin: 12px 0 0;
+}
+
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  min-width: 180px;
+}
+
+.localSection {
+  margin-top: clamp(48px, 7vw, 88px);
+}
+
+.localSection > h2 {
+  margin: 8px 0 20px;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+}
+
+.dialogBackdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 10, 12, 0.68);
+}
+
+.dialog {
+  width: min(100%, 560px);
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid var(--journey-line);
+  background: var(--paper);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+}
+
+html[data-motion-mode="full"] .statePanel,
+html[data-motion-mode="full"] .brief,
+html[data-motion-mode="full"] .contextCard,
+html[data-motion-mode="full"] .dialog {
+  animation: journey-state-enter var(--motion-standard) var(--ease-standard) both;
+}
+
+@keyframes journey-state-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dialog h2 {
+  margin: 8px 0 14px;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 300;
+}
+
+.contextList {
+  display: grid;
+  gap: 0;
+  margin: 28px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--journey-line);
+  list-style: none;
+}
+
+.contextList li {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--journey-line);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .stateHeader,
+  .boundary,
+  .ledgerEntry,
+  .resumeCard {
+    grid-template-columns: 1fr;
+  }
+
+  .stateHeader .marker {
+    grid-row: 1;
+  }
+
+  .railItem {
+    padding: 18px 10px 20px;
+  }
+
+  .ledgerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .briefStage {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .briefStage > :last-child {
+    grid-column: 2;
+  }
+
+  .cardActions {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .statePanel,
+  .brief,
+  .contextCard,
+  .dataControls {
+    padding: 22px 18px;
+  }
+
+  .rail {
+    grid-template-columns: 1fr;
+  }
+
+  .railItem {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--journey-line);
+  }
+
+  .railItem:last-child {
+    border-bottom: 0;
+  }
+
+  .railItem strong {
+    margin-top: 0;
+  }
+
+  .railItem[data-status="active"] {
+    box-shadow: inset 3px 0 0 var(--orbit-blue);
+  }
+
+  .railItem[data-status="completed"]::after {
+    position: static;
+  }
+
+  .optionGrid,
+  .changeItem,
+  .contextList li {
+    grid-template-columns: 1fr;
+  }
+
+  .option {
+    min-height: 116px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .primary,
+  .secondary,
+  .danger,
+  .textButton {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .briefStage {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option,
+  .primary,
+  .secondary,
+  .danger,
+  .textButton {
+    transition: none;
+  }
+
+  .statePanel,
+  .brief,
+  .contextCard,
+  .dialog {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .marker,
+  .statePanel,
+  .boundary,
+  .brief,
+  .contextCard,
+  .dataControls,
+  .resumeCard,
+  .option {
+    border-color: CanvasText;
+  }
+}

@@ -9,6 +9,7 @@ import PageTransition from "@/components/motion/page-transition";
 import { MotionModeProvider } from "@/components/providers/motion-provider";
 import LunarBackdrop from "@/components/motion/lunar-backdrop";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { JourneyProvider } from "@/components/providers/journey-provider";
 import RouteGuide from "@/components/ai/route-guide";
 import "./globals.css";
 import { activeSystem, aurenConfig } from "@/lib/auren-config";
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
   description:
     "AUREN connects exploration history, current missions, and future Earth–Moon service concepts through an immersive lunar experience.",
   openGraph: {
-    title: "AUREN — Lunar System 1.0",
+    title: "AUREN — Lunar System 2.0 RC",
     description:
       "An immersive, clearly labeled concept for future Earth–Moon movement, services, and shared infrastructure.",
     type: "website",
@@ -119,11 +120,13 @@ export default function RootLayout({
           <MotionModeProvider>
             <LunarBackdrop />
             <LangProvider>
-              <SkipLink />
-              <Nav />
-              <main id="main-content" className="site-main" tabIndex={-1}><RouteGuide /><PageTransition>{children}</PageTransition></main>
-              <Footer />
-              <FadeReveal />
+              <JourneyProvider>
+                <SkipLink />
+                <Nav />
+                <main id="main-content" className="site-main" tabIndex={-1}><RouteGuide /><PageTransition>{children}</PageTransition></main>
+                <Footer />
+                <FadeReveal />
+              </JourneyProvider>
             </LangProvider>
           </MotionModeProvider>
         </ThemeProvider>

@@ -82,6 +82,7 @@ describe("Journey status graph", () => {
       SCENARIO_SELECTED: ["draft", "configured"],
       PARAMETERS_UPDATED: ["configured", "configured"],
       BOUNDARY_CONFIRMED: ["configured", "ready_for_review"],
+      RETURNED_TO_CONFIGURATION: ["ready_for_review", "configured"],
       PLAN_ATTACHED: ["ready_for_review", "planned"],
       JOURNEY_STARTED: ["planned", "in_progress"],
       STAGE_COMPLETED: ["in_progress", "in_progress"],
@@ -253,5 +254,31 @@ describe("Journey duplicate, replay, and reopen policy", () => {
       },
     });
     if (reopened.ok) expect(selectJourneyProgress(reopened.session).percent).toBe(0);
+  });
+
+  it("returns a reviewed or planned session to configuration and invalidates its confirmation and plan", () => {
+    const deps = dependencies("modify");
+    let session = applyCommand(null, { type: "CREATE_SESSION", sessionId: "session-modify" }, deps);
+    session = applyCommand(session, { type: "SELECT_SCENARIO", scenarioId: "first-lunar-visit" }, deps);
+    session = applyCommand(session, { type: "UPDATE_PARAMETERS", parameters: PARAMETERS }, deps);
+    session = applyCommand(session, { type: "CONFIRM_BOUNDARY" }, deps);
+    session = applyCommand(session, { type: "ATTACH_PLAN", plan: FIXTURE_PLAN }, deps);
+
+    const returned = dispatchJourneyCommand(session, { type: "RETURN_TO_CONFIGURATION" }, deps);
+    expect(returned).toMatchObject({
+      ok: true,
+      session: {
+        status: "configured",
+        confirmations: { simulationBoundary: false },
+        plan: null,
+        result: null,
+        currentStageId: null,
+      },
+    });
+    if (returned.ok) {
+      expect(returned.session.parameters).toEqual(PARAMETERS);
+      expect(returned.session.steps.every((step) => step.status === "pending")).toBe(true);
+      expect(selectAvailableJourneyActions(returned.session)).toEqual(["UPDATE_PARAMETERS", "CONFIRM_BOUNDARY"]);
+    }
   });
 });

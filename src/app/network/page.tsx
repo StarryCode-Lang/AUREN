@@ -11,6 +11,7 @@ import { localize } from "@/lib/domain/localized";
 import { SERVICE_NETWORK_DEPENDENCIES } from "@/content/relations";
 import { networkPages } from "@/content/sections";
 import { servicePages } from "@/content/services";
+import { JourneyContextCard } from "@/components/journey/journey-context-card";
 
 const copy = {
   en: {
@@ -62,6 +63,7 @@ export default function NetworkPage() {
   return (
     <div className="page network-page">
       <PageHeader eyebrow={t(lang, "sub.network.eyebrow")} title={t(lang, "sub.network.title")} />
+      <JourneyContextCard />
 
       <section data-fade aria-labelledby="network-concept-title">
         <div className="network-concept-label">

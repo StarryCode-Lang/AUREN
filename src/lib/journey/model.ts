@@ -85,6 +85,7 @@ export type JourneyEvent =
   | (JourneyEventBase<"SCENARIO_SELECTED"> & Readonly<{ scenarioId: ScenarioId }>)
   | (JourneyEventBase<"PARAMETERS_UPDATED"> & Readonly<{ parameters: FirstLunarVisitParameters }>)
   | JourneyEventBase<"BOUNDARY_CONFIRMED">
+  | JourneyEventBase<"RETURNED_TO_CONFIGURATION">
   | (JourneyEventBase<"PLAN_ATTACHED"> & Readonly<{ plan: JourneyPlanReference }>)
   | JourneyEventBase<"JOURNEY_STARTED">
   | (JourneyEventBase<"STAGE_COMPLETED"> & Readonly<{ stageId: JourneyStageId }>)
@@ -96,6 +97,7 @@ export type JourneyCommand =
   | Readonly<{ type: "SELECT_SCENARIO"; scenarioId: ScenarioId }>
   | Readonly<{ type: "UPDATE_PARAMETERS"; parameters: FirstLunarVisitParameters }>
   | Readonly<{ type: "CONFIRM_BOUNDARY" }>
+  | Readonly<{ type: "RETURN_TO_CONFIGURATION" }>
   | Readonly<{ type: "ATTACH_PLAN"; plan: JourneyPlanReference }>
   | Readonly<{ type: "START_JOURNEY" }>
   | Readonly<{ type: "COMPLETE_STAGE"; stageId: JourneyStageId }>

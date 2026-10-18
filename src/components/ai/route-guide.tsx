@@ -5,17 +5,19 @@ import Link from "@/components/ui/static-link";
 import { usePathname } from "next/navigation";
 import { useLang } from "@/components/providers/language-provider";
 import { buildRoute, type Intent } from "@/lib/router";
+import { useJourneyContext } from "@/components/providers/journey-provider";
 
 const intents: Intent[] = ["travel", "explore", "research", "cargo", "habitat", "professional", "archive", "missions"];
 
 function routeHref(href: string, lang: "en" | "zh", intent: Intent) {
-  const query = new URLSearchParams({ lang: lang === "zh" ? "zh-CN" : "en", intent, route: href });
+  const query = new URLSearchParams({ lang: lang === "zh" ? "zh-CN" : "en", intent });
   return `${href}?${query}`;
 }
 
 export default function RouteGuide() {
   const pathname = usePathname();
   const { lang } = useLang();
+  const { snapshot } = useJourneyContext();
   const [intent, setIntent] = useState<Intent | null>(null);
 
   useEffect(() => {
@@ -24,7 +26,10 @@ export default function RouteGuide() {
   }, [pathname]);
 
   const route = useMemo(() => intent ? buildRoute(intent, lang) : null, [intent, lang]);
-  if (!intent || !route) return null;
+  const activeJourney = snapshot.status === "ready"
+    ? snapshot.envelope.sessions.find((session) => session.sessionId === snapshot.envelope.activeSessionId)
+    : null;
+  if (!intent || !route || activeJourney?.status === "planned" || activeJourney?.status === "in_progress") return null;
 
   const current = route.steps.findIndex((step) => step.href === pathname);
   const nextIndex = current >= 0 ? current + 1 : 0;

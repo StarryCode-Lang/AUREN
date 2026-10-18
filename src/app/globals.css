@@ -2737,7 +2737,10 @@ html[lang="en"] [data-article-lang="zh"] {
 /* ---------- Focus indicators (a11y) ---------- */
 button:focus-visible,
 a:focus-visible,
-[role="button"]:focus-visible {
-  outline: 1px solid var(--orbit-blue);
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--orbit-blue);
   outline-offset: 2px;
 }

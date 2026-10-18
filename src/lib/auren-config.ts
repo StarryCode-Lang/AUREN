@@ -23,11 +23,11 @@ export interface AurenConfig {
 }
 
 /**
- * Shared V1 switches. Keep product-level capability decisions here instead of
+ * Shared release-candidate switches. Keep product-level capability decisions here instead of
  * scattering them through page components.
  */
 export const aurenConfig: AurenConfig = {
-  version: "1.0.0",
+  version: "2.0.0-rc.1",
   theme: "moon-white",
   defaultLanguage: "zh-CN",
   enableAIRouting: true,
@@ -40,7 +40,7 @@ export const aurenConfig: AurenConfig = {
   systems: [
     {
       id: "lunar",
-      name: "Lunar System 1.0",
+      name: "Lunar System 2.0 RC",
       destination: "moon",
       basePath: "/",
       enabled: true,

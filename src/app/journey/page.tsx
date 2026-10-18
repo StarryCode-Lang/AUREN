@@ -7,6 +7,7 @@ import PageHeader from "@/components/ui/page-header";
 import { useLang } from "@/components/providers/language-provider";
 import { localize } from "@/content/records";
 import { JOURNEY_STAGES } from "@/content/journey";
+import JourneyExperience from "@/components/journey/journey-experience";
 
 const copy = {
   en: {
@@ -16,6 +17,7 @@ const copy = {
     sequenceNote: "All five stages are explained on this page. They are not links to separate sections.",
     completionTitle: "Journey overview complete",
     completionBody: "Continue to Services only if you want to understand the four user-facing capability concepts in more detail.",
+    publicStages: "Public five-stage reference",
   },
   zh: {
     title: "在出发之前，先理解完整旅程",
@@ -24,6 +26,7 @@ const copy = {
     sequenceNote: "五个阶段都在本页完整说明，不再作为跳往其他栏目的链接。",
     completionTitle: "旅程概览已完成",
     completionBody: "只有当你希望进一步理解四项面向用户的能力概念时，再继续进入服务。",
+    publicStages: "公共五阶段参考",
   },
 } as const;
 
@@ -38,10 +41,19 @@ export default function JourneyPage() {
         <ConceptBadge variant="simulated" />
         <p className="section-lead">{content.lead}</p>
       </div>
+      <JourneyExperience />
+      <noscript>
+        <style>{`html[data-lang-ready="false"] .site-main, html[data-lang-ready="false"] .site-nav, html[data-lang-ready="false"] .site-footer { visibility: visible !important; } [class*="interactiveShell"] { display: none !important; }`}</style>
+        <section className="detail-boundary">
+          <p className="eyebrow">INTERACTION UNAVAILABLE / 交互不可用</p>
+          <p>JavaScript is disabled. The five-stage explanation and simulation boundary remain readable, while non-working forms are not presented and no local Journey record is created.</p>
+          <p lang="zh-CN">未启用 JavaScript。五阶段说明与模拟边界仍然可读，但不会显示无法工作的表单或创建本地 Journey 记录。</p>
+        </section>
+      </noscript>
       <figure className="journey-media" data-media-reveal>
         <AssetImage src="/assets/terminal-ert.webp" alt={lang === "zh" ? "概念地球出发门户" : "Conceptual Earth departure gateway"} fill sizes="(max-width: 900px) 100vw, 1120px" loading="eager" />
       </figure>
-      <p className="section-boundary-note journey-sequence-note" data-fade>{content.sequenceNote}</p>
+      <div data-fade><p className="eyebrow">{content.publicStages}</p><p className="section-boundary-note journey-sequence-note">{content.sequenceNote}</p></div>
       <section className="journey-stages" aria-label={lang === "zh" ? "模拟旅程阶段" : "Simulated journey stages"}>
         {JOURNEY_STAGES.map((stage, index) => (
           <article className="journey-stage" key={stage.id} data-fade>

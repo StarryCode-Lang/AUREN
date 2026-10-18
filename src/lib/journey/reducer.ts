@@ -28,6 +28,7 @@ export const LEGAL_JOURNEY_STATUS_TRANSITIONS = {
   SCENARIO_SELECTED: ["draft", "configured"],
   PARAMETERS_UPDATED: ["configured", "configured"],
   BOUNDARY_CONFIRMED: ["configured", "ready_for_review"],
+  RETURNED_TO_CONFIGURATION: ["ready_for_review", "configured"],
   PLAN_ATTACHED: ["ready_for_review", "planned"],
   JOURNEY_STARTED: ["planned", "in_progress"],
   STAGE_COMPLETED: ["in_progress", "in_progress"],
@@ -268,6 +269,19 @@ export function reduceJourneyEvent(
       return append(session, event, {
         confirmations: { simulationBoundary: true },
         status: "ready_for_review",
+      });
+
+    case "RETURNED_TO_CONFIGURATION":
+      if (session.status !== "ready_for_review" && session.status !== "planned") {
+        return invalidTransition(session, event);
+      }
+      return append(session, event, {
+        status: "configured",
+        confirmations: { simulationBoundary: false },
+        currentStageId: null,
+        steps: initialSteps(),
+        plan: null,
+        result: null,
       });
 
     case "PLAN_ATTACHED": {

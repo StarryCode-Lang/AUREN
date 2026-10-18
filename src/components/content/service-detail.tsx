@@ -8,6 +8,7 @@ import { useLang } from "@/components/providers/language-provider";
 import { localize } from "@/content/records";
 import type { ServicePage } from "@/content/services";
 import { SITE_ROUTES } from "@/lib/site-map";
+import { JourneyContextCard } from "@/components/journey/journey-context-card";
 
 export default function ServiceDetail({ page }: { page: ServicePage }) {
   const { lang } = useLang();
@@ -19,6 +20,7 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
         <ConceptBadge variant={page.status === "SIMULATED" ? "simulated" : "conceptual"} />
         <p className="section-lead">{localize(page.summary, lang)}</p>
       </div>
+      <JourneyContextCard serviceId={page.slug} />
 
       <section className="detail-question" data-fade aria-labelledby="service-need-title">
         <p className="eyebrow" id="service-need-title">{lang === "zh" ? "用户需要" : "USER NEED"}</p>

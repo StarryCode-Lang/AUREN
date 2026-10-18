@@ -4,11 +4,10 @@ import { useState, useCallback, useEffect, useMemo, useRef, type FormEvent } fro
 import { useLang } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 import { matchIntent, buildRoute, type Intent } from "@/lib/router";
-import { SITE_ROUTES } from "@/lib/site-map";
-import { useMotionMode } from "@/components/providers/motion-provider";
+import { adaptIntentToEntry, buildIntentEntryHref } from "@/lib/journey/intent-adapter";
 import styles from "./AIRouter.module.css";
 
-type Phase = "idle" | "processing" | "confirm";
+type Phase = "idle" | "confirm";
 
 const QUICK_CHIP_KEYS = [
   "ai.quick1",
@@ -21,24 +20,22 @@ const QUICK_CHIP_KEYS = [
 
 const INTENTS: Intent[] = ["travel", "explore", "research", "cargo", "habitat", "professional", "archive", "missions", "unknown"];
 
-function withRouteState(href: string, lang: "en" | "zh", intent: Intent) {
+function withAllowedRouteState(href: string, lang: "en" | "zh", intent: Intent) {
   const url = new URL(href, window.location.origin);
   url.searchParams.set("lang", lang === "zh" ? "zh-CN" : "en");
   url.searchParams.set("intent", intent);
-  url.searchParams.set("route", href);
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
 export default function AIRouter() {
   const { lang } = useLang();
-  const motionMode = useMotionMode();
   const inputRef = useRef<HTMLInputElement>(null);
-  const processingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [phase, setPhase] = useState<Phase>("idle");
   const [inputValue, setInputValue] = useState("");
   const [intent, setIntent] = useState<Intent>("unknown");
   const route = useMemo(() => buildRoute(intent, lang), [intent, lang]);
+  const entryDecision = useMemo(() => adaptIntentToEntry(intent), [intent]);
 
   // Restore the route decision from shareable, non-sensitive URL state.
   useEffect(() => {
@@ -50,36 +47,28 @@ export default function AIRouter() {
     }
   }, []);
 
-  useEffect(() => () => {
-    if (processingTimerRef.current) clearTimeout(processingTimerRef.current);
-  }, []);
-
-  // Persist only the intent and destination. The user's original text never
-  // leaves component state or enters browser history.
+  // Persist only the allow-listed classification. Raw input is discarded as
+  // soon as the deterministic rule has run and never enters history state.
   useEffect(() => {
     if (phase === "confirm") {
       const url = new URL(window.location.href);
       url.searchParams.set("lang", lang === "zh" ? "zh-CN" : "en");
       url.searchParams.set("intent", intent);
-      url.searchParams.set("route", route.steps[0]?.href ?? SITE_ROUTES.explore);
-      history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
+      url.searchParams.delete("route");
+      url.searchParams.delete("scenario");
+      url.searchParams.delete("template");
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
     }
-  }, [intent, lang, phase, route.steps]);
+  }, [intent, lang, phase]);
 
   const handleSubmit = useCallback(
     (value: string) => {
       const trimmed = value.trim();
       if (!trimmed) return;
-      setInputValue(trimmed);
-      setPhase("processing");
-
-      if (processingTimerRef.current) clearTimeout(processingTimerRef.current);
-      processingTimerRef.current = setTimeout(() => {
-        const matched = matchIntent(trimmed);
-        setIntent(matched);
-        setPhase("confirm");
-        processingTimerRef.current = null;
-      }, 420);
+      const matched = matchIntent(trimmed);
+      setInputValue("");
+      setIntent(matched);
+      setPhase("confirm");
     },
     [],
   );
@@ -103,27 +92,27 @@ export default function AIRouter() {
     const url = new URL(window.location.href);
     url.searchParams.delete("intent");
     url.searchParams.delete("route");
+    url.searchParams.delete("scenario");
+    url.searchParams.delete("template");
     history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
     // Focus input after state update
     requestAnimationFrame(() => inputRef.current?.focus());
   }, []);
 
   const handleStart = useCallback(() => {
-    if (route.steps.length > 0) {
-      window.location.assign(withRouteState(route.steps[0].href, lang, intent));
-    }
-  }, [intent, lang, route.steps]);
+    window.location.assign(buildIntentEntryHref(entryDecision, lang));
+  }, [entryDecision, lang]);
 
   const handleSkipTo = useCallback(
     (href: string) => {
-      window.location.assign(withRouteState(href, lang, intent));
+      window.location.assign(withAllowedRouteState(href, lang, intent));
     },
     [intent, lang],
   );
 
   const handleViewResult = useCallback(() => {
     const destination = route.steps[route.steps.length - 1]?.href;
-    if (destination) window.location.assign(withRouteState(destination, lang, intent));
+    if (destination) window.location.assign(withAllowedRouteState(destination, lang, intent));
   }, [intent, lang, route.steps]);
 
   const intentKeys: Record<Intent, string> = {
@@ -153,8 +142,9 @@ export default function AIRouter() {
               aria-label={t(lang, "ai.placeholder")}
               autoComplete="off"
               spellCheck={false}
+              data-testid="ai-intent-input"
             />
-            <button className={styles.submit} type="submit">
+            <button className={styles.submit} type="submit" data-testid="ai-intent-submit">
               {t(lang, "ai.submit")} <span aria-hidden="true">→</span>
             </button>
           </form>
@@ -173,15 +163,8 @@ export default function AIRouter() {
         </>
       )}
 
-      {phase === "processing" && (
-        <div className={styles.processing} aria-live="polite">
-          <span className={styles.pulse} data-motion-loop={motionMode !== "full" ? "" : undefined} aria-hidden="true" />
-          <span>{t(lang, "ai.processing")}</span>
-        </div>
-      )}
-
       {phase === "confirm" && (
-        <div className={styles.result}>
+        <div className={styles.result} data-testid="ai-intent-result">
           <span className={styles.conceptBadge}>{t(lang, "ai.simulated")}</span>
 
           <p className={styles.intentLabel}>
@@ -209,7 +192,7 @@ export default function AIRouter() {
               </p>
 
               <div className={styles.actionGroup}>
-                <button className={styles.actionBtn} onClick={handleStart} type="button">
+                <button className={styles.actionBtn} onClick={handleStart} type="button" data-testid="ai-intent-start">
                   {t(lang, "ai.start")}
                   <span className={styles.actionArrow}>→</span>
                 </button>

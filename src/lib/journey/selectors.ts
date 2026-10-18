@@ -29,9 +29,9 @@ export function selectAvailableJourneyActions(session: JourneySessionV1): readon
         ? ["UPDATE_PARAMETERS", "CONFIRM_BOUNDARY"]
         : ["UPDATE_PARAMETERS"];
     case "ready_for_review":
-      return ["ATTACH_PLAN"];
+      return ["ATTACH_PLAN", "RETURN_TO_CONFIGURATION"];
     case "planned":
-      return ["START_JOURNEY"];
+      return ["START_JOURNEY", "RETURN_TO_CONFIGURATION"];
     case "in_progress":
       return session.currentStageId ? ["COMPLETE_STAGE"] : ["COMPLETE_JOURNEY"];
     case "completed":
