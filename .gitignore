@@ -3,6 +3,8 @@ dist
 .next
 out
 output
+test-results
+playwright-report
 .agents
 .codegraph
 .omo

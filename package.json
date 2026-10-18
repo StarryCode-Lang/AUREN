@@ -1,19 +1,28 @@
 {
   "name": "auren-site-foundation",
   "private": true,
-  "version": "0.1.0",
+  "version": "2.0.0-rc.1",
   "type": "module",
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
+    "local": "npm run build && node scripts/serve-local.mjs",
+    "local:serve": "node scripts/serve-local.mjs",
     "build": "next build && node scripts/prepare-static.mjs",
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest",
     "test:unit:ci": "vitest run",
+    "test:journey-storage:browser": "node tests/browser/journey-storage-smoke.mjs",
+    "test:journey-manual:browser": "node tests/browser/journey-manual-smoke.mjs",
+    "test:my-auren:browser": "node tests/browser/my-auren-smoke.mjs",
+    "test:journey-entry:browser": "node tests/browser/journey-entry-context-smoke.mjs",
+    "test:continuity-experience:browser": "node tests/browser/continuity-experience-smoke.mjs",
+    "test:e2e": "playwright test",
+    "validate:continuity": "node scripts/validate-continuity.mjs",
     "atlas:update": "node scripts/project-atlas.mjs update",
     "atlas:check": "node scripts/project-atlas.mjs check",
     "knowledge:update": "node scripts/project-atlas.mjs update && graphify update .",
     "knowledge:check": "node scripts/project-atlas.mjs check && graphify check-update .",
-    "verify": "npm run atlas:check && npm run typecheck && npm run test:unit:ci && npm run build"
+    "verify": "npm run atlas:check && npm run typecheck && npm run test:unit:ci && npm run build && npm run validate:continuity && npm run test:e2e && npm run knowledge:check"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
