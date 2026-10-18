@@ -153,3 +153,9 @@ test(journey): harden continuity truth and static release
 3. **Release complete**：用户明确授权发布，使用已推送的完整 commit SHA 保存并部署现有 Sites 项目。
 
 若第 2 或第 3 层缺少外部输入，Agent 必须标记为 pending，不得声称 2.0 已被验证或已发布。
+
+## 11. 当前完成状态（2026-08-24）
+
+- 第 01–09 批的 Engineering 范围均已完成；第 09 批统一验证证据见 `docs/release/continuity-verification-ledger.md`。
+- Research pending：形成性测试脚本与记录模板已完成，真实参与者为 0/5，尚未达到至少 4/5 的理解门槛。
+- Release pending：候选仍是未提交工作树，没有 pushed full SHA，且没有生产部署授权；未保存或部署 Sites 版本。

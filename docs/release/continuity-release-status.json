@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "candidate": "Lunar System 2.0 RC",
+  "packageVersion": "2.0.0-rc.1",
+  "engineering": {
+    "complete": true,
+    "status": "complete",
+    "verifiedAt": "2026-08-24T11:45:16.9612693+08:00",
+    "evidence": {
+      "unitAndContractTests": 78,
+      "playwrightTests": 9,
+      "generatedNextRoutes": 53,
+      "sitemapRoutes": 44,
+      "bilingualRouteLoads": 88,
+      "bilingualLegacyRedirectChecks": 10,
+      "deterministicColdNavigations": 20,
+      "sitesArtifacts": [
+        "dist/client",
+        "dist/server/index.js",
+        "dist/.openai/hosting.json"
+      ],
+      "canonicalCommand": "npm run verify"
+    }
+  },
+  "research": {
+    "complete": false,
+    "status": "pending-real-participants",
+    "evidence": "docs/research/continuity-research-status.json"
+  },
+  "release": {
+    "complete": false,
+    "status": "pending-clean-pushed-sha-and-user-authorization",
+    "productionDeploymentAuthorized": false,
+    "candidateCommitSha": null,
+    "productionUrlVerified": false
+  }
+}

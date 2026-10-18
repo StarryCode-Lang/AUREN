@@ -5,6 +5,8 @@ title: Versioned local continuity
 executionFit: fits-one-run
 relativeEffort: 1.0
 blockedBy: [S2, S3]
+status: completed
+completedAt: 2026-08-24
 demoBoundary: A validated Journey survives a simulated full-page reload, old or damaged records degrade safely, and export/delete operate only on allow-listed local data.
 ---
 
@@ -89,20 +91,28 @@ updatedAt
 
 ## 验收
 
-- [ ] 保存后创建新的 store 实例仍能读取相同 session。
-- [ ] 完整页面 reload 后 active session ID 与 reducer state 一致。
-- [ ] 旧 fixture 迁移结果可预测；未来 schema 被安全拒绝。
-- [ ] 损坏 JSON、缺失字段、未知 ID、过大列表和 storage quota error 有测试。
-- [ ] Delete / clear 后底层 key 与内存投影同步清除。
-- [ ] Export 只含 allow-listed 字段并持续展示模拟边界。
-- [ ] 语言和主题切换不改变 session 的 ID、事件或状态。
-- [ ] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
+- [x] 保存后创建新的 store 实例仍能读取相同 session。
+- [x] 完整页面 reload 后 active session ID 与 reducer state 一致。
+- [x] 旧 fixture 迁移结果可预测；未来 schema 被安全拒绝。
+- [x] 损坏 JSON、缺失字段、未知 ID、过大列表和 storage quota error 有测试。
+- [x] Delete / clear 后底层 key 与内存投影同步清除。
+- [x] Export 只含 allow-listed 字段并持续展示模拟边界。
+- [x] 语言和主题切换不改变 session 的 ID、事件或状态。
+- [x] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
 
 ## 演示方式
 
 创建一个 `planned` fixture，保存、销毁 store、重新实例化并恢复；随后注入损坏数据展示 safe reset 状态；最后导出并删除，证明再次加载为空。
 
 不要为了演示先建立 My AUREN dashboard。
+
+## 完成记录
+
+- 使用独立 `auren-continuity-v1` namespace；envelope 与 session 均在运行时按精确 allow-list 解码，并通过 event replay 核对确定性状态。
+- v1 为当前格式；受控 v0 fixture 可迁移。未来版本、损坏 JSON 与逻辑不一致数据进入 `corrupt` 状态，原始值保留至用户主动 reset。
+- `JourneyStoragePort` 隔离领域与浏览器 API；in-memory 与 localStorage adapter 共用 save/load/list/delete/clear/export 行为。
+- `JourneyProvider` 与 `useJourneyStore` 只订阅 storage snapshot，不把 Context 作为持久真相，也不增加可见 UI 或账户暗示。
+- 17 项 storage 单测及真实静态页浏览器 smoke 覆盖刷新恢复、偏好隔离和损坏数据保留；完整回归为 65 项单测。
 
 ## 交接给第 05 批
 

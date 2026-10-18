@@ -4,6 +4,7 @@ storyId: S7
 title: Unified AI/manual entry and Journey context projections
 executionFit: fits-one-run
 relativeEffort: 1.0
+status: completed
 blockedBy: [S1, S2, S3, S4, S5]
 demoBoundary: Travel intent and manual entry create the same JourneySession schema, raw input is discarded, and Network/Service surfaces explain the active plan without becoming operational dashboards.
 ---
@@ -80,14 +81,22 @@ tests/unit/intent-adapter.test.ts
 
 ## 验收
 
-- [ ] AI travel 与手动 First Lunar Visit 的 session schema 和默认 command 相同。
-- [ ] 用户仍需完成参数选择和 boundary confirmation，AI 不替代决定。
-- [ ] 原始输入不在 URL、storage、history state、export 或日志中出现。
-- [ ] Cargo / research / habitat 等现有浏览路线仍可用，未知意图安全降级。
-- [ ] 关闭 RouteGuide 不删除 Journey；清除 Journey 不影响语言/主题。
-- [ ] Network context 与 plan handover 一致，且持续标记 conceptual/simulated。
-- [ ] 无 active Journey 时 Network、Service 页面仍完整可读。
-- [ ] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
+- [x] AI travel 与手动 First Lunar Visit 的 session schema 和默认 command 相同。
+- [x] 用户仍需完成参数选择和 boundary confirmation，AI 不替代决定。
+- [x] 原始输入不在 URL、storage、history state、export 或日志中出现。
+- [x] Cargo / research / habitat 等现有浏览路线仍可用，未知意图安全降级。
+- [x] 关闭 RouteGuide 不删除 Journey；清除 Journey 不影响语言/主题。
+- [x] Network context 与 plan handover 一致，且持续标记 conceptual/simulated。
+- [x] 无 active Journey 时 Network、Service 页面仍完整可读。
+- [x] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
+
+## 完成记录（2026-08-24）
+
+- AIRouter 使用确定性 adapter 输出白名单 intent/scenario/template；分类完成即丢弃原始输入，并移除 420ms 伪处理与 `route` query 伪状态。
+- Travel 和手动入口都经 `startJourneySession` 生成相同 schema 与默认事件；AI 只预填公开 ID，不自动创建 session、确认边界或替用户选择。
+- Network 和 Service 通过 `JourneyContextCard` 只读重组已附加 plan 的节点与 handover；无 active planned Journey 时不渲染空控制台。
+- `RouteGuide` 只表示推荐浏览路线，活动 Journey 进入 planned / in-progress 后隐藏；关闭推荐不会触碰 Journey store。
+- 证据：78 项单元测试、TypeScript、53 页静态构建，以及统一入口浏览器路径（AI/manual parity、完成 Journey、Cargo 静态路由、Network/Service 往返、URL/history/storage/export/log 隐私）全部通过。
 
 ## 浏览器路径
 

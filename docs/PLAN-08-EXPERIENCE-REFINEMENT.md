@@ -4,6 +4,7 @@ storyId: S8
 title: Continuity product interface refinement
 executionFit: fits-one-run
 relativeEffort: 1.1
+status: completed
 blockedBy: [S5, S6, S7]
 demoBoundary: The full Continuity flow remains understandable and operable across 1440/1024/390, both languages, both themes, and full/reduced/static motion, with equivalent information and no visual-system rewrite.
 ---
@@ -102,15 +103,25 @@ demoBoundary: The full Continuity flow remains understandable and operable acros
 
 ## 验收
 
-- [ ] 用户不依赖颜色或动画也能判断当前阶段和下一步。
-- [ ] 用户能明确指出一个选择改变了哪个 handover / plan item。
-- [ ] 所有关键面都能判断这不是预订或现实服务。
-- [ ] 1440/1024/390 无横向溢出或遮挡，长文案不截断。
-- [ ] 双主题对比度和 focus 清晰，未通过提高整体曝光掩盖问题。
-- [ ] Full/Reduced/Static 的内容、顺序和操作能力等价。
-- [ ] 键盘可完成 Journey、resume、export、delete/clear。
-- [ ] no-JS 只读 fallback 完整且不呈现半工作表单。
-- [ ] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
+- [x] 用户不依赖颜色或动画也能判断当前阶段和下一步。
+- [x] 用户能明确指出一个选择改变了哪个 handover / plan item。
+- [x] 所有关键面都能判断这不是预订或现实服务。
+- [x] 1440/1024/390 无横向溢出或遮挡，长文案不截断。
+- [x] 双主题对比度和 focus 清晰，未通过提高整体曝光掩盖问题。
+- [x] Full/Reduced/Static 的内容、顺序和操作能力等价。
+- [x] 键盘可完成 Journey、resume、export、delete/clear。
+- [x] no-JS 只读 fallback 完整且不呈现半工作表单。
+- [x] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
+
+## 完成记录（2026-08-24）
+
+- 审阅全部 18 张视觉参考，只采用公共文档层级、细线几何、方向关系、留白与低饱和色彩；未复制票证、身份、设施、运力或遥测表达。
+- 统一 Journey / My AUREN / context primitives，补齐中英文 stage、step、artifact、responsibility label，长文案在三视口均不截断。
+- 状态标题在每次合法推进后接收焦点；boundary 错误通过 `aria-invalid` / `aria-describedby` 关联字段；删除与清除 alertdialog 支持 Esc、Tab 循环和触发器焦点恢复。
+- focus ring 提升为 2px，并对两主题验证正文与主要动作至少 4.5:1；Full 只使用 6px 状态进入位移，Reduced/Static 无动画且内容顺序、操作能力不变。
+- no-JS 解除语言初始化遮罩，隐藏无法工作的本地交互 shell，同时显示五阶段、真实性边界和中英双语不可用原因。
+- `output/continuity-final/` 生成 21 个代表状态截图/结构检查；自动矩阵覆盖 1440/1024/390、EN/ZH、两主题、Full/Reduced/Static、键盘全流程、resume/export/delete/clear、error/draft/planned/corrupt/unavailable/loading、无脚本、overflow、坏图与运行时错误。
+- 78 项单元测试、TypeScript、53 页静态构建，以及 PLAN 04–07 四套浏览器回归均通过。
 
 ## 交接给第 09 批
 

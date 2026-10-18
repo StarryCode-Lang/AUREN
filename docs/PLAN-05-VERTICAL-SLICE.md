@@ -5,6 +5,8 @@ title: First Lunar Visit vertical slice
 executionFit: fits-one-run
 relativeEffort: 1.1
 blockedBy: [S1, S2, S3, S4]
+status: completed
+completedAt: 2026-08-24
 demoBoundary: A user can manually configure First Lunar Visit, confirm the simulation boundary, review a changed plan, complete the deterministic flow, and receive a recoverable Journey Brief.
 ---
 
@@ -99,15 +101,15 @@ src/lib/i18n.ts                         # 或 journey 专用 localized copy
 
 ## 验收
 
-- [ ] 非 AI 用户可从空状态完成到 Journey Brief。
-- [ ] 用户至少进行一次有后果选择和一次明确边界确认。
-- [ ] 两个 handoff profile 在 UI 中显示可解释的结构差异。
-- [ ] reload 后恢复当前 session 和阶段；语言/主题切换不重建 session。
-- [ ] Journey Brief 显示 SIMULATED、non-operational、本设备边界和未解决事项。
-- [ ] 返回修改会使 plan 按新参数重新生成，不保留陈旧结果。
-- [ ] 无 JS 时五阶段说明可读，交互区明确不可用且没有半工作按钮。
-- [ ] 390px 无横向溢出，键盘可完成主要表单，焦点顺序合理。
-- [ ] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
+- [x] 非 AI 用户可从空状态完成到 Journey Brief。
+- [x] 用户至少进行一次有后果选择和一次明确边界确认。
+- [x] 两个 handoff profile 在 UI 中显示可解释的结构差异。
+- [x] reload 后恢复当前 session 和阶段；语言/主题切换不重建 session。
+- [x] Journey Brief 显示 SIMULATED、non-operational、本设备边界和未解决事项。
+- [x] 返回修改会使 plan 按新参数重新生成，不保留陈旧结果。
+- [x] 无 JS 时五阶段说明可读，交互区明确不可用且没有半工作按钮。
+- [x] 390px 无横向溢出，键盘可完成主要表单，焦点顺序合理。
+- [x] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
 
 ## 浏览器矩阵
 
@@ -125,6 +127,14 @@ src/lib/i18n.ts                         # 或 journey 专用 localized copy
 - 第 06 批依赖 active/completed session selectors 与结果投影建立 My AUREN。
 - 第 07 批依赖一个稳定 `startJourney(command)` 或等价入口把 AI 预填接入同一 flow。
 - 交接时列出所有 UI 状态和仍未精修的视觉问题，避免后续把功能缺口当样式问题。
+
+## 完成记录
+
+- `/journey` 已连接 command → event → reducer → composer → versioned local store，从空状态可完成至 Journey Brief。
+- `RETURNED_TO_CONFIGURATION` 是显式领域事件；复核、已计划或完成记录返回修改时会清除旧确认、计划、结果和阶段状态，再生成新结构。
+- 首批 primitives 已实现：Journey Rail、Decision、Boundary、Change Summary、Handover Ledger 与 Journey Brief，公共五阶段和 no-JS 说明持续可读。
+- 浏览器矩阵覆盖 1440/1024/390、双语、双主题、Full/Reduced/Static、配置中 reload、minimal/guided 结构差异、完整完成和修改后新结果。
+- 稳定交接接口为 `startJourneySession`、`dispatchJourneyCommand`、`JourneyStore.saveSession` 和 storage snapshot；视觉细节继续由第 08 批统一精修。
 
 ## 推荐提交边界
 

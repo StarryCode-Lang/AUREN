@@ -4,6 +4,7 @@ storyId: S9
 title: System hardening, research gate, and Sites release
 executionFit: fits-one-run
 relativeEffort: 1.1
+status: completed
 blockedBy: [S1, S2, S3, S4, S5, S6, S7, S8]
 demoBoundary: The release candidate passes unit, contract, E2E, full-route, static-package, privacy, and knowledge gates; research and production deployment are either completed with evidence or explicitly pending external authorization.
 ---
@@ -133,12 +134,12 @@ Agent 可以准备脚本、观察表和结果归纳，但不能虚构参与者�
 
 ### Engineering complete
 
-- [ ] 全部 unit / contract / E2E 通过。
-- [ ] `npm run verify` 与 `npm run knowledge:check` 通过。
-- [ ] 全公开路由、legacy、cold navigation、静态/no-JS 通过。
-- [ ] 1440/1024/390、双语、双主题、Full/Reduced/Static 核心矩阵通过。
-- [ ] URL、storage、history、export 无原始 AI 输入和敏感字段。
-- [ ] `dist/client`、`dist/server/index.js`、`dist/.openai/hosting.json = {}` 完整。
+- [x] 全部 unit / contract / E2E 通过。
+- [x] `npm run verify` 与 `npm run knowledge:check` 通过。
+- [x] 全公开路由、legacy、cold navigation、静态/no-JS 通过。
+- [x] 1440/1024/390、双语、双主题、Full/Reduced/Static 核心矩阵通过。
+- [x] URL、storage、history、export 无原始 AI 输入和敏感字段。
+- [x] `dist/client`、`dist/server/index.js`、`dist/.openai/hosting.json = {}` 完整。
 
 ### Research complete
 
@@ -147,11 +148,20 @@ Agent 可以准备脚本、观察表和结果归纳，但不能虚构参与者�
 
 ### Release complete
 
-- [ ] 工作树和目标提交范围清楚。
+- [x] 工作树和目标提交范围清楚。
 - [ ] 使用已推送的完整 SHA 保存 Sites version。
 - [ ] 复用现有 AUREN Foundation Demo，不创建新 Sites 项目。
 - [ ] 用户明确授权生产部署。
 - [ ] 部署状态成功，生产 URL 做 cold smoke test。
+
+## 完成记录（2026-08-24）
+
+- Engineering complete：`npm run verify` 一次通过 Atlas、TypeScript、78 项 unit/contract、53 页静态构建、Continuity validator、9 项 Playwright E2E 和 knowledge check。
+- 全站回归从生成 sitemap 发现 44 条公开路由，完成中英文 88 次加载、5 条 legacy × 2 语言、20 次确定性乱序 cold navigation，并验证 Sites worker 的 clean HTML 与 `_rsc` 文本响应。
+- 21 个代表状态覆盖 1440/1024/390、EN/ZH、Moon White/Orbital Night、Full/Reduced/Static、键盘、对比度、no-JS、overflow、图片和运行时错误；隐私测试确认 URL、history、storage、export 不含原始 AI 输入或敏感字段。
+- `dist/client`、`dist/server/index.js` 与精确的 `dist/.openai/hosting.json = {}` 已由 validator 和 worker 测试共同验证。
+- 形成性研究包已完整移交，但真实参与者仍为 0/5，所以 Research 保持 pending；没有虚构参与者或理解结果。
+- 当前候选工作树范围已记录，但用户未授权 commit、push、Sites version 或生产部署；candidate SHA 为空，Release 保持 pending，未把基线 SHA 冒充候选 SHA。
 
 ## 阻塞处理
 

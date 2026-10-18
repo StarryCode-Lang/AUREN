@@ -1,6 +1,6 @@
 # AUREN
 
-AUREN 是一个连接探索档案、当前任务与未来跨世界服务概念的公共基础设施原型。当前产品为 `Lunar System 1.0`：以地月系统为主题的双语、响应式、概念型前端体验。
+AUREN 是一个连接探索档案、当前任务与未来跨世界服务概念的公共基础设施原型。当前工作树为 `Lunar System 2.0 RC`：以地月系统为主题的双语、响应式、概念型前端发布候选；生产发布仍需真实用户研究、已推送完整 SHA 与用户授权。
 
 ## 当前能力
 
@@ -8,6 +8,7 @@ AUREN 是一个连接探索档案、当前任务与未来跨世界服务概念�
 - 中文与英文界面
 - 首页 AI 规则路由入口
 - Explore、Services、Network、Company、Journal、Journey 和 My AUREN
+- 确定性 First Lunar Visit Journey、责任交接与本设备恢复/导出/删除
 - 探索档案与当前任务记录
 - 桌面、平板和移动端适配
 - Reduced Motion 与静态降级
@@ -25,6 +26,18 @@ npm run verify
 ```
 
 生产构建由 `scripts/prepare-static.mjs` 整理为 Sites 使用的 `dist/` 包装。`.openai/hosting.json` 已绑定现有 AUREN Foundation Demo。
+
+## 本地运行
+
+删除 Sites 后，网站仍可完全从本仓库运行，不需要托管服务。Windows 上可双击根目录的 `start-local.cmd`；也可以在项目目录运行：
+
+```text
+npm run local
+```
+
+首次在一台新电脑上运行时，先安装 Node.js 24，然后执行 `npm ci`。本地构建完成后，在浏览器打开 `http://127.0.0.1:4173`；保持命令窗口开启，按 `Ctrl+C` 停止。
+
+`npm run local` 会重新生成静态站点再启动，适合日常使用。若源码没有变化且 `dist/client` 已存在，可用 `npm run local:serve` 直接启动现有成品。Journey 与 My AUREN 数据仍只保存在当前浏览器的本地存储中。
 
 ## 目录职责
 

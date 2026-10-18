@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "candidate": "Lunar System 2.0 RC",
+  "complete": false,
+  "status": "pending-real-participants",
+  "requiredParticipants": 5,
+  "completedParticipants": 0,
+  "requiredPassingParticipants": 4,
+  "passingParticipants": 0,
+  "criteria": [
+    "nonOperational",
+    "causality",
+    "stageAndNext",
+    "resume"
+  ],
+  "stopSignalsMustBeRetained": true,
+  "participantResults": [],
+  "reason": "No real participant sessions have been authorized or supplied. Automated verification is not user research.",
+  "script": "docs/research/continuity-formative-test-script.md",
+  "observationTemplate": "docs/research/continuity-observation-template.md"
+}

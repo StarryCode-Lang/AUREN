@@ -5,6 +5,8 @@ title: My AUREN local Journey center
 executionFit: fits-one-run
 relativeEffort: 1.0
 blockedBy: [S4, S5]
+status: completed
+completedAt: 2026-08-24
 demoBoundary: A user can leave the Journey, return through My AUREN, resume or review it, export the simulated record, delete one session, and clear all local Journey data.
 ---
 
@@ -93,15 +95,15 @@ Local-only boundary
 
 ## 验收
 
-- [ ] 空状态不会制造账户预期，并能开始手动 Journey。
-- [ ] active session 可从 My AUREN 继续到原阶段。
-- [ ] completed session 可复核同一 Journey Brief。
-- [ ] export 内容与第 04 批 allow-list 一致，无原始 AI 输入或敏感字段。
-- [ ] 删除单条后其他 session 保留；clear all 后 reload 仍为空。
-- [ ] corrupt/unavailable 状态可理解、可 reset，不产生控制台错误。
-- [ ] Back/forward、语言、主题切换不破坏业务状态。
-- [ ] 1440/1024/390、双语、双主题、键盘流程通过。
-- [ ] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
+- [x] 空状态不会制造账户预期，并能开始手动 Journey。
+- [x] active session 可从 My AUREN 继续到原阶段。
+- [x] completed session 可复核同一 Journey Brief。
+- [x] export 内容与第 04 批 allow-list 一致，无原始 AI 输入或敏感字段。
+- [x] 删除单条后其他 session 保留；clear all 后 reload 仍为空。
+- [x] corrupt/unavailable 状态可理解、可 reset，不产生控制台错误。
+- [x] Back/forward、语言、主题切换不破坏业务状态。
+- [x] 1440/1024/390、双语、双主题、键盘流程通过。
+- [x] `npm run test:unit`、`npm run typecheck`、`npm run build`、`npm run knowledge:check` 通过。
 
 ## 演示方式
 
@@ -110,6 +112,14 @@ Local-only boundary
 ## 交接给第 08 / 09 批
 
 交接所有本地数据操作的可访问名称、确认流程和状态。第 08 批只精修表达，不改变删除语义；第 09 批对真实底层清除和 export privacy 做 E2E。
+
+## 完成记录
+
+- `/my-auren` 已成为 `LOCAL DEVICE / SIMULATED` 控制面，呈现 active、completed、其他记录与有意义空状态，不提供登录、个人资料或云同步暗示。
+- `ResumeCard`、`StateMarker`、`LocalDataControls` 直接订阅 JourneyStore snapshot；resume/review 先设置 active ID，再执行完整页面导航。
+- Export 使用第 04 批 allow-list；delete one、clear all、corrupt reset 与 unavailable fallback 均使用现有 store API，没有页面级 localStorage 复制逻辑。
+- 浏览器演示建立一条 active 与一条 completed 记录，覆盖 review/resume、back/forward、下载内容、Esc 取消、单条删除、全部清除后 reload、偏好隔离、损坏值保留至 reset，以及 1024/390 双语主题状态。
+- 稳定交接名称为 `open-completed`、`open-in_progress`、`export-journeys`、`delete-*`、`clear-journeys`、`reset-corrupt`；第 08 批只能精修表达，不改变删除范围。
 
 ## 推荐提交边界
 
