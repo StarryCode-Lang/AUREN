@@ -27,6 +27,7 @@
 - `docs/PLAN.md` 中的本机绝对路径改为仓库相对链接。
 - `skills-lock.json` 仅保留仓库内实际存在的技能条目。
 - Graphify 由必需工具调整为可选的本地分析工具，`graphify-out/` 不再随仓库发布。
+- GitHub Actions 升级到 `actions/checkout@v7` 与 `actions/setup-node@v7`，移除 Node.js 20 运行时弃用告警。
 
 ### Not included
 

@@ -32,6 +32,7 @@
     "status": "source-published-to-github-production-deployment-not-authorized",
     "productionDeploymentAuthorized": false,
     "candidateCommitSha": "729311459e5bf19fd108ab93891b598e50ed5427",
+    "candidateCommitShaScope": "Commit whose tree passed npm run verify locally and in GitHub Actions. Later commits on main touch only release records and CI configuration, so this SHA stays an ancestor of main HEAD. Publish with a full SHA that is actually pushed.",
     "publishedRepository": "https://github.com/StarryCode-Lang/AUREN",
     "publishedBranch": "main",
     "productionUrlVerified": false

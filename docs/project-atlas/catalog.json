@@ -18,8 +18,8 @@
     "generatedGraph": "graphify-out/graph.json"
   },
   "observed": {
-    "updatedAt": "2026-12-03T06:23:03.869Z",
-    "commit": "729311459e5bf19fd108ab93891b598e50ed5427",
+    "updatedAt": "2026-12-03T06:27:00.257Z",
+    "commit": "4b2536c86c55ab96e461f491627ad5f314789386",
     "sourceFiles": 109,
     "pageEntries": 28,
     "publicAssets": 23,
@@ -716,6 +716,19 @@
         "docs/release/continuity-release-candidate.md",
         "docs/repository-policy.md",
         "docs/project-atlas/catalog.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T06:27:00.256Z",
+      "type": "maintenance",
+      "summary": "升级 CI 到 actions/checkout@v7 与 actions/setup-node@v7（node24 运行时），并写清候选 SHA 的语义：记录的是通过 verify 的源码提交，其后仅有发布记录与 CI 配置提交",
+      "status": "completed",
+      "files": [
+        ".github/workflows/ci.yml",
+        "docs/release/continuity-release-status.json",
+        "docs/release/continuity-release-candidate.md",
+        "docs/repository-policy.md",
+        "CHANGELOG.md"
       ]
     }
   ]

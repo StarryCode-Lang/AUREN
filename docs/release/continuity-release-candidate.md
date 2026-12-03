@@ -19,8 +19,11 @@ repository-wide cleanup, ignore rules and documentation work.
 - pushed full SHA: **the same value**, available on `main`;
 - production deployment: **not authorized and not attempted**.
 
-The SHA above is the commit whose tree passed `npm run verify`. It is also recorded in
-`docs/release/continuity-release-status.json` and `docs/repository-policy.md`.
+The SHA above is the commit whose tree passed `npm run verify` locally and in GitHub Actions.
+It is also recorded in `docs/release/continuity-release-status.json` and
+`docs/repository-policy.md`. Commits pushed after it contain only release records and CI
+configuration; they do not change product source. A Sites version must therefore use a full SHA
+that is actually pushed to `main` — normally the current `main` HEAD — and not the baseline HEAD.
 
 Publishing the source to GitHub is not a Sites deployment. Saving a Sites version and deploying
 still require explicit user authorization and must use the pushed full SHA of the release
@@ -44,8 +47,9 @@ Pending. No real participant was invented. Use the script and template under `do
 Source publication is complete: the repository is public on GitHub and the candidate SHA is
 recorded. Deployment remains pending. Required sequence after user authorization:
 
-1. confirm the recorded candidate SHA is still the verified `main` HEAD;
-2. rerun `npm run verify` from that SHA;
+1. confirm the recorded candidate SHA is an ancestor of the current `main` HEAD, and that
+   later commits only touched release records and CI configuration;
+2. rerun `npm run verify` from the SHA that will actually be published;
 3. save a Sites version against the existing AUREN Foundation Demo;
 4. deploy only with explicit user authorization;
 5. cold-smoke the production URL, clean routes, language links, Journey/My AUREN, and `_rsc` behavior;
