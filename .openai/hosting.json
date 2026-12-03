@@ -1,6 +1,0 @@
-{
-  "project_id": "appgprj_6a62eda8cccc8191888b82beac4e34cd",
-  "framework": "static",
-  "build_command": "npm run build",
-  "output_dir": "dist"
-}

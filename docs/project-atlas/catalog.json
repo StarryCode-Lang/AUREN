@@ -18,9 +18,9 @@
     "generatedGraph": "graphify-out/graph.json"
   },
   "observed": {
-    "updatedAt": "2026-12-03T06:30:29.497Z",
-    "commit": "27fc8c9fc8c423d8e9c14d467f1bb195324b377b",
-    "sourceFiles": 109,
+    "updatedAt": "2026-12-03T06:55:48.884Z",
+    "commit": "9abd9707be2e06c9a917f6479c585fc4ca3de9ee",
+    "sourceFiles": 110,
     "pageEntries": 28,
     "publicAssets": 23,
     "registeredRoutes": [
@@ -349,9 +349,9 @@
       "scope": "delivery",
       "implementation": [
         "next.config.ts",
-        "scripts/prepare-static.mjs",
-        ".openai/hosting.json"
-      ]
+        "scripts/prepare-static.mjs"
+      ],
+      "note": "Sites 托管绑定 .openai/hosting.json 是本机配置，不随仓库发布；构建产物 dist/.openai/hosting.json 由 scripts/prepare-static.mjs 生成。"
     }
   ],
   "activity": [
@@ -741,6 +741,28 @@
         "docs/release/continuity-release-candidate.md",
         "docs/repository-policy.md",
         "CHANGELOG.md",
+        "docs/project-atlas/catalog.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T06:55:48.883Z",
+      "type": "maintenance",
+      "summary": "大幅精简仓库结构：.codex/、.openai/、.graphifyignore、skills-lock.json 退出版本控制（仍保留在本机）；mdx-components.tsx 移入 src/、start-local.cmd 移入 scripts/、贡献与治理文档移入 docs/；删除已完成的九批执行计划与执行索引；知识门禁收敛为单一 Atlas 索引，删除 scripts/knowledge.mjs；根目录只保留构建与工具链必需配置",
+      "status": "completed",
+      "files": [
+        "README.md",
+        "AGENTS.md",
+        ".gitignore",
+        "package.json",
+        "scripts/project-atlas.mjs",
+        "src/mdx-components.tsx",
+        "scripts/start-local.cmd",
+        "docs/README.md",
+        "docs/CONTRIBUTING.md",
+        "docs/CHANGELOG.md",
+        "docs/SECURITY.md",
+        "docs/repository-policy.md",
+        "docs/project-atlas/README.md",
         "docs/project-atlas/catalog.json"
       ]
     }

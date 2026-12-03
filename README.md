@@ -49,7 +49,7 @@ npm run dev
 
 ### 不依赖托管服务的本地运行
 
-Windows 上可双击根目录的 `start-local.cmd`；或在项目目录运行：
+Windows 上可双击 `scripts/start-local.cmd`；或在项目目录运行：
 
 ```text
 npm run local
@@ -69,53 +69,53 @@ npm run local
 | `npm run build` | 静态构建并生成 Sites 包 |
 | `npm run validate:continuity` | Continuity 契约校验 |
 | `npm run test:e2e` | Playwright 端到端测试 |
-| `npm run verify` | **权威门禁**：Atlas、类型、单测、构建、契约、E2E、知识一致性 |
+| `npm run verify` | **权威门禁**：类型、单测、构建、契约、E2E 与知识一致性 |
 | `npm run clean` | 清除可重新生成的构建、测试与分析产物 |
-| `npm run knowledge:update` | 同步 Project Atlas 与（可选的）知识图谱 |
+| `npm run knowledge:update` | 同步 Project Atlas 索引 |
 | `npm run knowledge:check` | 校验知识索引一致性 |
 
 ## 仓库结构
 
 ```text
-src/app/          Next.js 页面、路由与全局样式
-src/components/   页面组件、布局、全局 Provider、动效和 UI 原语
-src/content/      记录、栏目、服务、Journey 与页面关系内容
-src/lib/          系统配置、国际化、路由、领域与 Journey 引擎
-public/assets/    网站运行时视觉素材
-docs/             规划、Project Atlas、发布与研究记录
-scripts/          构建、校验、知识同步与清理脚本
-tests/            单元、契约、浏览器与 E2E 测试
-design/           视觉参考图（本地保留，不随仓库发布）
+src/            Next.js 页面、组件、内容模型与基础设施
+public/assets/  网站运行时视觉素材
+docs/           设计、治理、发布与研究记录
+scripts/        构建、校验与清理脚本
+tests/          单元、契约、浏览器与 E2E 测试
+.github/        GitHub Actions 工作流
 ```
+
+根目录只保留构建与工具链必需的配置。Agent 工具状态、平台托管绑定、知识图谱产物和视觉参考图
+都是本机内容，不随仓库发布；完整清单见
+[docs/repository-policy.md](docs/repository-policy.md)。
 
 ## 文档索引
 
 | 文档 | 内容 |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | 项目范围、工程约束与验收规则 |
+| [docs/README.md](docs/README.md) | 文档目录索引 |
 | [docs/PLAN.md](docs/PLAN.md) | Lunar System 2.0 Continuity 的产品设计与范围 |
-| [docs/PLAN-EXECUTION-INDEX.md](docs/PLAN-EXECUTION-INDEX.md) | 九批执行拆分与依赖顺序 |
 | [docs/project-atlas/README.md](docs/project-atlas/README.md) | Project Atlas 协议与架构决定 |
 | [docs/release/continuity-verification-ledger.md](docs/release/continuity-verification-ledger.md) | 需求到证据的验收台账 |
 | [docs/release/continuity-release-candidate.md](docs/release/continuity-release-candidate.md) | 发布候选状态与外部门槛 |
 | [docs/research/continuity-formative-test-script.md](docs/research/continuity-formative-test-script.md) | 形成性测试脚本 |
 | [docs/repository-policy.md](docs/repository-policy.md) | 仓库纳入与排除内容、敏感信息边界、发布分层 |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献流程与提交约定 |
-| [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
-| [SECURITY.md](SECURITY.md) | 漏洞报告方式与信任边界 |
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | 贡献流程与提交约定 |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | 版本变更记录 |
+| [docs/SECURITY.md](docs/SECURITY.md) | 漏洞报告方式与信任边界 |
 
 ## 知识索引
 
-Project Atlas 位于 `docs/project-atlas/`，记录功能语义、状态、事实入口和任务进度，是入库的
-事实来源。Graphify 是**可选的本地分析工具**，用于生成代码与文档关系；未安装时相关步骤会被
-跳过而不会让门禁失败。详见 [docs/project-atlas/README.md](docs/project-atlas/README.md)。
+Project Atlas 位于 `docs/project-atlas/`，记录功能语义、状态、事实入口和任务进度，是随仓库
+提交的唯一知识索引。Graphify 属于仓库之外的可选本地分析工具：本仓库不包含它的配置、Skill
+或生成产物。详见 [docs/project-atlas/README.md](docs/project-atlas/README.md)。
 
 ## 验证与门禁
 
 `npm run verify` 是唯一权威命令，依次执行：
 
 ```text
-Atlas 检查 → 类型检查 → 单元与契约测试 → 静态构建 → Continuity 契约校验 → E2E → 知识一致性
+类型检查 → 单元与契约测试 → 静态构建 → Continuity 契约校验 → E2E → 知识一致性
 ```
 
 发布候选还必须在 1440px / 1024px / 390px、中英文、Moon White 与 Orbital Night、Reduced Motion

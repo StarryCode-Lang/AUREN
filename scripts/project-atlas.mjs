@@ -49,11 +49,9 @@ function graphStats() {
   const path = join(root, "graphify-out", "graph.json");
   if (!existsSync(path)) return { version: null, nodes: null, edges: null };
   const graph = JSON.parse(readFileSync(path, "utf8"));
-  const versionPath = join(root, ".codex", "skills", "graphify", ".graphify_version");
   const nodes = Array.isArray(graph.nodes) ? graph.nodes.length : Object.keys(graph.nodes ?? {}).length;
   const edges = Array.isArray(graph.edges) ? graph.edges.length : Array.isArray(graph.links) ? graph.links.length : Object.keys(graph.edges ?? {}).length;
-  const installedVersion = existsSync(versionPath) ? readFileSync(versionPath, "utf8").trim() : null;
-  return { version: graph.version ?? graph.graphify_version ?? installedVersion, nodes, edges };
+  return { version: graph.version ?? graph.graphify_version ?? null, nodes, edges };
 }
 
 function registeredRoutes() {

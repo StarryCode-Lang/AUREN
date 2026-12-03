@@ -9,12 +9,13 @@
 | --- | --- | --- |
 | `src/` | Next.js 页面、组件、内容模型与基础设施 | 唯一的产品源码来源 |
 | `public/assets/` | 网站运行时视觉素材 | 站点运行必需，随仓库发布 |
-| `docs/` | 规划、Atlas、发布与研究记录 | 产品语义与事实入口 |
-| `scripts/` | 构建、静态打包、校验与知识同步脚本 | 发布链路的可执行部分 |
+| `docs/` | 设计、治理、发布与研究记录 | 产品语义与事实入口 |
+| `scripts/` | 构建、静态打包、校验与清理脚本 | 发布链路的可执行部分 |
 | `tests/` | 单元、契约、浏览器与 E2E 测试 | 验收证据 |
-| `.openai/hosting.json` | 现有 Sites 项目的托管绑定 | 仅含项目标识与框架声明，不含凭据 |
-| `.codex/` | 项目本地 Graphify Skill 与 Hook | 记录工具链约定 |
+| `.github/` | GitHub Actions 工作流 | 权威门禁的自动执行 |
 | 根配置文件 | `package.json`、`next.config.ts`、`tsconfig.json` 等 | 构建与类型入口 |
+
+根目录只保留构建与工具链必需的配置；其余文档全部收在 `docs/` 下。
 
 ## 2. 不纳入版本控制的内容
 
@@ -24,20 +25,46 @@
 | `.next/`、`out/`、`dist/` | Next.js 构建与静态打包产物 | 无 | `npm run build` |
 | `output/` | 界面截图与人工验收证据 | 无 | 重新执行浏览器验收脚本 |
 | `test-results/`、`playwright-report/`、`coverage/` | 测试运行产物 | 无 | 重新执行测试 |
-| `graphify-out/` | 本地生成的知识图谱，随代码变化可完全重建 | 仓库中没有图谱文件；Atlas 仍然有效 | 安装 graphify 后运行 `npm run knowledge:update` |
-| `design/visual-references/` | 内部视觉语言参考图（18 张，约 59 MB），不是产品需求或运行时素材 | 公开仓库不含参考图 | 由项目维护者单独留存 |
+| `.codex/` | 本机 Agent Skill 与 Hook | 不影响构建与门禁 | 重新安装对应 Skill |
 | `.agents/` | 本机安装的 GSAP 开发规范 | 不影响构建 | 重新安装对应 Skill |
+| `.openai/` | 平台托管绑定，见下方说明 | 不影响构建 | 见下方说明 |
+| `.graphifyignore`、`skills-lock.json`、`graphify-out/` | 本机分析工具的配置、清单与产物 | 不影响构建 | 本机工具重新生成 |
+| `design/visual-references/` | 内部视觉语言参考图（18 张，约 59 MB），不是产品需求或运行时素材 | 公开仓库不含参考图 | 由项目维护者单独留存 |
 | `.env`、`.env.*` | 可能包含凭据 | 公开仓库不含任何环境变量文件 | 自行创建 |
 
-排除规则集中在 `.gitignore`，分析工具的等价规则集中在 `.graphifyignore`。
+排除规则集中在 `.gitignore`。
+
+### Sites 托管绑定（推送前必读）
+
+`.openai/hosting.json` 只声明托管绑定，不是产品源码，因此不入库；文件本身仍保留在本机。
+它绑定的是现有 AUREN Foundation Demo：
+
+```json
+{
+  "project_id": "appgprj_6a62eda8cccc8191888b82beac4e34cd",
+  "framework": "static",
+  "build_command": "npm run build",
+  "output_dir": "dist"
+}
+```
+
+**把它移出版本控制后，向 `sites` 远端推送会一并删除远端的绑定。** 若要保存 Sites 版本或部署，
+必须先在本地恢复该文件并把它临时纳入提交，再推送 `sites`。本仓库的静态构建产物
+`dist/.openai/hosting.json` 由 `scripts/prepare-static.mjs` 直接生成为 `{}`，不受影响。
+
+### 已删除的仓库内容
+
+| 删除项 | 原因 | 结论保留在 |
+| --- | --- | --- |
+| `docs/PLAN-01` 到 `docs/PLAN-09`、`docs/PLAN-EXECUTION-INDEX.md` | 九批执行计划已全部完成，保留会让过期计划被当成当前需求 | [PLAN.md](PLAN.md)、[发布台账](release/continuity-verification-ledger.md)、Atlas 活动记录 |
+| `scripts/knowledge.mjs` | 知识门禁收敛为单一索引，直接调用 Project Atlas | `scripts/project-atlas.mjs` |
+| `.codex/`、`.openai/`、`.graphifyignore`、`skills-lock.json` | 本机工具状态与平台绑定，不是产品源码 | 本机文件仍在磁盘上 |
 
 ## 3. 敏感信息边界
 
 - 仓库不包含任何密钥、令牌、证书、真实账户数据或身份信息。
-- `.openai/hosting.json` 只声明 `project_id`、`framework`、`build_command` 和
-  `output_dir`，不含访问凭据。
-- Journey 与 My AUREN 的运行数据只保存在访问者浏览器本地存储中，不写入仓库、
-  URL、日志或分析系统。
+- 托管绑定只声明 `project_id`、`framework`、`build_command` 和 `output_dir`，不含访问凭据。
+- Journey 与 My AUREN 的运行数据只保存在访问者浏览器本地存储中，不写入仓库、URL、日志或分析系统。
 - AI 入口不保存用户原始输入，只写入白名单内的确定性参数。
 
 ## 4. 发布分层
@@ -58,11 +85,11 @@
 | 工具 | 是否必需 | 缺失时的行为 |
 | --- | --- | --- |
 | Node.js ≥ 24 与 npm | 必需 | 无法安装依赖、构建与测试 |
-| Graphify CLI | 可选 | `npm run knowledge:check` 跳过图谱步骤，只校验 Project Atlas，门禁仍然通过 |
 | Playwright Chromium | E2E 必需 | `npm run test:e2e` 无法运行；CI 中由 `npx playwright install --with-deps chromium` 安装 |
+| Graphify CLI | 不属于仓库 | 完全不需要；知识门禁只校验 Project Atlas |
 
-`.codex/hooks.json` 通过 `node scripts/knowledge.mjs hook-check` 调用图谱检查，该包装在
-graphify 缺失时静默退出，因此未安装 graphify 的克隆不会在每次命令执行时失败。
+知识索引只有一套：`npm run knowledge:update` 同步 Project Atlas，`npm run knowledge:check`
+校验它。Graphify 的配置、Skill 与产物都不在仓库内，也不参与门禁。
 
 ## 6. 历史记录发布决定
 
@@ -74,8 +101,8 @@ graphify 缺失时静默退出，因此未安装 graphify 的克隆不会在每�
   JWT、私钥块、赋值型 secret），命中数为 0。
 - 历史最大对象为 `public/assets/` 下的站点素材（约 6.7 MB 以内），仓库体积可控。
 
-历史中包含已删除的 `design/standards/`、`design/README.md`、`.superdesign/` 和旧目录结构。
-这些只是过程记录，**不是当前需求来源**；当前事实来源见 `AGENTS.md` §2。
+历史中包含已删除的 `design/standards/`、`design/README.md`、`.superdesign/`、九批执行计划和
+旧目录结构。这些只是过程记录，**不是当前需求来源**；当前事实来源见 `AGENTS.md` §2。
 
 ### 发布记录
 
@@ -98,6 +125,6 @@ graphify 缺失时静默退出，因此未安装 graphify 的克隆不会在每�
 ```text
 git ls-files              # 实际入库文件
 git status --ignored      # 本地被排除内容
-npm run knowledge:check   # Atlas 与可选图谱一致性
+npm run knowledge:check   # Project Atlas 一致性
 npm run verify            # 完整工程门禁
 ```

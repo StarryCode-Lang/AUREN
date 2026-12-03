@@ -28,14 +28,20 @@ desktop.ini
 .vscode/
 *.swp
 
-# Local-only tooling state
+# Agent and platform-local tooling state
 .agents/
+.codex/
 .codegraph/
 .omo/
 /archive/
 *.local
 
-# Graphify knowledge graph: local, regenerable analysis output, not a published artifact
+# Platform hosting binding: machine-local Sites project binding, not source
+.openai/
+
+# Graphify tool configuration, lock file and local analysis output
+.graphifyignore
+skills-lock.json
 graphify-out/
 
 # Visual references: internal visual-language references, not product requirements

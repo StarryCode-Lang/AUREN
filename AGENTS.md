@@ -104,38 +104,33 @@ npm run build
 
 ## 8. 发布与清理
 
-`.openai/hosting.json` 绑定现有 AUREN Foundation Demo，不要创建新的 Sites 项目。
+Sites 托管绑定 `.openai/hosting.json` 是本机配置，不随仓库发布；它绑定现有 AUREN Foundation Demo，不要创建新的 Sites 项目。仓库纳入与排除规则见 `docs/repository-policy.md`。
 
 `.next/`、`out/` 和 `dist/` 是可重新生成目录，完成发布验证后可以清理，`npm run clean` 会统一清除这些可重建目录。不要把 `node_modules/`、`public/assets/`、`design/visual-references/`、`.git/` 或托管配置当作垃圾文件删除。
 
 每次开发任务结束前都必须执行一次项目清理：检查主目录和各级目录，删除本次或过去迭代留下且已确认无用的构建产物、测试输出、截图、日志、缓存、临时备份、空目录和失效引用。先核对引用、用途、可重建性与当前 Git 改动，不得删除仍在使用的源码、配置、测试、文档、运行素材、视觉参考、知识索引或用户改动。若构建产物本身是本次明确交付物，应保留到交付或发布验证完成，再执行清理。
 
-## 9. Project Atlas 与 Graphify
+## 9. Project Atlas 与知识索引
 
-Project Atlas 位于 `docs/project-atlas/`，负责产品语义、功能状态、事实入口和任务进度，是随仓库提交的事实来源，必须随项目任务维护。
+Project Atlas 位于 `docs/project-atlas/`，负责产品语义、功能状态、事实入口和任务进度，是随仓库提交的唯一知识索引，必须随项目任务维护。
 
-Graphify 是可选的本地分析工具，生成 `graphify-out/` 下的代码与文档关系和查询记忆。`graphify-out/` 不随仓库发布，可由 `npm run knowledge:update` 完全重建。未安装 graphify 时，`npm run knowledge:check` 跳过图谱步骤、只校验 Project Atlas，不会让门禁失败；已安装时图谱步骤照常执行。
+Graphify 属于仓库之外的可选本地分析工具。本仓库不包含它的配置、Skill、Hook 或 `graphify-out/` 产物；本机安装了 graphify 时可以直接用它定位代码关系，没有安装时直接检索源码即可，两种情况都不影响门禁。
 
 每次 AUREN 对话或任务：
 
-1. 开始前阅读 `docs/project-atlas/README.md` 与 `catalog.json`；已安装 graphify 时运行 `graphify reflect --if-stale`。
-2. 代码库问题优先用 `graphify query/path/explain` 定位，再核对源码；不得只凭 Atlas 或图谱断言功能存在。
+1. 开始前阅读 `docs/project-atlas/README.md` 与 `catalog.json`。
+2. 代码库问题优先用 `graphify query/path/explain` 定位（本机已安装 graphify 时），再核对源码；不得只凭 Atlas 或图谱断言功能存在。
 3. 结束前用 `node scripts/project-atlas.mjs log ...` 记录结果。
 4. 源码、配置、文档或素材引用有变化时运行 `npm run knowledge:update`。
-5. 已安装 graphify 时，用 `graphify save-result` 保存可复用结论；无论是否安装，最后都运行 `npm run knowledge:check`。
+5. 最后运行 `npm run knowledge:check`。
 
-完整命令、参数与冲突优先级见 `docs/project-atlas/README.md`。除非用户明确禁止写入，否则分析型任务也应留下简洁 activity 与 Graphify memory；不把完整对话、敏感信息或大段输出写入索引。
+完整命令、参数与冲突优先级见 `docs/project-atlas/README.md`。除非用户明确禁止写入，否则分析型任务也应留下简洁 activity；不把完整对话、敏感信息或大段输出写入索引。
 
-### Graphify 工具规则
+### Graphify 使用规则
 
-When graphify is installed, this project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships. The directory is generated locally and is not committed to the repository.
+本机安装了 graphify 时，`graphify-out/` 是本地生成的知识图谱，提供 god node、社区结构和跨文件关系：
 
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
-
-Rules:
-- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- If graphify is not installed, skip the graph commands silently: the Project Atlas and the source code remain the source of truth.
+- 代码问题先运行 `graphify query "<question>"`；用 `graphify path "<A>" "<B>"` 查关系，用 `graphify explain "<concept>"` 查单一概念。返回的是收敛后的子图。
+- 只有在 `graphify-out/graph.json` 存在时才依赖图谱；否则以源码为准。
+- 图谱过期或范围不符时直接重建（`graphify update .`），不要凭过期图谱断言功能存在。
+- 没有安装 graphify 时静默跳过这些命令，Project Atlas 与源码始终是事实来源。

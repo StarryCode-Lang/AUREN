@@ -40,11 +40,9 @@
     "test:continuity-experience:browser": "node tests/browser/continuity-experience-smoke.mjs",
     "test:e2e": "playwright test",
     "validate:continuity": "node scripts/validate-continuity.mjs",
-    "atlas:update": "node scripts/project-atlas.mjs update",
-    "atlas:check": "node scripts/project-atlas.mjs check",
-    "knowledge:update": "node scripts/knowledge.mjs update",
-    "knowledge:check": "node scripts/knowledge.mjs check",
-    "verify": "npm run atlas:check && npm run typecheck && npm run test:unit:ci && npm run build && npm run validate:continuity && npm run test:e2e && npm run knowledge:check"
+    "knowledge:update": "node scripts/project-atlas.mjs update",
+    "knowledge:check": "node scripts/project-atlas.mjs check",
+    "verify": "npm run typecheck && npm run test:unit:ci && npm run build && npm run validate:continuity && npm run test:e2e && npm run knowledge:check"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
