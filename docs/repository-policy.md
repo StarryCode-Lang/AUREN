@@ -25,10 +25,10 @@
 | `.next/`、`out/`、`dist/` | Next.js 构建与静态打包产物 | 无 | `npm run build` |
 | `output/` | 界面截图与人工验收证据 | 无 | 重新执行浏览器验收脚本 |
 | `test-results/`、`playwright-report/`、`coverage/` | 测试运行产物 | 无 | 重新执行测试 |
-| `.codex/` | 本机 Agent Skill 与 Hook | 不影响构建与门禁 | 重新安装对应 Skill |
-| `.agents/` | 本机安装的 GSAP 开发规范 | 不影响构建 | 重新安装对应 Skill |
+| `.codex/` | 已退役的 Graphify Skill 与 Hook，已从本机删除 | 不影响构建与门禁 | 需要时重新安装 |
+| `.agents/` | 本机安装的 GSAP 开发规范与其清单（`.agents/skills-lock.json`） | 不影响构建 | 重新安装对应 Skill |
 | `.openai/` | 平台托管绑定，见下方说明 | 不影响构建 | 见下方说明 |
-| `.graphifyignore`、`skills-lock.json`、`graphify-out/` | 本机分析工具的配置、清单与产物 | 不影响构建 | 本机工具重新生成 |
+| `graphify-out/` | 本机分析工具的产物 | 不影响构建 | 本机工具重新生成 |
 | `design/visual-references/` | 内部视觉语言参考图（18 张，约 59 MB），不是产品需求或运行时素材 | 公开仓库不含参考图 | 由项目维护者单独留存 |
 | `.env`、`.env.*` | 可能包含凭据 | 公开仓库不含任何环境变量文件 | 自行创建 |
 
@@ -48,9 +48,18 @@
 }
 ```
 
-**把它移出版本控制后，向 `sites` 远端推送会一并删除远端的绑定。** 若要保存 Sites 版本或部署，
-必须先在本地恢复该文件并把它临时纳入提交，再推送 `sites`。本仓库的静态构建产物
-`dist/.openai/hosting.json` 由 `scripts/prepare-static.mjs` 直接生成为 `{}`，不受影响。
+该文件仍然留在本机，只是被 `.gitignore` 排除。**因为它不在版本控制中，向 `sites` 远端推送会
+一并删除远端的绑定。** 若要保存 Sites 版本或部署，按下面的顺序临时纳入提交：
+
+```text
+git add -f .openai/hosting.json
+git commit -m "chore(sites): bind hosting project"
+git push sites main
+git rm --cached .openai/hosting.json
+```
+
+本仓库的静态构建产物 `dist/.openai/hosting.json` 由 `scripts/prepare-static.mjs` 直接生成为 `{}`，
+不受影响。
 
 ### 已删除的仓库内容
 
@@ -58,7 +67,7 @@
 | --- | --- | --- |
 | `docs/PLAN-01` 到 `docs/PLAN-09`、`docs/PLAN-EXECUTION-INDEX.md` | 九批执行计划已全部完成，保留会让过期计划被当成当前需求 | [PLAN.md](PLAN.md)、[发布台账](release/continuity-verification-ledger.md)、Atlas 活动记录 |
 | `scripts/knowledge.mjs` | 知识门禁收敛为单一索引，直接调用 Project Atlas | `scripts/project-atlas.mjs` |
-| `.codex/`、`.openai/`、`.graphifyignore`、`skills-lock.json` | 本机工具状态与平台绑定，不是产品源码 | 本机文件仍在磁盘上 |
+| `.codex/`、`.openai/`、`.graphifyignore`、`skills-lock.json` | 本机工具状态与平台绑定，不是产品源码 | 本机文件仍在磁盘上；`.codex/` 与 `.graphifyignore` 已删除 |
 
 ## 3. 敏感信息边界
 
@@ -87,6 +96,7 @@
 | Node.js ≥ 24 与 npm | 必需 | 无法安装依赖、构建与测试 |
 | Playwright Chromium | E2E 必需 | `npm run test:e2e` 无法运行；CI 中由 `npx playwright install --with-deps chromium` 安装 |
 | Graphify CLI | 不属于仓库 | 完全不需要；知识门禁只校验 Project Atlas |
+| GSAP 开发 Skill（`.agents/`） | 本机可选 | 只影响 AI 辅助开发，不影响构建 |
 
 知识索引只有一套：`npm run knowledge:update` 同步 Project Atlas，`npm run knowledge:check`
 校验它。Graphify 的配置、Skill 与产物都不在仓库内，也不参与门禁。

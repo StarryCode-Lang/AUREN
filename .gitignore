@@ -39,9 +39,7 @@ desktop.ini
 # Platform hosting binding: machine-local Sites project binding, not source
 .openai/
 
-# Graphify tool configuration, lock file and local analysis output
-.graphifyignore
-skills-lock.json
+# Local analysis output (graphify and similar tools)
 graphify-out/
 
 # Visual references: internal visual-language references, not product requirements
