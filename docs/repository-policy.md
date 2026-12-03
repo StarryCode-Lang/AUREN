@@ -110,12 +110,12 @@
 | --- | --- |
 | 远程仓库 | `https://github.com/StarryCode-Lang/AUREN` |
 | 分支 | `main` |
-| 发布 commit SHA | `27fc8c9fc8c423d8e9c14d467f1bb195324b377b` |
+| 发布 commit SHA | `59f117604e2806d471524ece526cb6388dcd8acc` |
 | 许可证 | MIT |
 | 形成性用户研究 | 0/5，未完成 |
 | 生产部署 | 未授权，未执行 |
 
-该 SHA 的树在本地通过了 `npm run verify`，其 GitHub Actions 运行 `47050136785` 结论为
+该 SHA 的树在本地通过了 `npm run verify`，其 GitHub Actions 运行 `47053873245` 结论为
 `success`。记录该 SHA 的提交本身只改发布记录、不改产品源码，因此记录的 SHA 仍是 `main`
 的祖先而非 HEAD。发布时必须使用一个真正已推送到 `main` 的完整 SHA，通常是当时的
 `main` HEAD。

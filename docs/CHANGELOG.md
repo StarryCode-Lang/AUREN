@@ -29,7 +29,7 @@
 - 知识门禁收敛为单一索引：`npm run knowledge:update` 与 `npm run knowledge:check`
   直接驱动 Project Atlas，Graphify 退出仓库范围。
 - GitHub Actions 升级到 `actions/checkout@v7` 与 `actions/setup-node@v7`，移除 Node.js 20 运行时弃用告警。
-- 发布记录中的候选 SHA 修正为 CI 真正跑绿的提交 `27fc8c9`，并写明各次 Actions 运行的实际结论。
+- 发布记录中的候选 SHA 始终指向 CI 真正跑绿的那次提交，而不是被并发组取消的运行。
 
 ### Removed
 

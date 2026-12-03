@@ -15,12 +15,12 @@ The release candidate source has been committed and published to the public GitH
 repository `https://github.com/StarryCode-Lang/AUREN` on the `main` branch, including the
 repository-wide cleanup, ignore rules and documentation work.
 
-- candidate commit SHA: `27fc8c9fc8c423d8e9c14d467f1bb195324b377b`;
+- candidate commit SHA: `59f117604e2806d471524ece526cb6388dcd8acc`;
 - pushed full SHA: **the same value**, available on `main`;
 - production deployment: **not authorized and not attempted**.
 
 The SHA above is the commit whose tree passed `npm run verify` locally and in GitHub Actions
-run `47050136785` (conclusion `success`). It is also recorded in
+run `47053873245` (conclusion `success`). It is also recorded in
 `docs/release/continuity-release-status.json` and `docs/repository-policy.md`. The commit that
 writes this SHA back contains release records only and does not change product source, so the
 recorded SHA stays an ancestor of `main` HEAD. A Sites version must use a full SHA that is
