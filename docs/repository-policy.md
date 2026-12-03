@@ -83,15 +83,15 @@ graphify 缺失时静默退出，因此未安装 graphify 的克隆不会在每�
 | --- | --- |
 | 远程仓库 | `https://github.com/StarryCode-Lang/AUREN` |
 | 分支 | `main` |
-| 发布 commit SHA | `729311459e5bf19fd108ab93891b598e50ed5427` |
+| 发布 commit SHA | `27fc8c9fc8c423d8e9c14d467f1bb195324b377b` |
 | 许可证 | MIT |
 | 形成性用户研究 | 0/5，未完成 |
 | 生产部署 | 未授权，未执行 |
 
-该 SHA 是通过 `npm run verify`（本地与 GitHub Actions）的发布候选源码提交；本次记录回填
-发生在其后的独立提交中。其后的提交只包含发布记录与 CI 配置，不改动产品源码，因此记录
-的 SHA 仍然是 `main` 的祖先而非 HEAD。发布时必须使用一个真正已推送到 `main` 的完整 SHA，
-通常是当时的 `main` HEAD。
+该 SHA 的树在本地通过了 `npm run verify`，其 GitHub Actions 运行 `47050136785` 结论为
+`success`。记录该 SHA 的提交本身只改发布记录、不改产品源码，因此记录的 SHA 仍是 `main`
+的祖先而非 HEAD。发布时必须使用一个真正已推送到 `main` 的完整 SHA，通常是当时的
+`main` HEAD。
 
 ## 7. 复核方式
 

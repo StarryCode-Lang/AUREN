@@ -28,6 +28,7 @@
 - `skills-lock.json` 仅保留仓库内实际存在的技能条目。
 - Graphify 由必需工具调整为可选的本地分析工具，`graphify-out/` 不再随仓库发布。
 - GitHub Actions 升级到 `actions/checkout@v7` 与 `actions/setup-node@v7`，移除 Node.js 20 运行时弃用告警。
+- 发布记录中的候选 SHA 修正为 CI 真正跑绿的提交 `27fc8c9`，并写明各次 Actions 运行的实际结论。
 
 ### Not included
 

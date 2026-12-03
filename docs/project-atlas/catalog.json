@@ -18,8 +18,8 @@
     "generatedGraph": "graphify-out/graph.json"
   },
   "observed": {
-    "updatedAt": "2026-12-03T06:27:00.257Z",
-    "commit": "4b2536c86c55ab96e461f491627ad5f314789386",
+    "updatedAt": "2026-12-03T06:30:29.497Z",
+    "commit": "27fc8c9fc8c423d8e9c14d467f1bb195324b377b",
     "sourceFiles": 109,
     "pageEntries": 28,
     "publicAssets": 23,
@@ -729,6 +729,19 @@
         "docs/release/continuity-release-candidate.md",
         "docs/repository-policy.md",
         "CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-03T06:30:29.496Z",
+      "type": "release",
+      "summary": "修正发布记录中的候选 SHA：原记录的 7293114 对应的 Actions 运行因并发组被取消从未跑绿，改记 CI 结论为 success 的 27fc8c9（运行 47050136785），并写明各次运行的真实结论",
+      "status": "completed",
+      "files": [
+        "docs/release/continuity-release-status.json",
+        "docs/release/continuity-release-candidate.md",
+        "docs/repository-policy.md",
+        "CHANGELOG.md",
+        "docs/project-atlas/catalog.json"
       ]
     }
   ]

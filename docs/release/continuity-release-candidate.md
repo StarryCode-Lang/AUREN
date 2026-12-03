@@ -15,15 +15,16 @@ The release candidate source has been committed and published to the public GitH
 repository `https://github.com/StarryCode-Lang/AUREN` on the `main` branch, including the
 repository-wide cleanup, ignore rules and documentation work.
 
-- candidate commit SHA: `729311459e5bf19fd108ab93891b598e50ed5427`;
+- candidate commit SHA: `27fc8c9fc8c423d8e9c14d467f1bb195324b377b`;
 - pushed full SHA: **the same value**, available on `main`;
 - production deployment: **not authorized and not attempted**.
 
-The SHA above is the commit whose tree passed `npm run verify` locally and in GitHub Actions.
-It is also recorded in `docs/release/continuity-release-status.json` and
-`docs/repository-policy.md`. Commits pushed after it contain only release records and CI
-configuration; they do not change product source. A Sites version must therefore use a full SHA
-that is actually pushed to `main` — normally the current `main` HEAD — and not the baseline HEAD.
+The SHA above is the commit whose tree passed `npm run verify` locally and in GitHub Actions
+run `47050136785` (conclusion `success`). It is also recorded in
+`docs/release/continuity-release-status.json` and `docs/repository-policy.md`. The commit that
+writes this SHA back contains release records only and does not change product source, so the
+recorded SHA stays an ancestor of `main` HEAD. A Sites version must use a full SHA that is
+actually pushed to `main` — normally the current `main` HEAD — and not the baseline HEAD.
 
 Publishing the source to GitHub is not a Sites deployment. Saving a Sites version and deploying
 still require explicit user authorization and must use the pushed full SHA of the release
