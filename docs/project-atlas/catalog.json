@@ -18,8 +18,8 @@
     "generatedGraph": "graphify-out/graph.json"
   },
   "observed": {
-    "updatedAt": "2026-12-03T06:55:48.884Z",
-    "commit": "9abd9707be2e06c9a917f6479c585fc4ca3de9ee",
+    "updatedAt": "2026-12-03T07:01:30.876Z",
+    "commit": "ce808203ff23386af36e0651244dc714d87a7ce0",
     "sourceFiles": 110,
     "pageEntries": 28,
     "publicAssets": 23,
@@ -764,6 +764,16 @@
         "docs/repository-policy.md",
         "docs/project-atlas/README.md",
         "docs/project-atlas/catalog.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:01:30.875Z",
+      "type": "maintenance",
+      "summary": "执行 src/ 死文件扫描：109 个源码模块中仅 4 个无入站 import，其中 3 个分别被 MDX 页面、组件与测试引用，2 个为 Next.js 约定文件；1.0 遗留的 src/lib/journey.ts、content.ts、section-pages.ts、service-pages.ts、site-relations.ts 在早期重组中已不存在，本轮无需再删",
+      "status": "completed",
+      "files": [
+        "docs/project-atlas/catalog.json",
+        "docs/release/continuity-release-status.json"
       ]
     }
   ]

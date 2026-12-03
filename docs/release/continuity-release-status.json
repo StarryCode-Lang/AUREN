@@ -5,7 +5,9 @@
   "engineering": {
     "complete": true,
     "status": "complete",
-    "verifiedAt": "2026-12-03T14:22:54.820+08:00",
+    "verifiedAt": "2026-12-03T14:55:23.029+08:00",
+    "ciRun": 47053873245,
+    "ciConclusion": "success",
     "evidence": {
       "unitAndContractTests": 78,
       "playwrightTests": 9,
