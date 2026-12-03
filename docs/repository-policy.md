@@ -48,7 +48,7 @@
 | --- | --- | --- |
 | Engineering | 完成 | `npm run verify`：类型检查、单元与契约测试、静态构建、Continuity 校验、E2E |
 | Research | 未完成 | 形成性测试 0/5 名真实参与者，见 `docs/research/continuity-research-status.json` |
-| Release | 未完成 | 源码发布到 GitHub 公开仓库待执行（记录见 §6）；生产部署仍需用户明确授权 |
+| Release | 部分完成 | 源码已发布到 GitHub 公开仓库（SHA 见 §6）；生产部署仍需用户明确授权 |
 
 生产部署、真实预订与支付、真实账户与身份认证、健康数据处理、现实遥测和机构合作
 均不在当前范围内，且不得以任何形式被声明为已具备。
@@ -81,12 +81,14 @@ graphify 缺失时静默退出，因此未安装 graphify 的克隆不会在每�
 
 | 项 | 值 |
 | --- | --- |
-| 远程仓库 | `https://github.com/StarryCode-Lang/AUREN`（待推送） |
+| 远程仓库 | `https://github.com/StarryCode-Lang/AUREN` |
 | 分支 | `main` |
-| 发布 commit SHA | 待推送成功后回填；推送前不得声称已发布 |
+| 发布 commit SHA | `729311459e5bf19fd108ab93891b598e50ed5427` |
 | 许可证 | MIT |
 | 形成性用户研究 | 0/5，未完成 |
 | 生产部署 | 未授权，未执行 |
+
+该 SHA 是通过 `npm run verify` 的发布候选源码提交；本次记录回填发生在其后的独立提交中。
 
 ## 7. 复核方式
 

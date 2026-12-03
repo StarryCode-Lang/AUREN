@@ -11,18 +11,16 @@
 
 ## Worktree and commit state
 
-The release candidate source is prepared for publication to the public GitHub repository
-`https://github.com/StarryCode-Lang/AUREN` on the `main` branch, including the repository-wide
-cleanup, ignore rules and documentation work. The publication itself is still pending in this
-working tree: no commit has been created and nothing has been pushed yet.
+The release candidate source has been committed and published to the public GitHub
+repository `https://github.com/StarryCode-Lang/AUREN` on the `main` branch, including the
+repository-wide cleanup, ignore rules and documentation work.
 
-- candidate commit SHA: **not yet available**;
-- pushed full SHA: **not yet available**;
+- candidate commit SHA: `729311459e5bf19fd108ab93891b598e50ed5427`;
+- pushed full SHA: **the same value**, available on `main`;
 - production deployment: **not authorized and not attempted**.
 
-After an authorized commit and push, the resulting full SHA must be written back into
-`docs/release/continuity-release-status.json` and `docs/repository-policy.md`. Until that
-back-fill happens, this document must not claim that the source has been published.
+The SHA above is the commit whose tree passed `npm run verify`. It is also recorded in
+`docs/release/continuity-release-status.json` and `docs/repository-policy.md`.
 
 Publishing the source to GitHub is not a Sites deployment. Saving a Sites version and deploying
 still require explicit user authorization and must use the pushed full SHA of the release
@@ -43,12 +41,11 @@ Pending. No real participant was invented. Use the script and template under `do
 
 ### Release
 
-Source publication is pending. Deployment remains pending as well. Required sequence
-after user authorization:
+Source publication is complete: the repository is public on GitHub and the candidate SHA is
+recorded. Deployment remains pending. Required sequence after user authorization:
 
-1. create the authorized commit and push it to `main`;
-2. record the pushed full SHA in the release status file and the repository policy;
-3. rerun `npm run verify` from that SHA;
+1. confirm the recorded candidate SHA is still the verified `main` HEAD;
+2. rerun `npm run verify` from that SHA;
 3. save a Sites version against the existing AUREN Foundation Demo;
 4. deploy only with explicit user authorization;
 5. cold-smoke the production URL, clean routes, language links, Journey/My AUREN, and `_rsc` behavior;

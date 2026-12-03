@@ -18,8 +18,8 @@
     "generatedGraph": "graphify-out/graph.json"
   },
   "observed": {
-    "updatedAt": "2026-12-03T06:15:02.235Z",
-    "commit": "f0f8fd8fd8431698dc096e8a7cdba23b784e65c9",
+    "updatedAt": "2026-12-03T06:23:03.869Z",
+    "commit": "729311459e5bf19fd108ab93891b598e50ed5427",
     "sourceFiles": 109,
     "pageEntries": 28,
     "publicAssets": 23,
@@ -704,6 +704,18 @@
         "package-lock.json",
         "skills-lock.json",
         ".codex/hooks.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T06:23:03.869Z",
+      "type": "release",
+      "summary": "发布源码到公开 GitHub 仓库 StarryCode-Lang/AUREN 的 main 分支，候选 SHA 729311459e5bf19fd108ab93891b598e50ed5427 已通过 npm run verify；生产部署仍未授权，形成性研究 0/5",
+      "status": "completed",
+      "files": [
+        "docs/release/continuity-release-status.json",
+        "docs/release/continuity-release-candidate.md",
+        "docs/repository-policy.md",
+        "docs/project-atlas/catalog.json"
       ]
     }
   ]
