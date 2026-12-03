@@ -1,0 +1,98 @@
+# 仓库内容与发布策略
+
+本文件记录 AUREN 仓库“什么会被提交、什么不会提交、为什么”，用于公开仓库发布前后的
+可复核审查。它是 [AGENTS.md](../AGENTS.md) 发布与清理规则的补充说明，不改变产品范围。
+
+## 1. 纳入版本控制的内容
+
+| 路径 | 内容 | 说明 |
+| --- | --- | --- |
+| `src/` | Next.js 页面、组件、内容模型与基础设施 | 唯一的产品源码来源 |
+| `public/assets/` | 网站运行时视觉素材 | 站点运行必需，随仓库发布 |
+| `docs/` | 规划、Atlas、发布与研究记录 | 产品语义与事实入口 |
+| `scripts/` | 构建、静态打包、校验与知识同步脚本 | 发布链路的可执行部分 |
+| `tests/` | 单元、契约、浏览器与 E2E 测试 | 验收证据 |
+| `.openai/hosting.json` | 现有 Sites 项目的托管绑定 | 仅含项目标识与框架声明，不含凭据 |
+| `.codex/` | 项目本地 Graphify Skill 与 Hook | 记录工具链约定 |
+| 根配置文件 | `package.json`、`next.config.ts`、`tsconfig.json` 等 | 构建与类型入口 |
+
+## 2. 不纳入版本控制的内容
+
+| 路径 | 原因 | 影响 | 恢复方式 |
+| --- | --- | --- | --- |
+| `node_modules/` | 依赖安装产物，体积大且可由 lockfile 重建 | 无 | `npm ci` |
+| `.next/`、`out/`、`dist/` | Next.js 构建与静态打包产物 | 无 | `npm run build` |
+| `output/` | 界面截图与人工验收证据 | 无 | 重新执行浏览器验收脚本 |
+| `test-results/`、`playwright-report/`、`coverage/` | 测试运行产物 | 无 | 重新执行测试 |
+| `graphify-out/` | 本地生成的知识图谱，随代码变化可完全重建 | 仓库中没有图谱文件；Atlas 仍然有效 | 安装 graphify 后运行 `npm run knowledge:update` |
+| `design/visual-references/` | 内部视觉语言参考图（18 张，约 59 MB），不是产品需求或运行时素材 | 公开仓库不含参考图 | 由项目维护者单独留存 |
+| `.agents/` | 本机安装的 GSAP 开发规范 | 不影响构建 | 重新安装对应 Skill |
+| `.env`、`.env.*` | 可能包含凭据 | 公开仓库不含任何环境变量文件 | 自行创建 |
+
+排除规则集中在 `.gitignore`，分析工具的等价规则集中在 `.graphifyignore`。
+
+## 3. 敏感信息边界
+
+- 仓库不包含任何密钥、令牌、证书、真实账户数据或身份信息。
+- `.openai/hosting.json` 只声明 `project_id`、`framework`、`build_command` 和
+  `output_dir`，不含访问凭据。
+- Journey 与 My AUREN 的运行数据只保存在访问者浏览器本地存储中，不写入仓库、
+  URL、日志或分析系统。
+- AI 入口不保存用户原始输入，只写入白名单内的确定性参数。
+
+## 4. 发布分层
+
+工程完成不等于产品假设已被验证，也不等于生产发布已获授权。三层状态分别记录：
+
+| 层级 | 当前状态 | 依据 |
+| --- | --- | --- |
+| Engineering | 完成 | `npm run verify`：类型检查、单元与契约测试、静态构建、Continuity 校验、E2E |
+| Research | 未完成 | 形成性测试 0/5 名真实参与者，见 `docs/research/continuity-research-status.json` |
+| Release | 未完成 | 源码发布到 GitHub 公开仓库待执行（记录见 §6）；生产部署仍需用户明确授权 |
+
+生产部署、真实预订与支付、真实账户与身份认证、健康数据处理、现实遥测和机构合作
+均不在当前范围内，且不得以任何形式被声明为已具备。
+
+## 5. 工具前置条件
+
+| 工具 | 是否必需 | 缺失时的行为 |
+| --- | --- | --- |
+| Node.js ≥ 24 与 npm | 必需 | 无法安装依赖、构建与测试 |
+| Graphify CLI | 可选 | `npm run knowledge:check` 跳过图谱步骤，只校验 Project Atlas，门禁仍然通过 |
+| Playwright Chromium | E2E 必需 | `npm run test:e2e` 无法运行；CI 中由 `npx playwright install --with-deps chromium` 安装 |
+
+`.codex/hooks.json` 通过 `node scripts/knowledge.mjs hook-check` 调用图谱检查，该包装在
+graphify 缺失时静默退出，因此未安装 graphify 的克隆不会在每次命令执行时失败。
+
+## 6. 历史记录发布决定
+
+本次发布推送**完整 Git 历史**，而不是只推送当前快照。依据：
+
+- 历史中从未提交过 `.env`、`.env.*`、`node_modules/`、`.next/`、`out/`、`dist/`、`output/`
+  或 `design/visual-references/`；`git log --all --name-only --diff-filter=A` 可复核。
+- 对全历史 `git log -p` 执行凭据模式扫描（GitHub / OpenAI / AWS / npm / Slack 令牌、
+  JWT、私钥块、赋值型 secret），命中数为 0。
+- 历史最大对象为 `public/assets/` 下的站点素材（约 6.7 MB 以内），仓库体积可控。
+
+历史中包含已删除的 `design/standards/`、`design/README.md`、`.superdesign/` 和旧目录结构。
+这些只是过程记录，**不是当前需求来源**；当前事实来源见 `AGENTS.md` §2。
+
+### 发布记录
+
+| 项 | 值 |
+| --- | --- |
+| 远程仓库 | `https://github.com/StarryCode-Lang/AUREN`（待推送） |
+| 分支 | `main` |
+| 发布 commit SHA | 待推送成功后回填；推送前不得声称已发布 |
+| 许可证 | MIT |
+| 形成性用户研究 | 0/5，未完成 |
+| 生产部署 | 未授权，未执行 |
+
+## 7. 复核方式
+
+```text
+git ls-files              # 实际入库文件
+git status --ignored      # 本地被排除内容
+npm run knowledge:check   # Atlas 与可选图谱一致性
+npm run verify            # 完整工程门禁
+```

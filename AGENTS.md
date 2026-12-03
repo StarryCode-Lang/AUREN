@@ -86,6 +86,8 @@ npm run typecheck
 npm run build
 ```
 
+涉及路由、交互、本地存储或静态打包的改动还必须执行 `npm run verify`：它把 Atlas 检查、单元与契约测试、Continuity 契约校验、Playwright E2E 和知识一致性检查串成同一条门禁。
+
 并检查：
 
 - 1440px 桌面端
@@ -104,27 +106,29 @@ npm run build
 
 `.openai/hosting.json` 绑定现有 AUREN Foundation Demo，不要创建新的 Sites 项目。
 
-`.next/`、`out/` 和 `dist/` 是可重新生成目录，完成发布验证后可以清理。不要把 `node_modules/`、`public/assets/`、`design/visual-references/`、`.git/` 或托管配置当作垃圾文件删除。
+`.next/`、`out/` 和 `dist/` 是可重新生成目录，完成发布验证后可以清理，`npm run clean` 会统一清除这些可重建目录。不要把 `node_modules/`、`public/assets/`、`design/visual-references/`、`.git/` 或托管配置当作垃圾文件删除。
 
 每次开发任务结束前都必须执行一次项目清理：检查主目录和各级目录，删除本次或过去迭代留下且已确认无用的构建产物、测试输出、截图、日志、缓存、临时备份、空目录和失效引用。先核对引用、用途、可重建性与当前 Git 改动，不得删除仍在使用的源码、配置、测试、文档、运行素材、视觉参考、知识索引或用户改动。若构建产物本身是本次明确交付物，应保留到交付或发布验证完成，再执行清理。
 
 ## 9. Project Atlas 与 Graphify
 
-Project Atlas 位于 `docs/project-atlas/`，负责产品语义、功能状态、事实入口和任务进度；Graphify 位于 `graphify-out/`，负责自动代码/文档关系和查询记忆。两者都必须随项目任务维护。
+Project Atlas 位于 `docs/project-atlas/`，负责产品语义、功能状态、事实入口和任务进度，是随仓库提交的事实来源，必须随项目任务维护。
+
+Graphify 是可选的本地分析工具，生成 `graphify-out/` 下的代码与文档关系和查询记忆。`graphify-out/` 不随仓库发布，可由 `npm run knowledge:update` 完全重建。未安装 graphify 时，`npm run knowledge:check` 跳过图谱步骤、只校验 Project Atlas，不会让门禁失败；已安装时图谱步骤照常执行。
 
 每次 AUREN 对话或任务：
 
-1. 开始前阅读 `docs/project-atlas/README.md` 与 `catalog.json`，运行 `graphify reflect --if-stale`。
+1. 开始前阅读 `docs/project-atlas/README.md` 与 `catalog.json`；已安装 graphify 时运行 `graphify reflect --if-stale`。
 2. 代码库问题优先用 `graphify query/path/explain` 定位，再核对源码；不得只凭 Atlas 或图谱断言功能存在。
 3. 结束前用 `node scripts/project-atlas.mjs log ...` 记录结果。
-4. 源码、配置、文档或素材引用有变化时运行 `graphify update .`。
-5. 用 `graphify save-result` 保存可复用结论，并运行 `npm run knowledge:check`。
+4. 源码、配置、文档或素材引用有变化时运行 `npm run knowledge:update`。
+5. 已安装 graphify 时，用 `graphify save-result` 保存可复用结论；无论是否安装，最后都运行 `npm run knowledge:check`。
 
 完整命令、参数与冲突优先级见 `docs/project-atlas/README.md`。除非用户明确禁止写入，否则分析型任务也应留下简洁 activity 与 Graphify memory；不把完整对话、敏感信息或大段输出写入索引。
 
 ### Graphify 工具规则
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+When graphify is installed, this project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships. The directory is generated locally and is not committed to the repository.
 
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
 
@@ -134,3 +138,4 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- If graphify is not installed, skip the graph commands silently: the Project Atlas and the source code remain the source of truth.

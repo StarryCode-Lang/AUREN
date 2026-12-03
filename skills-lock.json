@@ -1,42 +1,7 @@
 {
   "version": 1,
+  "note": "Provenance of the project-local skills installed under .agents/skills/. That directory is gitignored, so these entries record where the local tooling came from rather than shipping the skill files.",
   "skills": {
-    "brandkit": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
-      "skillPath": "skills/brandkit/SKILL.md",
-      "computedHash": "735007879f5110aeae1e981a53fe74a12afde70347f9773dacd50e4697a091bf"
-    },
-    "browser-screenshot": {
-      "source": "zc277584121/marketing-skills",
-      "sourceType": "github",
-      "skillPath": "skills/browser-screenshot/SKILL.md",
-      "computedHash": "f8a9c5249fe417d7661730170a3ce4d04f1a619dd3733b4a5d8596bceb84fc88"
-    },
-    "cowart-image-edit": {
-      "source": "zhongerxin/cowart",
-      "sourceType": "github",
-      "skillPath": "skills/cowart-image-edit/SKILL.md",
-      "computedHash": "045db09197ad2102b175cd7a04ae786ccd0fa1b71e6bd631ff93765fe1af0849"
-    },
-    "cowart-image-gen": {
-      "source": "zhongerxin/cowart",
-      "sourceType": "github",
-      "skillPath": "skills/cowart-image-gen/SKILL.md",
-      "computedHash": "7df8b25ff0f35e3aea2a4380c6892a8cf96f26458474633c61b433ac24495b73"
-    },
-    "cowart-open-canvas": {
-      "source": "zhongerxin/cowart",
-      "sourceType": "github",
-      "skillPath": "skills/cowart-open-canvas/SKILL.md",
-      "computedHash": "b07dde6e1fe3b2f859cbd37897f90411ad94f0b288bf307c6d599daf49785951"
-    },
-    "design-taste-frontend": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
-      "skillPath": "skills/taste-skill/SKILL.md",
-      "computedHash": "899b84384f74f540ea5284d9b2e9234e050998b42eacc805410b518d4226c0b3"
-    },
     "gsap-core": {
       "source": "greensock/gsap-skills",
       "sourceType": "github",
@@ -84,30 +49,6 @@
       "sourceType": "github",
       "skillPath": "skills/gsap-utils/SKILL.md",
       "computedHash": "72af4a036d417d6eaef7478eca2f28e760631fb78db822ba34a9c706797aab62"
-    },
-    "high-end-visual-design": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
-      "skillPath": "skills/soft-skill/SKILL.md",
-      "computedHash": "f730e4132775f13eea19e3dc39afc6bb453cfc0498872b127ad8f0d47cfd802d"
-    },
-    "image-to-code": {
-      "source": "leonxlnx/taste-skill",
-      "sourceType": "github",
-      "skillPath": "skills/image-to-code-skill/SKILL.md",
-      "computedHash": "3d2ac14d956fdafc5500d2108b90895e134d847f9f199e7f1d18bf1f814cf7c8"
-    },
-    "imagen": {
-      "source": "nexu-io/open-design",
-      "sourceType": "github",
-      "skillPath": "skills/imagen/SKILL.md",
-      "computedHash": "e8466683398c5c5a06fe535f372f093453fc1c310720242f0caea96c026f2634"
-    },
-    "website-to-design-md": {
-      "source": "paidax01/web-to-design-md",
-      "sourceType": "github",
-      "skillPath": "SKILL.md",
-      "computedHash": "55cc9af5294ece7a34a84efe1c15ce61001deb838f313ee7ff6985412bfd1300"
     }
   }
 }

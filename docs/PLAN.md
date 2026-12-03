@@ -84,11 +84,11 @@ AUREN 当前是一套高完成度、双语、响应式的地月公共基础设�
 
 源码证据非常明确：
 
-- Canonical Journey 只有阶段、标题和摘要：[journey.ts](D:/Desktop/AUREN/src/content/journey.ts:3)。
-- Journey 页面声明“不是预订流程”，只渲染五段说明：[journey/page.tsx](D:/Desktop/AUREN/src/app/journey/page.tsx:13)。
-- Service 模型只有 need、静态 stages、boundary 和 next：[service-pages.ts](D:/Desktop/AUREN/src/content/services.ts:3)。
-- My AUREN 明确“不创建账户、不处理个人数据”：[my-auren/page.tsx](D:/Desktop/AUREN/src/app/my-auren/page.tsx:10)。
-- 静态托管采用完整页面导航：[static-link.tsx](D:/Desktop/AUREN/src/components/ui/static-link.tsx:11)。
+- Canonical Journey 只有阶段、标题和摘要：[journey.ts](../src/content/journey.ts#L3)。
+- Journey 页面声明“不是预订流程”，只渲染五段说明：[journey/page.tsx](../src/app/journey/page.tsx#L13)。
+- Service 模型只有 need、静态 stages、boundary 和 next：[service-pages.ts](../src/content/services.ts#L3)。
+- My AUREN 明确“不创建账户、不处理个人数据”：[my-auren/page.tsx](../src/app/my-auren/page.tsx#L10)。
+- 静态托管采用完整页面导航：[static-link.tsx](../src/components/ui/static-link.tsx#L11)。
 
 ### 实际运行验证
 
@@ -569,7 +569,7 @@ User-controlled Reset / Export
 - External ingestion：DEFER。
 - 真实服务集成：NOT JUSTIFIED。
 
-当前配置明确使用 `output: "export"`：[next.config.ts](D:/Desktop/AUREN/next.config.ts:4)。因此不应设计未知的 `/journey/[sessionId]` 路径，也不应让 URL 携带原始输入或个人信息。
+当前配置明确使用 `output: "export"`：[next.config.ts](../next.config.ts#L4)。因此不应设计未知的 `/journey/[sessionId]` 路径，也不应让 URL 携带原始输入或个人信息。
 
 ---
 
@@ -617,7 +617,7 @@ src/lib/journey/
 - Storage 带 `schemaVersion`、migration 和 reset。
 - Network dependencies 改为 keyed relations。
 
-当前 Network 用数组下标把依赖与 `servicePages` 对齐，服务重排会静默配错：[network/page.tsx](D:/Desktop/AUREN/src/app/network/page.tsx:34)、[network/page.tsx](D:/Desktop/AUREN/src/app/network/page.tsx:137)。这是下一版前应修复的实际约束。
+当前 Network 用数组下标把依赖与 `servicePages` 对齐，服务重排会静默配错：[network/page.tsx](../src/app/network/page.tsx#L34)、[network/page.tsx](../src/app/network/page.tsx#L137)。这是下一版前应修复的实际约束。
 
 ### Components
 
@@ -645,7 +645,7 @@ src/lib/journey/
 
 ### AI Router
 
-当前 AIRouter 将分类、420ms 模拟、URL、导航和 UI 混在一个组件中：[AIRouter.tsx](D:/Desktop/AUREN/src/components/ai/AIRouter.tsx:24)。
+当前 AIRouter 将分类、420ms 模拟、URL、导航和 UI 混在一个组件中：[AIRouter.tsx](../src/components/ai/AIRouter.tsx#L24)。
 
 下一版应拆成：
 
@@ -660,7 +660,7 @@ Intent classifier
 
 ### Truth model
 
-当前 `ContentStatus` 把生命周期、确定性和体验类型混为一轴：[content.ts](D:/Desktop/AUREN/src/content/records.ts:3)。
+当前 `ContentStatus` 把生命周期、确定性和体验类型混为一轴：[content.ts](../src/content/records.ts#L3)。
 
 用户界面继续使用六个主要表达：
 
@@ -702,7 +702,7 @@ Source 模型后续应补充 publisher、publishedAt、accessedAt、claim mappin
 
 ### 稳定抽象与可继续存在的技术债
 
-Graphify 的高连接节点 `useLang`、`t`、`localize`、`StaticLink` 多数是健康的横切 seam，不应因 degree 高而拆分。[GRAPH_REPORT.md](D:/Desktop/AUREN/graphify-out/GRAPH_REPORT.md:1)
+Graphify 的高连接节点 `useLang`、`t`、`localize`、`StaticLink` 多数是健康的横切 seam，不应因 degree 高而拆分。`GRAPH_REPORT.md`（`graphify-out/` 为本地生成产物，不随仓库发布）
 
 可继续存在：
 
@@ -714,7 +714,7 @@ Graphify 的高连接节点 `useLang`、`t`、`localize`、`StaticLink` 多数�
 应局部处理：
 
 - 新 Journey UI 使用 CSS Modules。
-- 不全面拆分 2743 行的 [globals.css](D:/Desktop/AUREN/src/app/globals.css)。
+- 不全面拆分 [globals.css](../src/app/globals.css) 的既有体量。
 - 将共享的 LocalizedText / truth vocabulary 从内容记录模块中提取。
 - 修正 Atlas update 先于 Graphify update 导致的快照计数滞后；本轮已通过最后补跑 Atlas update 使其重新一致。
 

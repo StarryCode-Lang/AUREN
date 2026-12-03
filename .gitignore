@@ -1,33 +1,42 @@
-node_modules
-dist
-.next
-out
-output
-test-results
-playwright-report
-.agents
-.codegraph
-.omo
-/archive/
-design/visual-references/
+# Dependencies
+node_modules/
+
+# Build outputs (regenerable, never committed)
+.next/
+out/
+dist/
+output/
+*.tsbuildinfo
+
+# Test and browser artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Local environment and secrets
 .env
 .env.*
+!.env.example
+
+# Editor and operating-system noise
 .DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Local-only tooling state
+.agents/
+.codegraph/
+.omo/
+/archive/
 *.local
 
-# Graphify: commit the portable graph, ignore machine-local/transient state.
-graphify-out/cache/
-graphify-out/cost.json
-graphify-out/.graphify_python
-graphify-out/.graphify_root
-graphify-out/.needs_update
-graphify-out/.graphify_detect.json
-graphify-out/.graphify_extract.json
-graphify-out/.graphify_ast.json
-graphify-out/.graphify_semantic.json
-graphify-out/.graphify_analysis.json
-graphify-out/.graphify_incremental.json
-graphify-out/.graphify_old.json
-graphify-out/.vocab.txt
-graphify-out/.pending_changes
-graphify-out/20??-??-??/
+# Graphify knowledge graph: local, regenerable analysis output, not a published artifact
+graphify-out/
+
+# Visual references: internal visual-language references, not product requirements
+design/visual-references/

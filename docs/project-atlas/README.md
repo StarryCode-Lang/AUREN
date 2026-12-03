@@ -49,14 +49,16 @@ flowchart LR
 开始任何 AUREN 任务时：
 
 1. 阅读本文件和 `catalog.json`。
-2. 运行 `graphify reflect --if-stale`；代码问题先用 `graphify query/path/explain` 缩小范围。
+2. 已安装 graphify 时运行 `graphify reflect --if-stale`；代码问题先用 `graphify query/path/explain` 缩小范围。
 3. 仍以当前源码和验证结果确认功能是否真实存在，不仅依赖索引声明。
+
+Graphify 是可选的本地分析工具：`graphify-out/` 是本地生成产物，不随仓库发布，可由 `npm run knowledge:update` 重建。未安装 graphify 时知识门禁只校验 Project Atlas，不会失败。
 
 完成任何 AUREN 对话、分析或开发任务时：
 
 1. 用 `node scripts/project-atlas.mjs log --type <类型> --summary "<结果>" --status <状态> --files <逗号分隔路径>` 追加一条简洁记录。
-2. 若源码、配置、文档或素材引用发生变化，运行 `graphify update .`；删除导致图谱明显缩小时，先确认删除是预期行为，再使用 `--force`。
-3. 用 `graphify save-result --question "<任务>" --answer "<结论>" --type query --outcome useful` 保存本次可复用结论；若使用过图谱节点，同时传入 `--nodes`。
+2. 若源码、配置、文档或素材引用发生变化，运行 `npm run knowledge:update`；删除导致图谱明显缩小时，先确认删除是预期行为，再使用 `--force`。
+3. 已安装 graphify 时，用 `graphify save-result --question "<任务>" --answer "<结论>" --type query --outcome useful` 保存本次可复用结论；若使用过图谱节点，同时传入 `--nodes`。
 4. 运行 `npm run knowledge:check`。主要代码修改仍须按 `AGENTS.md` 完成类型、构建和界面验收。
 
 `catalog.json` 的 `activity` 是项目级任务流水，不替代 Git 历史；Graphify 的 `memory/` 保存图谱查询经验，不替代 Atlas 的产品状态。

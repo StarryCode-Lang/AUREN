@@ -2,12 +2,34 @@
   "name": "auren-site-foundation",
   "private": true,
   "version": "2.0.0-rc.1",
+  "description": "AUREN - bilingual conceptual lunar-system frontend linking an exploration archive, current missions and future cross-world services.",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StarryCode-Lang/AUREN.git"
+  },
+  "homepage": "https://github.com/StarryCode-Lang/AUREN",
+  "bugs": {
+    "url": "https://github.com/StarryCode-Lang/AUREN/issues"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "keywords": [
+    "auren",
+    "lunar-system",
+    "concept-prototype",
+    "bilingual",
+    "nextjs",
+    "static-export"
+  ],
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
     "local": "npm run build && node scripts/serve-local.mjs",
     "local:serve": "node scripts/serve-local.mjs",
     "build": "next build && node scripts/prepare-static.mjs",
+    "clean": "node scripts/clean.mjs",
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest",
     "test:unit:ci": "vitest run",
@@ -20,8 +42,8 @@
     "validate:continuity": "node scripts/validate-continuity.mjs",
     "atlas:update": "node scripts/project-atlas.mjs update",
     "atlas:check": "node scripts/project-atlas.mjs check",
-    "knowledge:update": "node scripts/project-atlas.mjs update && graphify update .",
-    "knowledge:check": "node scripts/project-atlas.mjs check && graphify check-update .",
+    "knowledge:update": "node scripts/knowledge.mjs update",
+    "knowledge:check": "node scripts/knowledge.mjs check",
     "verify": "npm run atlas:check && npm run typecheck && npm run test:unit:ci && npm run build && npm run validate:continuity && npm run test:e2e && npm run knowledge:check"
   },
   "dependencies": {

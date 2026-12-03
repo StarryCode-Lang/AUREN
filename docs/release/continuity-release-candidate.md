@@ -11,13 +11,22 @@
 
 ## Worktree and commit state
 
-The release candidate is intentionally uncommitted because the user did not authorize a commit, push, Sites version save, or deployment. The worktree contains the complete PLAN 04–09 implementation and generated knowledge updates. Therefore:
+The release candidate source is prepared for publication to the public GitHub repository
+`https://github.com/StarryCode-Lang/AUREN` on the `main` branch, including the repository-wide
+cleanup, ignore rules and documentation work. The publication itself is still pending in this
+working tree: no commit has been created and nothing has been pushed yet.
 
-- candidate commit SHA: **not available**;
-- pushed full SHA: **not available**;
+- candidate commit SHA: **not yet available**;
+- pushed full SHA: **not yet available**;
 - production deployment: **not authorized and not attempted**.
 
-Do not substitute the baseline HEAD for the candidate SHA. Before release, review the exact dirty diff, create an authorized commit, push it, and use the resulting full SHA.
+After an authorized commit and push, the resulting full SHA must be written back into
+`docs/release/continuity-release-status.json` and `docs/repository-policy.md`. Until that
+back-fill happens, this document must not claim that the source has been published.
+
+Publishing the source to GitHub is not a Sites deployment. Saving a Sites version and deploying
+still require explicit user authorization and must use the pushed full SHA of the release
+candidate, not the baseline HEAD.
 
 ## Engineering evidence
 
@@ -34,14 +43,15 @@ Pending. No real participant was invented. Use the script and template under `do
 
 ### Release
 
-Pending. Required sequence after user authorization:
+Source publication is pending. Deployment remains pending as well. Required sequence
+after user authorization:
 
-1. review and commit the exact candidate scope;
-2. push and record the full commit SHA;
+1. create the authorized commit and push it to `main`;
+2. record the pushed full SHA in the release status file and the repository policy;
 3. rerun `npm run verify` from that SHA;
-4. save a Sites version against the existing AUREN Foundation Demo;
-5. deploy only with explicit user authorization;
-6. cold-smoke the production URL, clean routes, language links, Journey/My AUREN, and `_rsc` behavior;
-7. update release status with the actual version, SHA, deployment result and production evidence.
+3. save a Sites version against the existing AUREN Foundation Demo;
+4. deploy only with explicit user authorization;
+5. cold-smoke the production URL, clean routes, language links, Journey/My AUREN, and `_rsc` behavior;
+6. update release status with the actual version, SHA, deployment result and production evidence.
 
 Engineering, Research and Release are separate completion layers. A green automated suite never changes the latter two to complete.
